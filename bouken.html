@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>冒険マップ（動画編集講座・無料公開）｜LICO</title>
+<style>
+:root{
+  --teal:#0d7d78; --teal-dark:#095b57; --teal-light:#e6f3f2;
+  --ink:#1c2a2a; --ink-soft:#546363; --line:#dbe4e3; --paper:#ffffff; --ground:#f6f9f9;
+  --amber:#f0b429; --amber-light:#fff3cd;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;background:var(--ground);color:var(--ink);font-family:'Hiragino Sans','Noto Sans JP',-apple-system,sans-serif;}
+.app{display:flex;min-height:100vh;}
+.sidebar{width:280px;flex:none;background:var(--teal-dark);color:#fff;padding:24px 0;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.brand{padding:0 22px 20px;font-size:15px;font-weight:800;letter-spacing:.02em;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:10px;}
+.brand span{display:block;font-size:11px;font-weight:500;opacity:.7;margin-top:4px;letter-spacing:.08em;}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;color:#fff;text-align:left;padding:12px 22px;cursor:pointer;font-family:inherit;opacity:.82;}
+.nav-item:hover{background:rgba(255,255,255,.08);opacity:1;}
+.nav-item.active{background:rgba(255,255,255,.16);opacity:1;border-right:3px solid #fff;}
+.nav-num{font-size:11px;font-variant-numeric:tabular-nums;opacity:.6;flex:none;width:20px;}
+.nav-text{display:flex;flex-direction:column;}
+.nav-label{font-size:10px;letter-spacing:.1em;opacity:.65;}
+.nav-title{font-size:13.5px;font-weight:600;}
+
+.nav-group{margin:18px 22px 6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);font-size:12px;font-weight:800;letter-spacing:.06em;color:#fff;opacity:.9;line-height:1.5;}
+.nav-group small{display:block;font-weight:500;opacity:.75;margin-top:2px;letter-spacing:0;}
+.related{max-width:720px;margin:26px 0 8px;padding:16px 18px;background:#fff8e5;border-left:4px solid var(--amber);border-radius:0 10px 10px 0;font-size:13.5px;}
+.related b{display:block;margin-bottom:6px;color:#8a5a00;}
+.related a{display:block;color:var(--teal-dark);font-weight:700;text-decoration:none;padding:3px 0;cursor:pointer;}
+.related a:hover{text-decoration:underline;}
+.main{flex:1;min-width:0;padding:40px 48px 100px;}
+.panel-head{margin-bottom:20px;}
+.step-label{display:inline-block;background:var(--teal);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.1em;padding:5px 14px;border-radius:20px;margin-bottom:12px;}
+.panel h2{font-size:26px;font-weight:900;margin:0 0 6px;}
+.panel .lead{color:var(--ink-soft);font-size:14.5px;margin:0;}
+
+.video-wrap{background:#000;border-radius:12px;overflow:hidden;margin:20px 0 28px;box-shadow:0 8px 30px rgba(0,0,0,.18);position:relative;padding-top:56.25%;height:0;}
+.video-wrap video{position:absolute;top:0;left:0;width:100%;height:100%;background:#000;}
+.video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+
+ol.steps{padding-left:0;list-style:none;margin:0 0 20px;counter-reset:stepnum;max-width:720px;}
+ol.steps li{counter-increment:stepnum;position:relative;padding:10px 0 10px 40px;font-size:14.5px;border-bottom:1px dashed var(--line);}
+ol.steps li:last-child{border-bottom:none;}
+ol.steps li::before{content:counter(stepnum,decimal-leading-zero);position:absolute;left:0;top:9px;width:26px;height:26px;background:var(--teal-light);color:var(--teal-dark);font-size:11.5px;font-weight:800;border-radius:6px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;}
+
+.callout{max-width:720px;background:var(--teal-light);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:14px 18px;font-size:13.5px;color:var(--ink-soft);margin:18px 0;}
+.callout strong{color:var(--teal-dark);}
+.callout.warn{background:var(--amber-light);border-left-color:var(--amber);}
+.callout.warn strong{color:#8a6400;}
+
+table.settings{max-width:720px;width:100%;border-collapse:collapse;margin:18px 0 24px;font-size:13.5px;}
+table.settings th{background:var(--teal);color:#fff;text-align:left;padding:10px 14px;font-weight:700;}
+table.settings td{padding:9px 14px;border-bottom:1px solid var(--line);}
+table.settings tr:last-child td{border-bottom:none;}
+table.settings tr:nth-child(even) td{background:#fafcfc;}
+
+.bonus-hero{max-width:900px;background:linear-gradient(135deg,var(--teal) 0%,var(--teal-dark) 100%);border-radius:16px;padding:32px 34px;margin:4px 0 28px;color:#fff;box-shadow:0 10px 30px rgba(9,91,87,.25);}
+.bonus-hero .bonus-emoji{font-size:34px;line-height:1;margin-bottom:10px;}
+.bonus-hero h3{margin:0 0 8px;font-size:20px;font-weight:900;}
+.bonus-hero p{margin:0;font-size:13.5px;opacity:.92;line-height:1.7;max-width:620px;}
+
+.bonus-grid{max-width:900px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:0 0 24px;}
+.bonus-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 10px rgba(13,125,120,.05);transition:transform .15s,box-shadow .15s;}
+.bonus-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(13,125,120,.14);}
+.bonus-icon{width:44px;height:44px;border-radius:12px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.bonus-card h4{margin:0;font-size:14.5px;font-weight:800;line-height:1.5;}
+.bonus-card p{margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.6;flex:1;}
+.bonus-btn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:var(--teal);color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:20px;margin-top:4px;}
+.bonus-btn:hover{background:var(--teal-dark);}
+.bonus-card.disabled{background:var(--ground);border-style:dashed;}
+.bonus-card.disabled .bonus-icon{background:var(--line);opacity:.7;}
+.bonus-card.disabled h4{color:var(--ink-soft);}
+.bonus-pending{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;background:var(--line);color:var(--ink-soft);font-size:12px;font-weight:700;padding:8px 16px;border-radius:20px;margin-top:4px;}
+
+.progress{max-width:720px;display:flex;justify-content:space-between;align-items:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);}
+.progress button{background:var(--teal);color:#fff;border:none;padding:10px 22px;border-radius:8px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+.progress button:disabled{background:var(--line);color:#9aa8a8;cursor:default;}
+.progress .pos{font-size:12.5px;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+
+@media (max-width:800px){
+  .app{flex-direction:column;}
+  .sidebar{width:100%;height:auto;position:relative;overflow-x:auto;white-space:nowrap;padding:14px 0;}
+  .brand{display:none;}
+  .nav-item{display:inline-flex;padding:8px 14px;}
+  .main{padding:24px 18px 80px;}
+}
+
+
+:root{--sky:#7ad0ff;--gold:#ffc83d;--ink2:#2b2340;}
+html,body{height:auto!important;background:#1d1b3a!important}
+.app,.sidebar{display:none!important}
+#hud{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#2b2340,#3a2f5c);color:#fff;padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.35);border-bottom:3px solid #ffc83d}
+#hud .in{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px}
+#hud .face{width:44px;height:44px;border-radius:12px;background:#7ad0ff;border:2px solid #fff;overflow:hidden;flex:none;display:flex;align-items:flex-end;justify-content:center}
+#hud .face svg{width:34px;height:46px;margin-bottom:-6px}
+#hud .lv{font-size:11px;font-weight:800;color:#ffc83d;letter-spacing:.1em}
+#hud .lvnum{font-size:24px;font-weight:900;line-height:1;margin-right:6px}
+#hud .ttl{font-size:12.5px;font-weight:700}
+#hud .bar{height:10px;background:#0006;border-radius:6px;overflow:hidden;margin-top:6px;border:1px solid #fff4}
+#hud .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffc83d,#ff7a3d);width:0;transition:width .8s}
+#hud .xp{font-size:10.5px;opacity:.8;margin-top:3px}
+#hud .grow{flex:1;min-width:0}
+#screen-map{max-width:520px;margin:0 auto;position:relative}
+#screen-login{min-height:100vh;background:linear-gradient(180deg,#2b2340,#1d1b3a);padding:40px 16px}
+.lgbox{max-width:420px;margin:0 auto;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 10px 40px #0007;text-align:center}
+.lgttl{font-size:24px;font-weight:900;color:#2b2340;margin-bottom:8px}
+.lgsub{font-size:13px;color:#546363;line-height:1.8;margin:0 0 16px}
+.lgbox label{display:block;text-align:left;font-size:12.5px;font-weight:800;color:#2b2340;margin:12px 0 0}
+.lgbox input{display:block;width:100%;font-size:20px;padding:12px;border:2px solid #cfd3e0;border-radius:12px;margin-top:6px;box-sizing:border-box;font-family:inherit;letter-spacing:.08em}
+.lgbox input:focus{outline:none;border-color:#ff9f1c}
+.lgmsg{min-height:22px;color:#c0182e;font-weight:800;font-size:13px;margin:10px 0 6px}
+.lgnote{font-size:12px;color:#546363;line-height:1.8;margin:14px 0 0}
+.lgnote a{color:#0d7d78;font-weight:700}
+.slots{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 4px}
+.slot{display:flex;align-items:center;gap:12px;background:#f6f4ff;border:2px solid #cfd3e0;border-radius:14px;padding:10px 14px;cursor:pointer;font-family:inherit;text-align:left}
+.slot:active,.slot:hover{border-color:#ff9f1c;background:#fff6e0}
+.sface{width:40px;height:40px;border-radius:12px;color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.c0{background:#e63946}.c1{background:#2f80ed}.c2{background:#2fbf71}.c3{background:#f2a900}.c4{background:#8e44ad}
+.sname{font-size:17px;font-weight:900;color:#2b2340;flex:1}
+.slv{font-size:12px;color:#546363;font-weight:700}
+.lgpick{min-height:20px;font-size:13px;font-weight:800;color:#b8680b;margin:6px 0 0}
+#hud .who{font-size:11px;opacity:.85;margin-left:4px}
+#map{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node circle.base{stroke:#fff;stroke-width:3;transition:transform .2s}
+.node:hover circle.base{transform:scale(1.08);transform-box:fill-box;transform-origin:center}
+.st-lock{cursor:not-allowed}
+.st-lock circle.base{fill:#8a8fa3;stroke:#cfd3e0}
+.st-cur circle.base{fill:#ff5a5f;animation:pulse 1.2s infinite}
+.st-clear circle.base{fill:#2fbf71}
+.st-boss.st-lock circle.base{fill:#6c5b7b}
+.st-boss.st-cur circle.base{fill:#b0003a}
+.st-boss.st-clear circle.base{fill:#d9a400}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.st-cur circle.base,.st-cur circle.ring{transform-box:fill-box;transform-origin:center}
+.node text.num{font:900 20px "Hiragino Sans",sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.node text.emo{font-size:30px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.node .lab rect{fill:#000a;rx:9}
+.node .lab text{font:700 11px "Hiragino Sans",sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.areaTitle{font:900 15px "Hiragino Sans",sans-serif;fill:#fff;paint-order:stroke;stroke:#0008;stroke-width:4px}
+.areaSub{font:800 10px "Hiragino Sans",sans-serif;fill:#fff;letter-spacing:.2em;paint-order:stroke;stroke:#0008;stroke-width:3px}
+.hero .legL,.hero .legR{transform-box:fill-box;transform-origin:50% 0}
+.hero.walking .legL{animation:stepL .28s infinite alternate}
+.hero.walking .legR{animation:stepR .28s infinite alternate}
+.hero.walking .bodyg{animation:bob .28s infinite alternate}
+.hero .bodyg{transform-box:fill-box;animation:idle 1.6s infinite alternate ease-in-out}
+@keyframes stepL{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes stepR{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes idle{from{transform:translateY(0)}to{transform:translateY(-1.2px)}}
+#hero{pointer-events:none}
+.here{font:900 11px sans-serif;fill:#fff;paint-order:stroke;stroke:#b0003a;stroke-width:4px;text-anchor:middle;animation:hop 1s infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.mapfoot{background:#1d1b3a;padding:18px 16px 70px;color:#cfd3ff;text-align:center;font-size:12.5px;line-height:1.9}
+.mapfoot a{color:#ffd86b;text-decoration:none;font-weight:700;margin:0 6px}
+.mapfoot button{background:none;border:1px solid #fff5;color:#fff9;border-radius:8px;padding:6px 12px;font-size:11px;margin-top:10px;cursor:pointer}
+/* lesson */
+#screen-lesson{background:var(--ground);min-height:100vh}
+.lessonbar{position:sticky;top:0;z-index:40;background:#2b2340;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.lessonbar button{background:#ffc83d;border:0;border-radius:10px;font-weight:800;padding:8px 14px;cursor:pointer;font-family:inherit;color:#2b2340}
+.lessonbar .qn{font-size:12.5px;font-weight:700;opacity:.9}
+#screen-lesson .main{max-width:820px;margin:0 auto;padding:26px 22px 40px}
+.clearbar{max-width:820px;margin:0 auto;padding:10px 22px 90px;text-align:center}
+.clearbtn{background:linear-gradient(180deg,#ffd86b,#ff9f1c);border:0;border-radius:16px;font-size:18px;font-weight:900;padding:16px 34px;color:#3a2200;cursor:pointer;box-shadow:0 6px 0 #b8680b,0 10px 20px rgba(0,0,0,.25);font-family:inherit}
+.clearbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8680b}
+.clearnote{font-size:12.5px;color:var(--ink-soft);margin-top:14px}
+.done{display:inline-block;background:#2fbf71;color:#fff;font-weight:800;border-radius:30px;padding:10px 22px}
+.progress{display:none!important}
+/* boss */
+#screen-boss{min-height:100vh;background:linear-gradient(180deg,#20114a 0%,#5b2a86 55%,#2a1740 100%);color:#fff;padding-bottom:60px}
+.arena{max-width:560px;margin:0 auto;padding:12px 16px}
+.arenaTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.arenaTop button{background:#0005;color:#fff;border:1px solid #fff5;border-radius:10px;padding:7px 12px;font-family:inherit;font-weight:700;cursor:pointer}
+.bossname{font-size:12px;letter-spacing:.15em;color:#ffd86b;font-weight:800}
+.hpwrap{display:flex;gap:12px;align-items:center;margin:6px 0}
+.hpwrap .nm{width:76px;font-size:12px;font-weight:800;flex:none}
+.hpbar{flex:1;height:14px;background:#0007;border-radius:8px;overflow:hidden;border:1px solid #fff5}
+.hpbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff4d6d,#ff9f1c);transition:width .6s}
+.hearts{font-size:20px;letter-spacing:2px}
+.field{position:relative;height:200px;margin:8px 0;background:radial-gradient(ellipse at 50% 100%,#7a4bb5 0%,#0000 70%);}
+.field .ground{position:absolute;left:0;right:0;bottom:0;height:34px;background:#0004;border-radius:50%/100%}
+#bHero{position:absolute;left:8%;bottom:14px;width:92px;transition:transform .25s}
+#bHero svg{width:100%;height:auto;display:block}
+#bBoss{position:absolute;right:6%;bottom:6px;line-height:0;transition:transform .25s;filter:drop-shadow(0 8px 6px #0006);animation:bossidle 1.6s infinite ease-in-out}
+@keyframes bossidle{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.atk{transform:translateX(120px)!important}
+.hitB{animation:shake .4s!important}
+.hitH{animation:shake .4s}
+.bossAtk{transform:translateX(-150px)!important}
+@keyframes shake{0%,100%{translate:0}20%{translate:-10px}40%{translate:10px}60%{translate:-8px}80%{translate:8px}}
+.slash{position:absolute;right:16%;bottom:60px;font-size:60px;opacity:0;pointer-events:none}
+.slash.on{animation:slash .5s}
+@keyframes slash{0%{opacity:1;transform:scale(.4) rotate(-30deg)}100%{opacity:0;transform:scale(1.6) rotate(20deg)}}
+.dmg{position:absolute;font:900 26px sans-serif;color:#fff;paint-order:stroke;stroke:#000;-webkit-text-stroke:4px #b0003a;opacity:0;pointer-events:none}
+.dmg.on{animation:dmg .8s}
+@keyframes dmg{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-50px)}}
+.qcard{background:#fff;color:#1c2a2a;border-radius:16px;padding:16px;margin-top:6px;box-shadow:0 10px 30px #0006}
+.qn{font-size:11px;font-weight:800;color:#b0003a;letter-spacing:.1em}
+.qt{font-size:16px;font-weight:800;margin:6px 0 12px;line-height:1.6}
+.choice{display:block;width:100%;text-align:left;background:#f1f4ff;border:2px solid #c9d2ff;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:14.5px;font-weight:700;font-family:inherit;cursor:pointer;color:#1c2a2a}
+.choice:hover{background:#e3e9ff}
+.choice.ok{background:#d9f8e6;border-color:#2fbf71}
+.choice.ng{background:#ffe0e3;border-color:#ff4d6d}
+.choice:disabled{cursor:default}
+.explain{margin-top:10px;font-size:13px;line-height:1.7;color:#334;background:#fff8e1;border-radius:10px;padding:10px 12px;display:none}
+.nextb{display:none;margin:12px auto 0;background:#ff5a5f;color:#fff;border:0;border-radius:12px;padding:12px 28px;font-weight:900;font-size:15px;font-family:inherit;cursor:pointer}
+/* overlay */
+#overlay{position:fixed;inset:0;z-index:100;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}
+#overlay.on{display:flex}
+.card{background:linear-gradient(180deg,#fff7d6,#ffe08a);border:4px solid #ff9f1c;border-radius:22px;padding:26px 22px;max-width:380px;width:100%;text-align:center;color:#3a2200;animation:pop .5s}
+.card h2{font-size:30px;margin:0 0 4px;font-weight:900;color:#d62828;letter-spacing:.05em}
+.card .big{font-size:44px;font-weight:900}
+.card p{margin:8px 0;font-size:14px;line-height:1.7}
+.card .tt{background:#fff;border-radius:12px;padding:8px;font-weight:800;margin:10px 0}
+.card button{background:#d62828;color:#fff;border:0;border-radius:14px;padding:14px 32px;font-size:16px;font-weight:900;margin-top:8px;cursor:pointer;font-family:inherit}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.conf{position:fixed;top:-30px;font-size:24px;z-index:110;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#hud .bag{background:#ffc83d;border:0;border-radius:12px;padding:6px 10px;font-size:20px;line-height:1.1;cursor:pointer;color:#2b2340;font-weight:800;flex:none}
+#hud .bag span{display:block;font-size:9.5px;font-family:inherit}
+#hud .xp b{color:#ffd86b;margin-left:2px}
+.gift{background:#fff;border-radius:14px;padding:10px;margin:10px 0;border:2px dashed #ff9f1c}
+.gift .gt{font-size:12px;font-weight:900;color:#d62828}.gift .gi{font-size:44px;line-height:1.2}.gift .gn{font-size:18px;font-weight:900}.gift .gs{font-size:13px;font-weight:800;color:#b04a00}.gift .gd{font-size:12px;color:#665;margin-top:2px}
+.newhero{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}
+.newhero .equ{font-weight:900;font-size:13px;text-align:left;max-width:120px}
+.bagc{max-height:92vh;overflow:auto}
+.bagtop{display:flex;align-items:center;gap:10px;justify-content:center;text-align:left}
+.itgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.it{background:#fff;border-radius:10px;padding:6px 2px;font-size:11px}
+.it .ic{font-size:24px}.it .nm{font-weight:800;font-size:11px}.it .st{font-size:10px;color:#b04a00;font-weight:700}.it.no{opacity:.55;background:#eee}
+@media (max-width:800px){#screen-lesson .main{padding:18px 18px 30px}}
+</style></head><body>
+<div id="hud"></div>
+<div id="screen-login" style="display:none"><div class="lgbox"><div class="lgttl">⚔ 動画編集の冒険</div><p class="lgsub">じぶんの カードをえらんで、数字4けたの「あいことば」を入れてね。<br>つぎに来たときも、同じカード・あいことばで、つづきから あそべるよ。</p>
+ <div id="lg-slots" class="slots"></div><div id="lg-pick" class="lgpick"></div>
+ <label>なまえ<input id="lg-name" type="text" maxlength="12" autocomplete="off" placeholder="例：Aさん"></label>
+ <label>あいことば（数字4けた）<input id="lg-pass" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" onkeydown="if(event.key==='Enter')doLogin()"></label>
+ <div id="lg-msg" class="lgmsg"></div><button class="clearbtn" onclick="doLogin()">▶ ぼうけんをはじめる</button>
+ <p class="lgnote">はじめての人は、カードをえらんで、好きな あいことばを決めてね。<br>あいことばは、わすれないでね。<br>カードに ない なまえで あそびたい人は、下の「なまえ」に入れてね。</p>
+ <p class="lgnote"><a href="course.html">← ふつうの講座ページで見る</a></p></div></div>
+<div id="screen-map"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="mapfoot">
+ <a href="course.html">📘 ふつうの講座ページ</a>
+ <div><button onclick="logout()">べつの人にかわる（ログアウト）</button> <button onclick="resetGame()">冒険を最初からやり直す</button></div></div></div>
+<div id="screen-lesson" style="display:none">
+ <div class="lessonbar"><button onclick="backMap()">← マップ</button><span class="qn" id="lessonTitle"></span></div>
+ <div class="main">
+<div class="panel" id="panel-s1">
+      <div class="panel-head">
+        <span class="step-label">STEP 1</span>
+        <h2>フォルダの作成</h2>
+        <p class="lead">案件ごとに、プロジェクト・書き出し・素材をまとめます。</p>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1VRR8xRE_u_Qq5LLi0l9un9rzZKMtKBSB/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>デスクトップに「動画編集」フォルダを作成します。</li>
+<li>「動画編集」フォルダの中に、案件ごとのフォルダを作成します。今回は「動画編集講座」という名前にします。</li>
+<li>案件フォルダの中に「プロジェクト」「書き出し」「素材」の3つのフォルダを作成します。</li></ol>
+      
+      
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p8')">▶ 細かい解説 8｜メディアオフラインの直し方</a><a onclick="selectStep('p12')">▶ 細かい解説 12｜保存と自動保存で作業を守る</a></div>
+    </div>
+    
+
+    
+<div class="panel" id="panel-s2">
+      <div class="panel-head">
+        <span class="step-label">STEP 2</span>
+        <h2>プロジェクトの作成</h2>
+        
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1mnIaKlP2zBi1kJZiTF2-h05prv1IzwVL/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>Premiere Proのアイコンをクリックして起動します。</li>
+<li>「新規プロジェクト」をクリックします。編集中のプロジェクトを続ける場合は「最近使用したもの」から選んで開きます。</li>
+<li>「プロジェクト名」を設定します（今回は「動画編集講座」）。</li>
+<li>保存先の「参照」から、STEP1で作成した「プロジェクト」フォルダを選択します。</li>
+<li>画面が開いたら、右下の「スキップ」をクリックして次へ進みます。</li></ol>
+      <div class="callout warn"><strong>注意｜プロジェクトや素材を削除しない</strong><br>Premiere ProはPC内のファイルを参照して編集します。編集中のプロジェクトや使用中の素材を削除しないよう注意してください。</div>
+      
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p13')">▶ 細かい解説 13｜映像の黒い帯を消す</a><a onclick="selectStep('p9')">▶ 細かい解説 9｜再生のカクつきを直す</a><a onclick="selectStep('p19')">▶ 細かい解説 19｜2027年版で変わったところ</a></div>
+    </div>
+    
+
+    
+<div class="panel" id="panel-s3">
+      <div class="panel-head">
+        <span class="step-label">STEP 3</span>
+        <h2>作業環境の統一</h2>
+        
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1mKtLEy0GgVznjpluuMN1j_ZtfXPSQApr/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>画面右上の「ワークスペース」を開きます。</li>
+<li>「学習」になっている場合は「初期設定」を選択します。</li>
+<li>必要なパネルを表示し、配置図を目安に並べます。</li>
+<li>右上の「ワークスペース」→「新規ワークスペースとして保存」を選択します。</li>
+<li>「動画編集」などの名前を付け、「OK」をクリックします。</li></ol>
+      <div class="callout info"><strong>配置が崩れたとき</strong><br>右上の「ワークスペース」から「保存したレイアウトにリセット」を選ぶと、保存した配置に戻せます。</div>
+      <table class="settings"><tr><th>エリア</th><th>表示するパネル</th></tr><tr><td>左上</td><td>プロジェクト／エフェクト</td></tr>
+<tr><td>中央上</td><td>プログラム</td></tr>
+<tr><td>右上</td><td>エフェクトコントロール／エッセンシャルグラフィックス（プロパティ）／テキスト</td></tr>
+<tr><td>左下</td><td>ツール</td></tr>
+<tr><td>中央下</td><td>タイムライン</td></tr></table>
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p10')">▶ 細かい解説 10｜パネルが消えたときの直し方</a><a onclick="selectStep('p9')">▶ 細かい解説 9｜再生のカクつきを直す</a></div>
+    </div>
+    
+
+    
+<div class="panel" id="panel-s32">
+      <div class="panel-head">
+        <span class="step-label">STEP 3-2</span>
+        <h2>ショートカットキーの設定</h2>
+        <p class="lead">1/2 初期設定の割り当てを整理する → 2/2 動作名を検索して新しいキーを登録する</p>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1AY7QRVFMNXedtf920KfriHrNTFMNAYSS/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>「Premiere Pro」メニュー→「キーボードショートカット」を開きます。</li>
+<li>削除したい割り当てのキーをクリックし、右下の「×」で削除します。</li>
+<li>虫眼鏡の検索欄に動作名を入力し、該当動作の「ショートカットキー」欄にキーを入力します（入力後Enterは押しません）。</li>
+<li>「別名で保存」→名前をつけて「OK」で設定完了です。</li></ol>
+      
+      <table class="settings"><tr><th>列/検索語</th><th>設定内容</th></tr><tr><td>1列目</td><td>F1の割り当てを削除</td></tr>
+<tr><td>2列目</td><td>「削除」以外の割り当てを削除</td></tr>
+<tr><td>3列目</td><td>Tを残す。Enterキーの「次の行フィールド」も残す</td></tr>
+<tr><td>4列目</td><td>Gを残し、それ以外を削除</td></tr>
+<tr><td>5列目</td><td>VとMを残し、それ以外を削除</td></tr>
+<tr><td>バイオレット / アイリス</td><td>2 / 3</td></tr>
+<tr><td>消去 / ネスト</td><td>Q / W</td></tr>
+<tr><td>前の編集点をリップルトリミング</td><td>A</td></tr>
+<tr><td>編集点を追加</td><td>S</td></tr>
+<tr><td>次の編集点をリップルトリミング</td><td>D</td></tr>
+<tr><td>リップル削除</td><td>F</td></tr>
+<tr><td>トラック後方 / 前方選択ツール</td><td>Z / X</td></tr>
+<tr><td>右へシャトル</td><td>C</td></tr></table>
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p7')">▶ 細かい解説 7｜全選択を最短で</a><a onclick="selectStep('p14')">▶ 細かい解説 14｜すき間・勝手に動く問題の直し方</a></div>
+    </div>
+    
+
+    
+<div class="panel" id="panel-s4">
+      <div class="panel-head">
+        <span class="step-label">STEP 4</span>
+        <h2>素材の調節・カット</h2>
+        <p class="lead">今回は音声素材を中心に編集を進めます。</p>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1n7cYJ1XOypBttDsLttfJSmkbLqBrkwpq/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>素材をインポートし、タイムラインへ配置します（動画=V1〜／音声=A1〜）。</li>
+<li>「オーディオトラックミキサー」パネルでA1の設定欄を表示します。</li>
+<li>「ノイズリダクション／レストレーション」→「クロマノイズ除去」を追加し、「重いノイズリダクション」を選択します。</li>
+<li>Sで編集点を追加し、不要部分を選んでQで削除します。</li>
+<li>音声のカットができたら、動画素材も同様にインポート・配置・カットを行います。</li></ol>
+      <div class="callout warn"><strong>注意｜耳と波形の両方で確認</strong><br>必ず音を聴きながら、音声波形も見てカットします。波形が盛り上がっている位置で切ると「プツッ」という破裂音が入ることがあります。</div>
+      
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p14')">▶ 細かい解説 14｜すき間・勝手に動く問題の直し方</a><a onclick="selectStep('p7')">▶ 細かい解説 7｜全選択を最短で</a><a onclick="selectStep('p2')">▶ 細かい解説 2｜エフェクトの使い方</a><a onclick="selectStep('p1')">▶ 細かい解説 1｜調整レイヤーの使い方</a><a onclick="selectStep('p16')">▶ 細かい解説 16｜便利なエフェクト｜映像を整える</a><a onclick="selectStep('p17')">▶ 細かい解説 17｜便利なエフェクト｜隠す・切り取る・加工する</a><a onclick="selectStep('p18')">▶ 細かい解説 18｜便利な機能｜動き・つなぎ・音</a></div>
+    </div>
+    
+
+    
+<div class="panel" id="panel-s5">
+      <div class="panel-head">
+        <span class="step-label">STEP 5</span>
+        <h2>テロップ</h2>
+        <p class="lead">1/2 テロップ作成→背景→位置 → 2/2 デザイン→入力</p>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1MsKsV8E6MeaCX2-9XZI34lJQOFUcC8Kl/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>ツールパネルの「T」で動画内をクリックし、仮の文字を入力します。</li>
+<li>「プロパティ」パネルで「長方形」を追加し、テロップの黒背景を作ります。</li>
+<li>「エフェクトコントロール」の「位置」でテロップの上下位置を調整します。</li>
+<li>背景の「塗り」を黒、「不透明度」を90に設定します。</li>
+<li>テキストを選択し、フォント・サイズ・中央/下揃えを設定します。</li>
+<li>テロップが切り替わる位置でSを押して編集点を追加し、各区間のテロップを入力します。</li></ol>
+      
+      <table class="settings"><tr><th>項目</th><th>設定値</th></tr><tr><td>フォント</td><td>ヒラギノ明朝 W6</td></tr>
+<tr><td>フォントサイズ</td><td>90</td></tr>
+<tr><td>背景（長方形）の塗り</td><td>黒</td></tr>
+<tr><td>背景（長方形）の不透明度</td><td>90%</td></tr></table>
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p5')">▶ 細かい解説 5｜AIでテロップを自動で入れる</a><a onclick="selectStep('p3')">▶ 細かい解説 3｜テロップの色を一括変更</a><a onclick="selectStep('p4')">▶ 細かい解説 4｜テロップの背景を一括変更</a><a onclick="selectStep('p19')">▶ 細かい解説 19｜2027年版で変わったところ</a></div>
+    </div>
+    
+
+    
+<div class="panel" id="panel-ex1">
+      <div class="panel-head">
+        <span class="step-label">EXTRA</span>
+        <h2>テロップデザイン</h2>
+        <p class="lead">プロパティパネルで文字の見た目を調整できます。</p>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1pMuRx6i2i4rQBlkX7IkWnTtcWNjvFJZs/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>動画上の編集したいテロップの文字を選び、全選択します（Mac: Command+A／Win: Ctrl+A）。</li>
+<li>プロパティパネルで塗り・ストローク・シャドウ・フォントサイズを調整します。</li></ol>
+      
+      <table class="settings"><tr><th>項目</th><th>変更できる内容</th></tr><tr><td>塗り</td><td>テロップの色</td></tr>
+<tr><td>ストローク</td><td>テロップの縁</td></tr>
+<tr><td>シャドウ</td><td>テロップの影や光</td></tr>
+<tr><td>フォントサイズ</td><td>テロップの大きさ</td></tr></table>
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p3')">▶ 細かい解説 3｜テロップの色を一括変更</a><a onclick="selectStep('p4')">▶ 細かい解説 4｜テロップの背景を一括変更</a><a onclick="selectStep('p7')">▶ 細かい解説 7｜全選択を最短で</a></div>
+    </div>
+    
+
+    
+<div class="panel" id="panel-ex2">
+      <div class="panel-head">
+        <span class="step-label">EXTRA</span>
+        <h2>SE（効果音）</h2>
+        <p class="lead">講座では「効果音ラボ」からのダウンロードが紹介されています。</p>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1pwGQyy1kLXLe0-YpFGhZTTYmlrNiDMfD/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>使えそうな効果音をダウンロードし、1つのフォルダにまとめます。</li>
+<li>Premiere Proにインポートし、タイムライン上に配置します。</li>
+<li>「振幅と圧縮」→「ダイナミック」→「リミッター」にチェックし、-15〜-20 dB程度に設定します。</li></ol>
+      <div class="callout warn">素材を使う前に、利用規約・商用利用の可否・著作権上の問題がないかを確認してください。</div>
+      
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p11')">▶ 細かい解説 11｜音が出ないときの確認</a></div>
+    </div>
+    
+
+    
+<div class="panel" id="panel-ex3">
+      <div class="panel-head">
+        <span class="step-label">EXTRA</span>
+        <h2>画像挿入など</h2>
+        
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/15ZA9AgAPfM3dzjrB8z3YSB-faSwUjiaK/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>必要な画像をダウンロードします（利用規約・商用利用・著作権を確認）。</li>
+<li>インポートし、タイムライン上に配置します（上のトラックほど手前に表示）。</li>
+<li>「エフェクトコントロール」の「モーション」で「位置」と「スケール」を調整します。</li></ol>
+      
+      
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p1')">▶ 細かい解説 1｜調整レイヤーの使い方</a><a onclick="selectStep('p2')">▶ 細かい解説 2｜エフェクトの使い方</a><a onclick="selectStep('p17')">▶ 細かい解説 17｜便利なエフェクト｜隠す・切り取る・加工する</a></div>
+    </div>
+    
+
+    
+<div class="panel" id="panel-s6">
+      <div class="panel-head">
+        <span class="step-label">STEP 6</span>
+        <h2>BGM</h2>
+        
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1WeykPweq6lZuLwgVgtrL_tSAaul43gft/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>音楽素材をダウンロードします（商用利用・著作権を確認）。</li>
+<li>音声素材の下（A2、またはA3以降）に配置します。</li>
+<li>「振幅と圧縮」→「ダイナミック」→「リミッター」にチェックし、-20〜-30 dBに設定します。</li>
+<li>動画の終わりに合わせて長さをカットし、終端をドラッグしてフェードアウトを設定します。</li></ol>
+      <div class="callout info">最後は音を聴いて、BGMが自然に小さくなり動画と一緒に終わることを確認します。</div>
+      
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p6')">▶ 細かい解説 6｜BGMを伸ばして使う</a><a onclick="selectStep('p11')">▶ 細かい解説 11｜音が出ないときの確認</a><a onclick="selectStep('p18')">▶ 細かい解説 18｜便利な機能｜動き・つなぎ・音</a></div>
+    </div>
+    
+
+    
+<div class="panel" id="panel-s7">
+      <div class="panel-head">
+        <span class="step-label">STEP 7</span>
+        <h2>動画の書き出し・プロマネ</h2>
+        <p class="lead">完成した動画を、視聴・納品できるファイルにします。</p>
+      </div>
+      <div class="video-wrap">
+        <iframe src="https://drive.google.com/file/d/1cxDREFkDWRrrNinQhyZlSug6XDVOtCaF/preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <ol class="steps"><li>画面左上の「書き出し」をクリックします。</li>
+<li>ファイル名（末尾.mp4を残す）と保存先を指定します。</li>
+<li>「プリセット」で「高品質1080p HD」を選択し、右下の「書き出し」で完了です。</li>
+<li>編集データの共有を頼まれたら「ファイル」→「プロジェクトマネージャー」→保存先を「書き出し」フォルダに設定→オプション確認→OK。</li></ol>
+      <div class="callout info"><strong>重要｜生成されたフォルダごと共有</strong><br>編集に必要なデータをまとめて共有することで、依頼主が編集画面を確認したり続きを編集したりできます。</div>
+      <table class="settings"><tr><th>確認項目</th><th>講座での指定</th></tr><tr><td>ファイル名</td><td>末尾の .mp4 を残す</td></tr>
+<tr><td>保存先</td><td>動画編集 → 動画編集講座 → 書き出し</td></tr>
+<tr><td>プリセット</td><td>高品質1080p HD</td></tr></table>
+          <div class="related"><b>この内容に関連する細かい解説</b><a onclick="selectStep('p15')">▶ 細かい解説 15｜書き出しの設定と失敗したときの対処</a><a onclick="selectStep('p12')">▶ 細かい解説 12｜保存と自動保存で作業を守る</a></div>
+    </div>
+
+
+
+
+    
+<div class="panel" id="panel-p1">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その1</span>
+        <h2>調整レイヤーの使い方</h2>
+        <p class="lead">まとめて効かせる「透明なフタ」の作り方。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre01.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>プロジェクトパネル右下の「新規項目」→「調整レイヤー」→OK。</li><li>タイムラインで、効果をかけたいクリップの上のトラックにドラッグします。</li><li>端をドラッグして、かけたい範囲いっぱいに伸ばします。</li><li>調整レイヤーにエフェクトをかけると、下のすべてのクリップに効きます。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>動画全体の色味をそろえたいとき／明るさバラバラの素材をなじませたいとき／あとから効果を足したり消したりしたいとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p2">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その2</span>
+        <h2>エフェクトの使い方</h2>
+        <p class="lead">エフェクトの探し方・かけ方・コピーの方法。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre02.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>ウィンドウ→エフェクトでパネルを開き、検索窓で探します。</li><li>使いたいエフェクトをクリップへドラッグします。</li><li>エフェクトコントロールで数値を調整し、ストップウォッチでキーフレームを打ちます。</li><li>エフェクト名を選んでコピー→別のクリップにペーストで使い回せます。</li><li>「fx」マークでオン／オフを切り替えます。</li><li>2027年版では、エフェクトパネルが新しくなり（動くプレビュー）、エフェクトはプロパティパネルにカードとして表示されます。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>映像を見やすく整えたいとき／見せたくない部分をぼかしたいとき／動きをつけて目を引きたいとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p3">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その3</span>
+        <h2>テロップの色を一括変更</h2>
+        <p class="lead">テロップの色をまとめて直す方法。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre03.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>囲まなくても選べます。Aキー（トラック選択ツール）で1つ目のテロップをクリックすると、右側が全部選べます（タイムライン全体はCtrl＋A）。</li><li>エッセンシャルグラフィックスの「塗り」の色を変えます。</li><li>スタイルを使う方法：見た目を整えて「スタイルを作成」→他のテロップに適用します。</li><li>フォントはそのままにしたいときは「フォントを使用せずにスタイルを適用」を選びます。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>あとから色を変えたくなったとき／背景が変わって文字が読みにくくなったとき／全動画で色をそろえたいとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p4">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その4</span>
+        <h2>テロップの背景を一括変更</h2>
+        <p class="lead">テロップの背景をまとめて整える方法。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre04.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>テロップをすべて選びます。</li><li>エッセンシャルグラフィックスの「外観」で「背景」にチェックを入れます。</li><li>色・不透明度・サイズ・角の丸みを決めます（半透明の黒が読みやすい）。</li><li>文字の一部だけを選んだ状態だと背景は変わりません。クリップ全体を選んでから直します。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>明るい映像で白文字が読みにくいとき／映像がごちゃごちゃで文字が埋もれるとき／スマホの小さい画面で見る人が多いとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p5">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その5</span>
+        <h2>AIでテロップを自動で入れる</h2>
+        <p class="lead">文字起こしからキャプション（テロップ）を作る方法。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre05.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>ウィンドウ→テキストでパネルを開き、「文字起こし」タブへ。</li><li>「シーケンスを文字起こし」→言語を日本語にして開始します。</li><li>出てきた文字を確認し、間違い（人名・専門用語）を直します。</li><li>「キャプションを作成」で1行の最大文字数（15文字前後）と行数を決めて作成します。</li><li>見た目はまとめて変更できます。自由に編集したいときはグラフィックへの変換機能を使います。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>話が長い動画で手打ちが大変なとき／解説・講座など話が中心の動画／字幕を他の言語に翻訳したいとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p6">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その6</span>
+        <h2>BGMを伸ばして使う</h2>
+        <p class="lead">短いBGMを動画の長さに合わせる方法。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre06.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>BGMをコピーして続けて並べます（Altキー（Macはoption）を押しながらドラッグ）。</li><li>つなぎ目にクロスフェードを入れます。</li><li>または、エッセンシャルサウンドで「ミュージック」を選び、リミックスで動画の長さを入力します。</li><li>最後にフェードアウトを入れて自然に終わらせます。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>長い動画でBGM素材が足りないとき／短い曲を最後まで流したいとき／動画の長さをあとから変えても合わせ直したいとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p7">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その7</span>
+        <h2>全選択を最短で</h2>
+        <p class="lead">タイムラインの全選択のショートカットと、テロップだけを選ぶ方法。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre07.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>タイムラインを1回クリックして、Ctrl＋A（Macは⌘＋A）。</li><li>テロップだけ選ぶ：Aキー（トラック選択ツール）＋Shiftを押しながら1つ目をクリック。</li><li>選びたくないトラックの鍵（ロック）を押してからCtrl＋A。</li><li>選択解除はCtrl＋Shift＋A。</li><li>もう1つ便利な方法：テロップに同じ色のラベルをつけておき、1つ右クリック→「ラベル」→「ラベルグループを選択」で、同じ色が全部選べます。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>テロップの色・背景を一括で変えたいとき／クリップをまとめて動かす・消すとき／音量やエフェクトをまとめて整えるとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p8">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その8</span>
+        <h2>メディアオフラインの直し方</h2>
+        <p class="lead">素材が赤くなって映らないときの直し方。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre08.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>原因：素材のファイルを移動・名前変更して、場所を見失った状態です。</li><li>赤くなった素材を右クリック→「メディアをリンク」。</li><li>開いた画面で素材を探して選び、OKを押します。</li><li>予防：素材を1つのフォルダにまとめ、作業中に動かさない。外付けドライブはつないだままにします。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>開いたら画面が赤くなる／昨日まで映っていた素材が見られない／フォルダを動かしたら動画が壊れた</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p9">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その9</span>
+        <h2>再生のカクつきを直す</h2>
+        <p class="lead">プレビューが重いときの対処。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre09.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>プレビュー画面の「再生解像度」を1/2や1/4に下げます。</li><li>それでも重いときは「プロキシ」を使います（軽い編集用のコピー）。</li><li>読み込み時に「プロキシを作成」にチェックし、プロキシ切り替えボタンをオンにします。</li><li>書き出しは元の画質で行われます。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>再生するとカクカクする／動かすたびに固まる／音と映像がずれる</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p10">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その10</span>
+        <h2>パネルが消えたときの直し方</h2>
+        <p class="lead">パネルの配置を元に戻す方法。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre10.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>ウィンドウ→ワークスペースを開きます。</li><li>「保存したレイアウトにリセット」を押すと元の配置に戻ります。</li><li>1つだけ出したいときは、ウィンドウのメニューから名前を選びます（チェックなし＝閉じている）。</li><li>使いやすい配置ができたら、新しいワークスペースとして保存します。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>タイムラインが消えた／配置がぐちゃぐちゃになった／見慣れない画面になっている</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p11">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その11</span>
+        <h2>音が出ないときの確認</h2>
+        <p class="lead">音が出ないときのチェックの順番。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre11.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>トラックの「M」が光っていないか（ミュート）。</li><li>他のトラックに「S」（ソロ）が点いていないか。</li><li>環境設定→オーディオハードウェアで、出力先が使っているスピーカー／ヘッドホンか確認します。</li><li>パソコン本体の音量・ミュート、ヘッドホン／Bluetoothの接続も確認します。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>再生しても音が聞こえない／メーターは動くのに音が出ない／一部のクリップだけ音が出ない</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p12">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その12</span>
+        <h2>保存と自動保存で作業を守る</h2>
+        <p class="lead">落ちても大丈夫にする保存の習慣。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre12.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>こまめな保存：Ctrl＋S（Macは⌘＋S）。</li><li>環境設定→自動保存で、保存の間隔と残す数を決めます。</li><li>自動保存のファイルは、プロジェクトの近くの「自動保存」フォルダに入ります。落ちたときはここから開きます。</li><li>大きく変える前に「名前を付けて保存」で日付つきの控えを残します。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>作業中にアプリが落ちた／保存したつもりができていなかった／前の状態に戻りたくなった</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p13">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その13</span>
+        <h2>映像の黒い帯を消す</h2>
+        <p class="lead">黒い帯が出るとき（サイズ違い）の直し方。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre13.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>原因：シーケンスのサイズと素材のサイズが違うことです。</li><li>クリップを右クリック→「フレームサイズに合わせる」。</li><li>最初から合わせるには、素材を「新規項目」アイコンにドラッグして「クリップから新規シーケンス」を作ります。</li><li>縦動画はシーケンス設定でフレームサイズを横1080×縦1920にします。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>縦動画なのに上下に黒い帯／素材と動画のサイズが合わない／映像がはみ出す・小さい</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p14">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その14</span>
+        <h2>すき間・勝手に動く問題の直し方</h2>
+        <p class="lead">クリップのすき間と、勝手に動く動きへの対処。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre14.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>すき間を右クリック→「リップル削除」で、後ろが自動で詰まります。</li><li>映像と音が一緒に動くのはリンクのため。選んでCtrl＋L（Macは⌘＋L）でリンクを外す／つなぐ。</li><li>置けない・くっつきすぎるのはスナップの働き。Sキーでオン／オフします。</li><li>Shift＋Deleteで、削除と同時にすき間も詰められます。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>カットしたらすき間ができた／映像を動かすと音もついてくる／クリップが思った場所に置けない</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p15">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その15</span>
+        <h2>書き出しの設定と失敗したときの対処</h2>
+        <p class="lead">書き出しの基本設定と、失敗したときの確認。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre15.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>Ctrl＋M（Macは⌘＋M）で書き出し画面を開きます（先にタイムラインをクリック）。</li><li>形式はH.264、プリセットはYouTubeのフルHDを選び、出力名と保存場所を決めて「書き出し」。</li><li>失敗したときは、書き出し先をパソコン内のフォルダに変えてみます（外付けが原因のことがあります）。</li><li>空き容量を確認し、それでもだめならプロジェクト設定のレンダラーを「ソフトウェアのみ」に変えてみます。</li><li>本番の前に短い区間だけ書き出して、画質と音を確かめると安心です。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>書き出しが途中で止まる／書き出した動画が重すぎる／YouTubeに上げたら画質が悪い</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+
+    
+<div class="panel" id="panel-p16">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その16</span>
+        <h2>便利なエフェクト｜映像を整える</h2>
+        <p class="lead">色・ブラー・シャープ・ビネット・白黒。普段よく使う、映像を整えるエフェクト。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre16.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>カラー調整：露光量・コントラスト・色温度（2027年版は新しい「カラー」タブ。以前はLumetriカラー）。</li><li>ブラー（ガウス）：背景をぼかして文字を目立たせる／見せたくない部分に。</li><li>アンシャープマスク：少しピンボケした映像をくっきりさせます（かけすぎ注意）。</li><li>ビネット：画面の四隅を暗くして、視線を中央に集めます。</li><li>白黒：回想シーンや雰囲気を変えたいときに。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>暗い映像を明るくしたいとき／背景をぼかして主役を目立たせたいとき／雰囲気を変えたいとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p17">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その17</span>
+        <h2>便利なエフェクト｜隠す・切り取る・加工する</h2>
+        <p class="lead">モザイク・マスク・クロップ・Ultra キー・ワープスタビライザー。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre17.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>モザイク：名前や顔など見せたくない部分を隠します。</li><li>マスク：エフェクトをかける範囲を決めます。動く物には「マスクの追跡」。</li><li>クロップ：上下左右を切り取り、映り込んだ余計なものを消します。</li><li>Ultra キー：緑や青の背景を透明にして、好きな映像に差し替えます。</li><li>ワープスタビライザー：手ブレを自動補正します（解析に時間がかかります）。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>名前や顔を隠したいとき／余計なものが映り込んだとき／背景を差し替えたいとき／手ブレを直したいとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p18">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その18</span>
+        <h2>便利な機能｜動き・つなぎ・音</h2>
+        <p class="lead">ズーム・クロスディゾルブ・暗転・速度変更・ノイズ低減・自動ダッキング。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre18.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>拡大：エフェクトコントロールの「スケール」にキーフレームを打って、ゆっくりズーム。</li><li>クロスディゾルブ：ビデオトランジションから、つなぎ目にドラッグして場面をふわっと切り替えます。</li><li>ディップトゥブラック：動画の始まりと終わりを暗転させます。</li><li>速度・デュレーション：クリップを右クリック（Ctrl＋R）。早送り・スロー（2027年版は画面が新しくなっています）。</li><li>ノイズ低減：エッセンシャルサウンドで「会話」を選び、ノイズを低減にチェック。</li><li>自動ダッキング：エッセンシャルサウンドで「ミュージック」を選び、声のときだけBGMを小さくします。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>視線を引きつけたいとき／場面を自然に切り替えたいとき／雑音を減らしたいとき／声を聞き取りやすくしたいとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+    
+<div class="panel" id="panel-p19">
+      <div class="panel-head">
+        <span class="step-label">PREMIERE 編集講座　その19</span>
+        <h2>2027年版で変わったところ</h2>
+        <p class="lead">Premiere Pro 2027（バージョン27）の、今までと違う点。</p>
+      </div>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre19.mp4?v=2"></video>
+      </div>
+      <ol class="steps"><li>色の調整は、編集タブの隣にある新しい「カラー」タブへ。以前のLumetriカラーで直した色は、エフェクトコントロールで編集できます。</li><li>エフェクトパネルが新しくなり、動くプレビューで選べます。</li><li>映像・音声のエフェクトやマスクは、プロパティパネルの中にカードとして表示されます。</li><li>速度・デュレーションの画面が作り直され、自動ダッキングも改善されました。</li><li>注意：2027年版で保存したプロジェクトは、一つ前のバージョンでは開けません。動作にはApple siliconのMacか、Windows 11が必要です。</li><li>AIアシスタントなどの生成の機能は、Adobeの生成クレジットを使います。</li></ol>
+      <div class="callout info"><strong>こんなときに便利</strong><br>これからアップデートする人／講座の画面と違って戸惑ったとき</div>
+      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+    </div>
+
+
+ </div>
+ <div class="clearbar" id="clearbar"></div>
+</div>
+<div id="screen-boss" style="display:none"></div>
+<div id="overlay"></div>
+<script>
+
+const ITEMS={
+ s1:{name:'木の剣',icon:'🗡️',slot:'sword',tier:1,atk:1,desc:'はじめての剣。フォルダ整理のおまもり。'},
+ s2:{name:'革のぼうし',icon:'🧢',slot:'helm',tier:1,def:1,desc:'頭をまもる、じょうぶな革。'},
+ s3:{name:'木の盾',icon:'🛡️',slot:'shield',tier:1,def:1,desc:'配置が崩れてもへっちゃら。'},
+ s32:{name:'革の靴',icon:'👢',slot:'boots',tier:1,def:1,desc:'ショートカットで足どりが軽くなる。'},
+ boss1:{name:'銅の剣',icon:'⚔️',slot:'sword',tier:2,atk:3,desc:'スライムのドロップ品。切れ味アップ！'},
+ s4:{name:'鉄のかぶと',icon:'⛑️',slot:'helm',tier:2,def:2,desc:'ノイズからも耳をまもる。'},
+ s5:{name:'紅のマント',icon:'🧣',slot:'cape',tier:1,def:1,desc:'テロップみたいに目立つ赤。'},
+ boss2:{name:'鉄の剣',icon:'⚔️',slot:'sword',tier:3,atk:4,desc:'ゴーストを切りさいた鋭い剣。'},
+ ex1:{name:'鉄のよろい',icon:'🥋',slot:'armor',tier:1,def:3,desc:'デザインのこだわりが守りになる。'},
+ ex2:{name:'風の靴',icon:'👟',slot:'boots',tier:2,def:1,desc:'効果音みたいにシュッと速い。'},
+ ex3:{name:'鉄の盾',icon:'🛡️',slot:'shield',tier:2,def:2,desc:'画像をはさんでガッチリ防御。'},
+ s6:{name:'音のペンダント',icon:'🎵',slot:'pendant',tier:1,atk:2,desc:'BGMの魔力がこもっている。'},
+ boss3:{name:'竜の剣',icon:'🐲',slot:'sword',tier:4,atk:6,desc:'ドラゴンの牙から作られた青い剣。'},
+ s7:{name:'銀のかぶと',icon:'👑',slot:'helm',tier:3,def:3,desc:'書き出しの城の騎士のしるし。'},
+ boss4:{name:'伝説の剣',icon:'🌟',slot:'sword',tier:5,atk:10,desc:'魔王を倒した者だけが持てる黄金の剣。'},
+  p1:{name:'調整レイヤーの魔法のフタ',icon:'🪄',slot:'item',tier:1,atk:1,def:0,desc:'細かい解説でゲットしたアイテム。'},
+ p2:{name:'エフェクトの杖',icon:'🔮',slot:'item',tier:1,atk:0,def:1,desc:'細かい解説でゲットしたアイテム。'},
+ p3:{name:'色そろえの絵筆',icon:'🖌️',slot:'item',tier:1,atk:1,def:0,desc:'細かい解説でゲットしたアイテム。'},
+ p4:{name:'背景シールの巻物',icon:'📜',slot:'item',tier:1,atk:0,def:1,desc:'細かい解説でゲットしたアイテム。'},
+ p5:{name:'自動字幕のランプ',icon:'🪔',slot:'item',tier:1,atk:1,def:0,desc:'細かい解説でゲットしたアイテム。'},
+ p6:{name:'BGMのびーる笛',icon:'🎶',slot:'item',tier:1,atk:0,def:1,desc:'細かい解説でゲットしたアイテム。'},
+ p7:{name:'全選択の投げ縄',icon:'🪢',slot:'item',tier:1,atk:1,def:0,desc:'細かい解説でゲットしたアイテム。'},
+ p8:{name:'リンクのコンパス',icon:'🧭',slot:'item',tier:1,atk:0,def:1,desc:'細かい解説でゲットしたアイテム。'},
+ p9:{name:'カクつき消しの羽',icon:'🪶',slot:'item',tier:1,atk:1,def:0,desc:'細かい解説でゲットしたアイテム。'},
+ p10:{name:'レイアウトの地図',icon:'🗺️',slot:'item',tier:1,atk:0,def:1,desc:'細かい解説でゲットしたアイテム。'},
+ p11:{name:'音のとどくラッパ',icon:'📯',slot:'item',tier:1,atk:1,def:0,desc:'細かい解説でゲットしたアイテム。'},
+ p12:{name:'自動保存のお守り',icon:'🧿',slot:'item',tier:1,atk:0,def:1,desc:'細かい解説でゲットしたアイテム。'},
+ p13:{name:'黒帯消しのはさみ',icon:'✂️',slot:'item',tier:1,atk:1,def:0,desc:'細かい解説でゲットしたアイテム。'},
+ p14:{name:'すき間つめの接着剤',icon:'🧴',slot:'item',tier:1,atk:0,def:1,desc:'細かい解説でゲットしたアイテム。'},
+ p15:{name:'書き出しの鍵',icon:'🗝️',slot:'item',tier:1,atk:1,def:0,desc:'細かい解説でゲットしたアイテム。'},
+ p16:{name:'映像みがきのレンズ',icon:'🔍',slot:'item',tier:1,atk:0,def:1,desc:'細かい解説でゲットしたアイテム。'},
+ p17:{name:'モザイクの仮面',icon:'🎭',slot:'item',tier:1,atk:1,def:0,desc:'細かい解説でゲットしたアイテム。'},
+ p18:{name:'動きとつなぎの靴ひも',icon:'🧵',slot:'item',tier:1,atk:0,def:1,desc:'細かい解説でゲットしたアイテム。'},
+ p19:{name:'2027年版の星図',icon:'🌠',slot:'item',tier:1,atk:1,def:0,desc:'細かい解説でゲットしたアイテム。'},
+ boss5:{name:'伝説の王冠',icon:'👑',slot:'helm',tier:4,def:4,desc:'すべてを成し遂げた者の冠。金のオーラをまとう！'},
+};
+
+const MON={
+boss1:`<defs><radialGradient id="sl" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#c4f77a"/><stop offset="1" stop-color="#2e9e3a"/></radialGradient></defs>
+<ellipse cx="50" cy="95" rx="42" ry="5" fill="#0004"/>
+<path d="M8 82 C4 50 22 30 50 30 C78 30 96 50 92 82 C92 95 70 95 50 95 C30 95 8 95 8 82Z" fill="url(#sl)" stroke="#1f6b27" stroke-width="2.5"/>
+<path d="M16 88 q-5 9 0 12 q5 -3 0 -12z M82 90 q5 8 0 10 q-5 -3 0 -10z" fill="#4cc24f"/>
+<ellipse cx="31" cy="48" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-25 31 48)"/>
+<path d="M28 32 l0 -9 h10 l3 3 h13 v6z" fill="#f2c94c" stroke="#b8860b" stroke-width="1.5"/>
+<g transform="rotate(16 68 28)"><path d="M58 32 l0 -8 h9 l3 3 h10 v5z" fill="#ffd66b" stroke="#b8860b" stroke-width="1.5"/></g>
+<ellipse cx="37" cy="62" rx="10" ry="12" fill="#fff" stroke="#1f3d12" stroke-width="2"/><ellipse cx="63" cy="62" rx="10" ry="12" fill="#fff" stroke="#1f3d12" stroke-width="2"/>
+<circle cx="40" cy="64" r="5" fill="#111"/><circle cx="60" cy="64" r="5" fill="#111"/><circle cx="41.5" cy="62" r="1.5" fill="#fff"/><circle cx="61.5" cy="62" r="1.5" fill="#fff"/>
+<path d="M24 49 L47 57 M76 49 L53 57" stroke="#1f3d12" stroke-width="5" stroke-linecap="round"/>
+<path d="M30 78 Q50 94 70 78 Q50 84 30 78Z" fill="#2a0f0f"/><path d="M36 80 l3 6 l3 -5z M47 83 l3 6 l3 -6z M58 81 l3 5 l3 -7z" fill="#fff"/>`,
+boss2:`<defs><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f2ff"/><stop offset="1" stop-color="#9f90d4"/></linearGradient></defs>
+<path d="M2 28 l6 -8 l5 10 l6 -14 l5 12 M98 28 l-6 -8 l-5 10 l-6 -14 l-5 12" fill="none" stroke="#7a5cff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M18 94 L18 46 C18 14 82 14 82 46 L82 94 L72 85 L62 96 L50 85 L38 96 L28 85 Z" fill="url(#gh)" stroke="#6b5aa8" stroke-width="2.5"/>
+<path d="M18 58 Q3 60 5 76 Q13 70 20 72Z M82 58 Q97 60 95 76 Q87 70 80 72Z" fill="#cfc6f0" stroke="#6b5aa8" stroke-width="2"/>
+<ellipse cx="37" cy="44" rx="8" ry="11" fill="#241a45"/><ellipse cx="63" cy="44" rx="8" ry="11" fill="#241a45"/><circle cx="37" cy="46" r="3" fill="#ff5a5f"/><circle cx="63" cy="46" r="3" fill="#ff5a5f"/>
+<path d="M26 32 L45 38 M74 32 L55 38" stroke="#241a45" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="50" cy="70" rx="9" ry="12" fill="#241a45"/><ellipse cx="50" cy="76" rx="5" ry="5" fill="#7b2d5a"/>`,
+boss3:`<defs><linearGradient id="dr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a5f"/><stop offset="1" stop-color="#9b1030"/></linearGradient></defs>
+<path d="M24 54 L1 20 L16 30 L12 8 L30 28 L40 42Z" fill="#7a1230" stroke="#3b0a18" stroke-width="2"/><path d="M76 54 L99 20 L84 30 L88 8 L70 28 L60 42Z" fill="#7a1230" stroke="#3b0a18" stroke-width="2"/>
+<ellipse cx="50" cy="74" rx="26" ry="23" fill="url(#dr)" stroke="#5a0d22" stroke-width="2.5"/>
+<ellipse cx="50" cy="80" rx="15" ry="15" fill="#ffd9a0"/><path d="M43 77 h4 l5 -4 v15 l-5 -4 h-4z" fill="#b0003a"/><path d="M57 75 q4 4 0 8" stroke="#b0003a" fill="none" stroke-width="2"/>
+<path d="M30 28 L20 6 L42 22Z M70 28 L80 6 L58 22Z" fill="#f2e2b0" stroke="#8a6b2a" stroke-width="1.5"/>
+<ellipse cx="50" cy="40" rx="22" ry="19" fill="url(#dr)" stroke="#5a0d22" stroke-width="2.5"/>
+<ellipse cx="50" cy="50" rx="13" ry="9" fill="#e0405f" stroke="#5a0d22" stroke-width="1.5"/><circle cx="45" cy="48" r="1.8" fill="#3b0a18"/><circle cx="55" cy="48" r="1.8" fill="#3b0a18"/>
+<path d="M32 36 q6 -7 13 -1 q-6 5 -13 1z M68 36 q-6 -7 -13 -1 q6 5 13 1z" fill="#ffe14a" stroke="#3b0a18" stroke-width="1.2"/><rect x="38" y="31" width="2.4" height="6.5" fill="#111"/><rect x="59.6" y="31" width="2.4" height="6.5" fill="#111"/>
+<path d="M30 30 L46 34 M70 30 L54 34" stroke="#3b0a18" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M44 55 l2 5 l2 -5z M52 55 l2 5 l2 -5z" fill="#fff"/><path d="M42 62 Q50 66 58 62" stroke="#ff9f1c" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+boss4:`<defs><radialGradient id="dk" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#c05bb0"/><stop offset="1" stop-color="#5a1a70"/></radialGradient></defs>
+<path d="M4 98 L16 52 L84 52 L96 98Z" fill="#2b0a3d" stroke="#14041d" stroke-width="2"/><path d="M16 52 L32 74 L50 60 L68 74 L84 52 L84 44 L16 44Z" fill="#4a1466" stroke="#14041d" stroke-width="2"/>
+<path d="M30 28 Q8 22 8 4 Q28 8 38 22Z M70 28 Q92 22 92 4 Q72 8 62 22Z" fill="#efe0b4" stroke="#6b5a2a" stroke-width="1.8"/>
+<ellipse cx="50" cy="40" rx="24" ry="26" fill="url(#dk)" stroke="#2b0a3d" stroke-width="2.5"/>
+<path d="M28 34 L46 40 L44 48 L28 43Z M72 34 L54 40 L56 48 L72 43Z" fill="#ffe14a" stroke="#2b0a3d" stroke-width="1.5"/><circle cx="40" cy="43" r="2.6" fill="#d00000"/><circle cx="60" cy="43" r="2.6" fill="#d00000"/>
+<path d="M26 30 L46 38 M74 30 L54 38" stroke="#2b0a3d" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M30 56 Q50 72 70 56 Q50 63 30 56Z" fill="#240a30"/><path d="M36 58 l3 7 l3 -5z M58 60 l3 -5 l3 7z" fill="#fff"/>
+<circle cx="50" cy="82" r="11" fill="#fff" stroke="#e8b923" stroke-width="3"/><path d="M50 82 V74 M50 82 L56 85" stroke="#222" stroke-width="2.2" stroke-linecap="round"/>`,
+boss5:`<path d="M46 52 Q30 18 2 26 Q10 40 7 52 Q16 48 22 60 Q30 52 38 68 Q42 62 46 66Z" fill="#3a2d63" stroke="#1b1236" stroke-width="2"/>
+<g transform="translate(100,0) scale(-1,1)"><path d="M46 52 Q30 18 2 26 Q10 40 7 52 Q16 48 22 60 Q30 52 38 68 Q42 62 46 66Z" fill="#3a2d63" stroke="#1b1236" stroke-width="2"/></g>
+<ellipse cx="50" cy="64" rx="14" ry="22" fill="#4b3a82" stroke="#1b1236" stroke-width="2.5"/>
+<path d="M38 32 L33 10 L47 26Z M62 32 L67 10 L53 26Z" fill="#5a4799" stroke="#1b1236" stroke-width="2"/><path d="M38 28 L36 16 L44 26Z M62 28 L64 16 L56 26Z" fill="#ff9fb0"/>
+<circle cx="50" cy="42" r="16" fill="#5a4799" stroke="#1b1236" stroke-width="2.5"/>
+<circle cx="43" cy="41" r="4.6" fill="#ff3b5a"/><circle cx="57" cy="41" r="4.6" fill="#ff3b5a"/><circle cx="44.5" cy="39.5" r="1.4" fill="#fff"/><circle cx="58.5" cy="39.5" r="1.4" fill="#fff"/>
+<path d="M36 33 L47 38 M64 33 L53 38" stroke="#1b1236" stroke-width="3" stroke-linecap="round"/>
+<path d="M43 50 Q50 56 57 50" stroke="#1b1236" stroke-width="2" fill="none"/><path d="M45 50 l2 6 l2 -6z M51 50 l2 6 l2 -6z" fill="#fff"/>`,
+};
+const monSVG=(id,w)=>`<svg viewBox="0 0 100 100" style="width:${w||150}px;height:${w||150}px;overflow:visible">${MON[id]}</svg>`;
+const SLOTN={sword:'武器',shield:'盾',helm:'かぶと',armor:'よろい',cape:'マント',boots:'くつ',pendant:'おまもり',ring:'指輪',orb:'宝玉'};
+function curEq(){
+  const eq={sword:0,shield:0,helm:0,armor:0,cape:0,boots:0,pendant:0,ring:0,orb:0,aura:0};
+  STAGES.forEach(s=>{if(!S.cleared[s.id])return;const it=ITEMS[s.id];if(it.slot in eq)eq[it.slot]=Math.max(eq[it.slot],it.tier);});
+  if(S.cleared['boss5'])eq.aura=1;
+  return eq;
+}
+function stats(){let atk=1,def=0;STAGES.forEach(s=>{if(S.cleared[s.id]){const it=ITEMS[s.id];atk+=it.atk||0;def+=it.def||0;}});return{atk,def,hearts:Math.min(7,3+Math.floor(def/4))};}
+function heroArt(eq){
+  eq=eq||curEq();
+  const swc=['#a67c52','#c49a6c','#c8742b','#dfe6ea','#7ee0ff','#ffd24a'][eq.sword];
+  const swl=[16,19,21,23,26,28][eq.sword];
+  const armorC=['#2f80ed','#90a4ae','#ffe27a'][eq.armor];
+  const capeC=['#d62828','#a3123a','#f2b705'][eq.cape];
+  const bootC=['#2b2f6b','#6b4423','#2bc4e8'][eq.boots];
+  let h='';
+  if(eq.aura)h+=`<circle cx="20" cy="30" r="29" fill="#ffd86b" opacity=".38"/><circle cx="20" cy="30" r="22" fill="#fff6c8" opacity=".35"/>`;
+  h+=`<g class="hero-art"><g class="bodyg">`;
+  h+=`<path d="M11 24 L${eq.cape?1:4} ${eq.cape?50:46} L17 43 Z" fill="${capeC}"/>`;
+  h+=`<rect class="legL" x="13" y="40" width="6" height="14" rx="3" fill="${bootC}"/><rect class="legR" x="21" y="40" width="6" height="14" rx="3" fill="${bootC}"/>`;
+  if(eq.boots>=1)h+=`<rect x="12" y="50" width="8" height="4" rx="2" fill="${eq.boots===2?'#fff':'#4a2c14'}" opacity=".95"/><rect x="20" y="50" width="8" height="4" rx="2" fill="${eq.boots===2?'#fff':'#4a2c14'}" opacity=".95"/>`;
+  h+=`<rect x="10" y="22" width="20" height="20" rx="6" fill="${armorC}"/><rect x="10" y="34" width="20" height="4" fill="#f2c94c"/>`;
+  if(eq.armor>=1)h+=`<path d="M14 24 H26 L24 32 H16 Z" fill="#fff" opacity=".35"/>`;
+  if(eq.armor>=2)h+=`<path d="M20 25 l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff"/>`;
+  if(eq.pendant)h+=`<circle cx="20" cy="29" r="2.4" fill="#7ee0ff" stroke="#fff" stroke-width=".8"/>`;
+  h+=`<circle cx="20" cy="14" r="10" fill="#ffd9b3"/>`;
+  h+=`<path d="M9.5 12 Q20 -2 30.5 12 L30.5 9 Q20 -6 9.5 9Z" fill="#b5651d"/>`;
+  if(eq.helm===0)h+=`<rect x="9" y="8" width="22" height="4" rx="2" fill="#e63946"/>`;
+  if(eq.helm===1)h+=`<path d="M8 12 Q20 -6 32 12 L32 9 Q20 -10 8 9Z" fill="#8b5a2b"/><rect x="7" y="9" width="26" height="4" rx="2" fill="#6b4423"/>`;
+  if(eq.helm===2)h+=`<path d="M8.5 13 Q20 -7 31.5 13 L31.5 8 Q20 -10 8.5 8Z" fill="#b0bec5" stroke="#78909c" stroke-width=".8"/><rect x="8" y="9" width="24" height="3.5" fill="#90a4ae"/><path d="M20 -6 q4 -4 2 -8" stroke="#d62828" stroke-width="3" fill="none"/>`;
+  if(eq.helm===3)h+=`<path d="M8.5 13 Q20 -8 31.5 13 L31.5 8 Q20 -11 8.5 8Z" fill="#eceff1" stroke="#b0bec5" stroke-width=".8"/><path d="M8 9 l-5 -5 l6 2z M32 9 l5 -5 l-6 2z" fill="#fff" stroke="#b0bec5" stroke-width=".6"/>`;
+  if(eq.helm>=4)h+=`<path d="M8 9 L10 0 L15 6 L20 -2 L25 6 L30 0 L32 9 Z" fill="#ffd24a" stroke="#c8942b" stroke-width=".8"/><circle cx="20" cy="2" r="1.6" fill="#e63946"/><circle cx="12" cy="5" r="1.1" fill="#4fc3f7"/><circle cx="28" cy="5" r="1.1" fill="#4fc3f7"/>`;
+  h+=`<circle cx="16.5" cy="15" r="1.5" fill="#222"/><circle cx="23.5" cy="15" r="1.5" fill="#222"/><path d="M17 19 Q20 22 23 19" stroke="#b5503c" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+  if(eq.sword>=4)h+=`<rect x="30.2" y="${38-swl-1.5}" width="5.6" height="${swl+3}" rx="2" fill="${swc}" opacity=".35"/>`;
+  h+=`<rect x="31.5" y="${38-swl}" width="3" height="${swl}" rx="1" fill="${swc}" stroke="#7a8790" stroke-width=".5"/><rect x="29" y="35.5" width="8" height="3" rx="1" fill="#8b5a2b"/>`;
+  if(eq.sword===0)h+=`<rect x="31.5" y="${38-swl}" width="3" height="${swl}" rx="1.5" fill="#a67c52"/>`;
+  if(eq.shield)h+=`<ellipse cx="9" cy="32" rx="5.5" ry="7.5" fill="${['','#a9743a','#9aa7b0','#f2c94c'][eq.shield]}" stroke="#5c3a1a" stroke-width="1.2"/><circle cx="9" cy="32" r="1.8" fill="#fff" opacity=".6"/>`;
+  if(eq.orb)h+=`<circle cx="36" cy="6" r="3" fill="#c77dff" stroke="#fff" stroke-width=".8"/>`;
+  h+=`</g></g>`;
+  return h;
+}
+
+const STAGES = [
+ {id:'s1',  t:'フォルダの作成', short:'フォルダ', type:'lesson', area:0},
+ {id:'s2',  t:'プロジェクトの作成', short:'プロジェクト', type:'lesson', area:0},
+ {id:'s3',  t:'作業環境の統一', short:'作業環境', type:'lesson', area:0},
+ {id:'s32', t:'ショートカットキーの設定', short:'ショートカット', type:'lesson', area:0},
+ {id:'boss1', t:'ボス戦：ごちゃごちゃスライム', short:'BOSS 1', type:'boss', area:0},
+ {id:'s4',  t:'素材の調節・カット', short:'カット', type:'lesson', area:1},
+ {id:'s5',  t:'テロップ', short:'テロップ', type:'lesson', area:1},
+ {id:'boss2', t:'ボス戦：ノイズゴースト', short:'BOSS 2', type:'boss', area:1},
+ {id:'ex1', t:'テロップデザイン', short:'テロップ装飾', type:'lesson', area:2},
+ {id:'ex2', t:'SE（効果音）', short:'効果音', type:'lesson', area:2},
+ {id:'ex3', t:'画像挿入など', short:'画像挿入', type:'lesson', area:2},
+ {id:'s6',  t:'BGM', short:'BGM', type:'lesson', area:2},
+ {id:'boss3', t:'ボス戦：ボリュームドラゴン', short:'BOSS 3', type:'boss', area:2},
+ {id:'s7',  t:'動画の書き出し・プロマネ', short:'書き出し', type:'lesson', area:3},
+ {id:'boss4', t:'ラスボス戦：しめきり魔王', short:'LAST BOSS', type:'boss', area:3},
+ {id:'p1', t:'調整レイヤーの使い方', short:'調整レイヤー', type:'lesson', area:4},
+ {id:'p2', t:'エフェクトの使い方', short:'エフェクト', type:'lesson', area:4},
+ {id:'p3', t:'テロップの色を一括変更', short:'テロップ色', type:'lesson', area:4},
+ {id:'p4', t:'テロップの背景を一括変更', short:'テロップ背景', type:'lesson', area:4},
+ {id:'p5', t:'AIでテロップを自動で入れる', short:'AI字幕', type:'lesson', area:4},
+ {id:'p6', t:'BGMを伸ばして使う', short:'BGMのばす', type:'lesson', area:4},
+ {id:'p7', t:'全選択を最短で', short:'全選択', type:'lesson', area:4},
+ {id:'p8', t:'メディアオフラインの直し方', short:'オフライン', type:'lesson', area:4},
+ {id:'p9', t:'再生のカクつきを直す', short:'カクつき', type:'lesson', area:4},
+ {id:'p10', t:'パネルが消えたときの直し方', short:'パネル復活', type:'lesson', area:4},
+ {id:'p11', t:'音が出ないときの確認', short:'音が出ない', type:'lesson', area:4},
+ {id:'p12', t:'保存と自動保存で作業を守る', short:'自動保存', type:'lesson', area:4},
+ {id:'p13', t:'映像の黒い帯を消す', short:'黒い帯', type:'lesson', area:4},
+ {id:'p14', t:'すき間・勝手に動く問題の直し方', short:'すき間', type:'lesson', area:4},
+ {id:'p15', t:'書き出しの設定と失敗したときの対処', short:'書き出し失敗', type:'lesson', area:4},
+ {id:'p16', t:'便利なエフェクト｜映像を整える', short:'映像を整える', type:'lesson', area:4},
+ {id:'p17', t:'便利なエフェクト｜隠す・切り取る・加工する', short:'隠す・切る', type:'lesson', area:4},
+ {id:'p18', t:'便利な機能｜動き・つなぎ・音', short:'動き・つなぎ', type:'lesson', area:4},
+ {id:'p19', t:'2027年版で変わったところ', short:'2027年版', type:'lesson', area:4},
+ {id:'boss5', t:'裏ボス戦：つまずきコウモリ', short:'裏BOSS', type:'boss', area:4},
+];
+const AREAS = [
+ {n:'WORLD 1', name:'はじまりの草原', c1:'#a5e07b', c2:'#7fc95a', deco:['🌳','🌼','🌲','🍄','🌷']},
+ {n:'WORLD 2', name:'カットの森', c1:'#4fae6b', c2:'#2f8a55', deco:['🌲','🌲','🌳','🍂','🦉']},
+ {n:'WORLD 3', name:'エフェクトの山', c1:'#c9b79c', c2:'#a58f73', deco:['⛰️','🪨','🌋','🏔️','🦅']},
+ {n:'WORLD 4', name:'書き出しの城', c1:'#9f8bd6', c2:'#7864b8', deco:['🏰','🦇','🕯️','⚔️','🛡️']},
+ {n:'EXTRA WORLD', name:'つまずき解決の海島', c1:'#8fdcf2', c2:'#4fb7da', deco:['🌴','🐚','🦀','⛵','🐠']},
+];
+const BOSSES = {
+ boss1:{name:'ごちゃごちゃスライム', emoji:'🦠', q:[
+  {q:'案件フォルダの中に作る3つのフォルダは？', a:['プロジェクト・書き出し・素材','音楽・画像・動画','下書き・本番・予備'], ex:'案件ごとに「プロジェクト」「書き出し」「素材」の3つに分けて整理します。'},
+  {q:'Premiere Proは編集中、何を参照している？', a:['PC内のファイル','インターネット上の動画','スマホの写真アプリ'], ex:'PC内のファイルを参照して編集するので、編集中のプロジェクトや素材は消さないこと！'},
+  {q:'パネルの配置が崩れたとき、どうする？', a:['ワークスペース → 保存したレイアウトにリセット','パソコンを再起動する','プロジェクトを作り直す'], ex:'右上の「ワークスペース」から、保存したレイアウトにリセットできます。'},
+ ]},
+ boss2:{name:'ノイズゴースト', emoji:'👻', q:[
+  {q:'音声のノイズを減らすために追加するエフェクトは？', a:['クロマノイズ除去（重いノイズリダクション）','リミッター','フェードアウト'], ex:'「ノイズリダクション／レストレーション」→「クロマノイズ除去」を追加します。'},
+  {q:'カットするとき、編集点を追加するショートカットキーは？', a:['S','Q','F'], ex:'Sで編集点を追加、Qで不要部分を削除、Fでリップル削除でしたね。'},
+  {q:'テロップの黒い背景（長方形）の不透明度は？', a:['90','30','100（完全に不透明）'], ex:'背景の塗りは黒、不透明度は90。文字は少し透けて見やすくなります。'},
+ ]},
+ boss3:{name:'ボリュームドラゴン', emoji:'🐉', q:[
+  {q:'SE（効果音）のリミッターの目安は？', a:['−15〜−20 dB','0〜−5 dB','−40〜−50 dB'], ex:'効果音は「振幅と圧縮」→「ダイナミック」→「リミッター」で −15〜−20 dB 程度。'},
+  {q:'BGMのリミッターの目安は？', a:['−20〜−30 dB','−5〜−10 dB','0 dB'], ex:'BGMは声より小さく。−20〜−30 dB が目安です。'},
+  {q:'画像・効果音・音楽をダウンロードして使う前に必ず確認することは？', a:['利用規約・商用利用・著作権','ファイルの色','ダウンロードの速さ'], ex:'規約・商用利用の可否・著作権は必ず確認しましょう。'},
+  {q:'BGMの終わりはどうする？', a:['動画の長さに合わせてカットし、フェードアウト','そのままぶつっと切る','最後だけ音量を最大にする'], ex:'終端をドラッグしてフェードアウト。自然に小さくなって動画と一緒に終わります。'},
+ ]},
+ boss4:{name:'しめきり魔王', emoji:'👹', q:[
+  {q:'書き出しのプリセットは？', a:['高品質1080p HD','一番軽い設定','何でもよい'], ex:'講座では「高品質1080p HD」を選びます。'},
+  {q:'書き出すときのファイル名、必ず残すのは？', a:['末尾の .mp4','先頭の数字','日付の前に「最終」'], ex:'ファイル名の末尾の「.mp4」は消さずに残します。'},
+  {q:'編集データの共有を頼まれたら？', a:['ファイル → プロジェクトマネージャー','ファイル → 保存','ウィンドウ → ワークスペース'], ex:'「ファイル」→「プロジェクトマネージャー」で、保存先を「書き出し」フォルダに設定します。'},
+  {q:'共有するときは、どうやって渡す？', a:['生成されたフォルダごと共有','動画ファイルだけ','プロジェクトファイルだけ'], ex:'フォルダごと共有することで、依頼主が編集の続きを開けます。'},
+ ]},
+ boss5:{name:'つまずきコウモリ', emoji:'🦇', q:[
+  {q:'調整レイヤーにエフェクトをかけると、どうなる？', a:['下のすべてのクリップに効く','その調整レイヤーだけに効く','何も起きない'], ex:'調整レイヤーは透明なフタ。かけたエフェクトは、下にあるクリップすべてに効きます。'},
+  {q:'素材が赤くなる「メディアオフライン」。まず何をする？', a:['右クリック →「メディアをリンク」','プロジェクトを作り直す','パソコンを再起動する'], ex:'素材の場所を見失った状態。「メディアをリンク」で探し直します。予防は、作業中に素材を動かさないこと。'},
+  {q:'パネルが消えて画面が崩れた。直すには？', a:['ウィンドウ → ワークスペース → 保存したレイアウトにリセット','パソコンを買い替える','プロジェクトを閉じる'], ex:'ウィンドウ → ワークスペースから、保存したレイアウトにリセットできます。'},
+  {q:'再生がカクつくとき、最初に試すのは？', a:['再生解像度を1/2や1/4に下げる','書き出しを先にする','素材を全部消す'], ex:'再生解像度を下げるのが一番手軽。それでも重いときはプロキシを使います。'},
+  {q:'書き出し画面を開くショートカット（Macは⌘）は？', a:['Ctrl＋M','Ctrl＋Z','Ctrl＋A'], ex:'Ctrl＋M（Macは⌘＋M）で書き出し画面。先にタイムラインをクリックしておきます。'},
+ ]},
+};
+const TITLES=[[1,'見習い冒険者'],[3,'駆け出し編集者'],[6,'カット戦士'],[9,'テロップ使い'],[12,'音の魔術師'],[15,'書き出しの騎士'],[20,'つまずき解決の達人'],[27,'時短の達人'],[33,'動画編集マスター'],[36,'伝説の編集者']];
+const titleOf=lv=>{let t=TITLES[0][1];for(const[a,b]of TITLES)if(lv>=a)t=b;return t;};
+/* ---------- ログイン（名前＋4けたのあいことば）---------- */
+const API='';   // ← Googleスプレッドシート保存用のURL（GAS）。空のあいだは、この端末のブラウザにだけ保存
+let USER=null;  // {name,hash}
+let S={cleared:{},pos:0};
+const dn=n=>/さん$/.test(n)?n:n+'さん';
+const keyOf=u=>'game_free_v1_'+u.name;
+async function sha(t){
+  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
+  catch(e){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return 'x'+(h>>>0).toString(16);}
+}
+let saveT=null;
+function save(){
+  if(!USER)return;
+  try{localStorage.setItem(keyOf(USER),JSON.stringify(S));}catch(e){}
+  if(!API)return;
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{fetch(API+'?action=save&name='+encodeURIComponent(USER.name)+'&hash='+USER.hash+'&state='+encodeURIComponent(JSON.stringify(S))).catch(()=>{});},600);
+}
+const cnt=o=>Object.keys((o&&o.cleared)||{}).length;
+async function remoteLogin(u){
+  if(!API)return {ok:true,state:null};
+  try{const r=await fetch(API+'?action=login&name='+encodeURIComponent(u.name)+'&hash='+u.hash);return await r.json();}
+  catch(e){return {ok:true,state:null,offline:true};}
+}
+async function doLogin(){
+  const name=($('lg-name').value||'').trim().replace(/\s+/g,'');const pw=($('lg-pass').value||'').trim();
+  const msg=$('lg-msg');msg.textContent='';
+  if(!name){msg.textContent='なまえを入れてね';return;}
+  if(!/^[0-9]{4}$/.test(pw)){msg.textContent='あいことばは、数字4けただよ';return;}
+  const hash=await sha(name+':'+pw);
+  let users={};try{users=JSON.parse(localStorage.getItem('game_free_users')||'{}');}catch(e){}
+  if(users[name]&&users[name]!==hash){msg.textContent='あいことばが ちがうみたい。もう一度ためしてね';return;}
+  const u={name,hash};
+  const rem=await remoteLogin(u);
+  if(rem&&rem.ok===false){msg.textContent=rem.error||'あいことばが ちがうみたい';return;}
+  users[name]=hash;try{localStorage.setItem('game_free_users',JSON.stringify(users));}catch(e){}
+  let loc=null;try{loc=JSON.parse(localStorage.getItem(keyOf(u))||'null');}catch(e){}
+  USER=u;
+  const best=cnt(rem&&rem.state)>cnt(loc)?rem.state:loc;
+  S=best||{cleared:{},pos:0};
+  try{localStorage.setItem('game_free_last',JSON.stringify(u));}catch(e){}
+  save();
+  const was=cnt(S);
+  startGame(was>0?dn(name)+'、おかえりなさい！ つづきから はじめるよ':dn(name)+'、ようこそ！ ぼうけんの はじまりだ');
+}
+function logout(){
+  try{localStorage.removeItem('game_free_last');}catch(e){}
+  USER=null;S={cleared:{},pos:0};showLogin();
+}
+const SLOTS=['Aさん','Bさん','Cさん','Dさん','Eさん'];
+function slotInfo(n){let o=null;try{o=JSON.parse(localStorage.getItem('game_free_v1_'+n)||'null');}catch(e){}const c=cnt(o);return{c,lv:1+c};}
+function drawSlots(){
+  $('lg-slots').innerHTML=SLOTS.map((n,i)=>{const f=slotInfo(n);
+    return `<button class="slot" onclick="pickSlot('${n}')"><span class="sface c${i}">${n.charAt(0)}</span><span class="sname">${n}</span><span class="slv">${f.c?('Lv.'+f.lv+'　クリア '+f.c+'/'+N):'はじめて'}</span></button>`;}).join('');
+}
+function pickSlot(n){$('lg-name').value=n;$('lg-pass').value='';$('lg-pass').focus();$('lg-pick').textContent=n+' のあいことばを入れてね';}
+function showLogin(){
+  ['map','lesson','boss'].forEach(n=>$('screen-'+n).style.display='none');
+  $('hud').style.display='none';$('screen-login').style.display='block';
+  const last=(()=>{try{return JSON.parse(localStorage.getItem('game_free_last')||'null');}catch(e){return null;}})();
+  $('lg-name').value=last?last.name:'';$('lg-pass').value='';$('lg-pick').textContent='';drawSlots();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function startGame(msg){
+  $('screen-login').style.display='none';
+  init();if(msg)toast(msg);
+}
+function selectStep(id){
+  const i=STAGES.findIndex(x=>x.id===id);
+  if(i<0)return;
+  if(i>curIdx()){toast('まだ進めないよ。手前のステージをクリアしてね');return;}
+  const s=STAGES[i];if(s.type==='lesson')openLesson(i);else openBoss(i);
+}
+const N=STAGES.length;
+const curIdx=()=>{const i=STAGES.findIndex(x=>!S.cleared[x.id]);return i<0?N:i;};
+const level=()=>1+Object.keys(S.cleared).length;
+const $=id=>document.getElementById(id);
+
+/* ---------- マップ ---------- */
+const W=360,GAP=118,TOP=210,BOT=140;
+const EXTRA=46;
+const H=TOP+N*GAP+BOT+(AREAS.length-1)*EXTRA;
+const P=i=>({x:180+Math.sin(i*1.25)*100,y:H-BOT-i*GAP-STAGES[Math.min(i,N-1)].area*EXTRA});
+let pathEl,nodeLens=[];
+function buildMap(){
+  const svg=$('map');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  let h='<defs>';
+  AREAS.forEach((a,i)=>h+=`<linearGradient id="ag${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a.c1}"/><stop offset="1" stop-color="${a.c2}"/></linearGradient>`);
+  h+='<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#ff9fb0"/></linearGradient></defs>';
+  // ゴール空
+  h+=`<rect x="0" y="0" width="${W}" height="${TOP}" fill="url(#sky)"/>`;
+  // エリア背景（下から上へ）
+  const fl=AREAS.map((_,ai)=>{const idx=STAGES.map((s,i)=>s.area===ai?i:-1).filter(i=>i>=0);return [idx[0],idx[idx.length-1]];});
+  const yb=AREAS.map((_,ai)=>ai===0?H:(P(fl[ai-1][1]).y+P(fl[ai][0]).y)/2);
+  AREAS.forEach((a,ai)=>{
+    const top=(ai===AREAS.length-1)?TOP:yb[ai+1];
+    h+=`<rect x="0" y="${top}" width="${W}" height="${yb[ai]-top}" fill="url(#ag${ai})"/>`;
+  });
+  let seed=7;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  AREAS.forEach((a,ai)=>{
+    const top=(ai===AREAS.length-1)?TOP:yb[ai+1],bot=yb[ai];
+    for(let k=0;k<16;k++){
+      const y=top+30+rnd()*(bot-top-50);
+      let x=rnd()<.5?10+rnd()*52:W-62+rnd()*52;
+      if(STAGES.some((s,i)=>Math.hypot(P(i).x-x,P(i).y-y)<56))continue;
+      h+=`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${20+rnd()*14|0}" opacity=".95">${a.deco[k%a.deco.length]}</text>`;
+    }
+  });
+  // エリアの帯（道のあとに描く）
+  let bn='';
+  AREAS.forEach((a,ai)=>{
+    const y=ai===0?P(0).y+92:yb[ai];
+    bn+=`<g><rect x="0" y="${y-15}" width="${W}" height="30" fill="#000" opacity=".55"/><text x="14" y="${y}" fill="#ffd86b" font-size="10" font-weight="900" letter-spacing="2" dominant-baseline="central">${a.n}</text><text x="${ai===4?118:90}" y="${y}" fill="#fff" font-size="14" font-weight="900" dominant-baseline="central">${a.name}</text></g>`;
+  });
+  // 道
+  const pts=[];for(let i=0;i<=N;i++)pts.push(i===N?{x:180,y:TOP-60}:P(i));
+  let d=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=0;i<pts.length-1;i++){
+    const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    const c1x=p1.x+(p2.x-p0.x)/6,c1y=p1.y+(p2.y-p0.y)/6,c2x=p2.x-(p3.x-p1.x)/6,c2y=p2.y-(p3.y-p1.y)/6;
+    d+=` C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
+  h+=`<path d="${d}" fill="none" stroke="#00000033" stroke-width="22" stroke-linecap="round" transform="translate(0,3)"/>`;
+  h+=`<path id="road" d="${d}" fill="none" stroke="#f3dca0" stroke-width="16" stroke-linecap="round"/>`;
+  h+=`<path d="${d}" fill="none" stroke="#c99a4b" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>`;
+  // START / GOAL
+  h+=`<text x="${P(0).x}" y="${P(0).y+62}" text-anchor="middle" font-size="12" font-weight="900" fill="#fff" stroke="#0007" stroke-width="3" paint-order="stroke">⚑ START</text>`;
+  h+=`<text x="180" y="${TOP-84}" text-anchor="middle" font-size="46">🏆</text>`;
+  h+=`<text x="180" y="${TOP-112}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" stroke="#b0003a" stroke-width="4" paint-order="stroke">GOAL！ 動画編集マスター</text>`;
+  h+=bn;
+  h+='<g id="nodes"></g><g id="hero" class="hero"></g>';
+  svg.innerHTML=h;
+  pathEl=$('road');
+  // ノードの道上の長さ
+  const total=pathEl.getTotalLength();const samples=[];
+  for(let l=0;l<=total;l+=2){const p=pathEl.getPointAtLength(l);samples.push([l,p.x,p.y]);}
+  nodeLens=pts.map(q=>{let best=0,bd=1e9;for(const[l,x,y]of samples){const dd=(x-q.x)**2+(y-q.y)**2;if(dd<bd){bd=dd;best=l;}}return best;});
+}
+function drawNodes(){
+  const cur=curIdx();let h='';
+  STAGES.forEach((s,i)=>{
+    const p=P(i);const st=S.cleared[s.id]?'clear':(i===cur?'cur':'lock');const boss=s.type==='boss';
+    const r=boss?34:26;
+    let inner='';
+    if(boss)inner=st==='clear'?`<text class="emo" x="${p.x}" y="${p.y}">🏅</text>`:`<svg x="${p.x-26}" y="${p.y-26}" width="52" height="52" viewBox="0 0 100 100" style="pointer-events:none;overflow:visible">${MON[s.id]}</svg>`;
+    else if(st==='clear')inner=`<text class="emo" style="font-size:22px" x="${p.x}" y="${p.y}">⭐</text>`;
+    else if(st==='lock')inner=`<text class="emo" style="font-size:20px" x="${p.x}" y="${p.y}">🔒</text>`;
+    else inner=`<text class="num" x="${p.x}" y="${p.y}">${lessonNo(i)}</text>`;
+    const lw=Math.max(54,s.short.length*11+16);
+    h+=`<g class="node st-${st}${boss?' st-boss':''}" data-i="${i}">
+      ${st==='cur'?`<circle class="ring" cx="${p.x}" cy="${p.y}" r="${r+9}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5" opacity=".9"/>`:''}
+      <circle class="base" cx="${p.x}" cy="${p.y}" r="${r}"/>${inner}
+      <g class="lab"><rect x="${p.x-lw/2}" y="${p.y+r+5}" width="${lw}" height="18"/><text x="${p.x}" y="${p.y+r+14}">${s.short}</text></g>
+      ${st==='cur'?`<text class="here" x="${p.x}" y="${p.y-r-46}">▼ ここ！</text>`:''}
+    </g>`;
+  });
+  $('nodes').innerHTML=h;
+  document.querySelectorAll('.node').forEach(g=>g.addEventListener('click',()=>onNode(+g.dataset.i)));
+}
+const lessonNo=i=>STAGES.slice(0,i+1).filter(x=>x.type==='lesson').length;
+let heroPos={x:0,y:0};
+function setHero(len,face){
+  const p=pathEl.getPointAtLength(len);heroPos={x:p.x,y:p.y};
+  const f=face<0?-1:1;
+  $('hero').innerHTML=`<g transform="translate(${p.x.toFixed(1)},${(p.y+8).toFixed(1)}) scale(${(0.95*f).toFixed(2)},0.95) translate(-20,-54)">${heroArt()}</g>`;
+}
+function scrollToHero(smooth){
+  const svg=$('map');const sc=svg.getBoundingClientRect().width/W;
+  const top=svg.getBoundingClientRect().top+window.scrollY+heroPos.y*sc-window.innerHeight*0.55;
+  window.scrollTo({top:Math.max(0,top),behavior:smooth?'smooth':'instant'});
+}
+let walking=false;
+function walkTo(idx,cb){
+  const from=nodeLens[S.pos],to=nodeLens[idx];
+  if(from===to){S.pos=idx;save();cb&&cb();return;}
+  walking=true;const dir=to>from?1:-1;const t0=performance.now();const dur=Math.min(3200,Math.max(900,Math.abs(to-from)*9));
+  let lastX=null;
+  const step=now=>{
+    const k=Math.min(1,(now-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2*1;
+    const len=from+(to-from)*(0.15*k+0.85*e);
+    const p=pathEl.getPointAtLength(len);
+    const face=lastX===null?1:(p.x>=lastX?1:-1);if(Math.abs(p.x-(lastX??p.x))>.05)lastX=p.x;else if(lastX===null)lastX=p.x;
+    setHero(len,face);$('hero').classList.add('walking');
+    const sc=$('map').getBoundingClientRect().width/W;
+    const want=$('map').getBoundingClientRect().top+window.scrollY+heroPos.y*sc-window.innerHeight*0.55;
+    window.scrollTo({top:Math.max(0,want),behavior:'instant'});
+    if(k<1)requestAnimationFrame(step);
+    else{$('hero').classList.remove('walking');S.pos=idx;save();walking=false;cb&&cb();}
+  };
+  requestAnimationFrame(step);
+}
+/* ---------- HUD ---------- */
+function drawHud(){
+  const lv=level();const done=Object.keys(S.cleared).length;const st=stats();
+  $('hud').innerHTML=`<div class="in"><div class="face"><svg viewBox="0 0 40 56">${heroArt()}</svg></div>
+   <div class="grow"><div><span class="lvnum">Lv.${lv}</span><span class="ttl">${titleOf(lv)}</span> <span class="who">${USER?dn(USER.name):''}</span></div>
+   <div class="bar"><i style="width:${done/N*100}%"></i></div><div class="xp">クリア ${done} / ${N}　<b>⚔ ${st.atk}</b>　<b>🛡 ${st.def}</b></div></div>
+   <button class="bag" onclick="openBag()">🎒<span>そうび</span></button></div>`;
+}
+function openBag(){
+  const st=stats();const eq=curEq();
+  const have=STAGES.filter(s=>S.cleared[s.id]).length;
+  let grid='';STAGES.forEach(s=>{const it=ITEMS[s.id];const ok=!!S.cleared[s.id];
+    grid+=`<div class="it ${ok?'':'no'}"><div class="ic">${ok?it.icon:'❓'}</div><div class="nm">${ok?it.name:'？？？'}</div><div class="st">${ok?(it.atk?'⚔+'+it.atk:'')+(it.def?'🛡+'+it.def:''):s.type==='boss'?'ボスのドロップ':'クリアで入手'}</div></div>`;});
+  $('overlay').innerHTML=`<div class="card bagc"><h2 style="font-size:22px">🎒 そうび・もちもの</h2>
+   <div class="bagtop"><svg viewBox="-6 -16 52 74" style="width:110px;height:150px">${heroArt()}</svg>
+   <div><div class="tt">Lv.${level()}　${titleOf(level())}</div><p>⚔ こうげき ${st.atk}<br>🛡 ぼうぎょ ${st.def}<br>❤️ ボス戦のハート ${st.hearts}個<br>🎁 アイテム ${have} / ${N}</p></div></div>
+   <div class="itgrid">${grid}</div><button onclick="closeOv()">とじる</button></div>`;
+  $('overlay').classList.add('on');
+}
+/* ---------- 画面切替 ---------- */
+function show(name){
+  ['map','lesson','boss'].forEach(n=>$('screen-'+n).style.display=(n===name)?'block':'none');
+  $('hud').style.display=(name==='lesson')?'none':'block';
+  if(name!=='map')window.scrollTo({top:0,behavior:'instant'});
+}
+function onNode(i){
+  if(walking)return;
+  const cur=curIdx();
+  if(i>cur){toast('まだ進めないよ。手前のステージをクリアしてね');return;}
+  const s=STAGES[i];
+  if(s.type==='lesson')openLesson(i);else openBoss(i);
+}
+let toastT;function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:200;font-weight:700';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',2200);}
+/* ---------- レッスン ---------- */
+let lessonIdx=-1;
+function openLesson(i){
+  lessonIdx=i;const s=STAGES[i];
+  document.querySelectorAll('.panel').forEach(p=>p.style.display=(p.id==='panel-'+s.id)?'block':'none');
+  $('lessonTitle').textContent=`クエスト ${lessonNo(i)}：${s.t}`;
+  const cleared=!!S.cleared[s.id];
+  $('clearbar').innerHTML=cleared?`<span class="done">★ クリア済み（復習中）</span><div class="clearnote"><button class="clearbtn" style="font-size:14px;padding:10px 22px" onclick="backMap()">マップにもどる</button></div>`
+   :`<button class="clearbtn" onclick="clearLesson()">⚔ クエスト達成！</button><div class="clearnote">動画を見て、手を動かせたら押してね。レベルが上がって次の冒険へ！</div>`;
+  show('lesson');
+}
+function backMap(){
+  document.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(e){}});
+  show('map');drawHud();drawNodes();scrollToHero(false);
+}
+function clearLesson(){
+  const s=STAGES[lessonIdx];if(S.cleared[s.id])return;
+  document.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(e){}});
+  S.cleared[s.id]=true;save();
+  levelUp('クエストクリア！',()=>afterClear(),s.id);
+}
+function afterClear(){
+  show('map');drawHud();drawNodes();scrollToHero(false);
+  setTimeout(()=>{const nxt=curIdx();walkTo(nxt,()=>{drawNodes();if(nxt>=N)finale();});},500);
+}
+function finale(){
+  confetti();$('overlay').innerHTML=`<div class="card"><h2>ALL CLEAR!</h2><div class="big">🏆</div><p>おめでとう！ぜんぶのクエストとボスをクリアしました。</p><div class="tt">称号：${titleOf(level())}</div><p>あとは、たくさん作って、たくさん公開するだけ。冒険はここからが本番です。</p><button onclick="closeOv()">マップを見る</button></div>`;
+  $('overlay').classList.add('on');
+}
+/* ---------- レベルアップ ---------- */
+function levelUp(msg,cb,sid){
+  const lv=level();const before=titleOf(lv-1),after=titleOf(lv);const it=sid?ITEMS[sid]:null;
+  confetti();
+  $('overlay').innerHTML=`<div class="card"><h2>LEVEL UP!</h2><p>${msg}</p><div class="big">Lv.${lv-1} → Lv.${lv}</div>${before!==after?`<div class="tt">称号を獲得！「${after}」</div>`:`<div class="tt">${after}</div>`}
+   ${it?`<div class="gift"><div class="gt">🎁 アイテムゲット！</div><div class="gi">${it.icon}</div><div class="gn">${it.name}</div><div class="gs">${it.atk?'⚔ こうげき +'+it.atk+'　':''}${it.def?'🛡 ぼうぎょ +'+it.def:''}</div><div class="gd">${it.desc}</div></div>
+   <div class="newhero"><svg viewBox="-6 -16 52 74" style="width:96px;height:130px">${heroArt()}</svg><div class="equ">${SLOTN[it.slot]}を そうびした！</div></div>`:''}
+   <button id="ovb">つぎの冒険へ ▶</button></div>`;
+  $('overlay').classList.add('on');
+  $('ovb').onclick=()=>{closeOv();cb&&cb();};
+}
+function closeOv(){$('overlay').classList.remove('on');}
+function confetti(){const em=['🎉','✨','⭐','🎊','💫'];for(let i=0;i<26;i++){const d=document.createElement('div');d.className='conf';d.textContent=em[i%em.length];d.style.left=Math.random()*100+'vw';d.style.animationDuration=(2+Math.random()*2)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000);}}
+/* ---------- ボス戦 ---------- */
+let B=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+function openBoss(i){
+  const s=STAGES[i];const b=BOSSES[s.id];
+  B={i,id:s.id,b,q:shuffle(b.q),k:0,hp:b.q.length,hearts:stats().hearts,max:stats().hearts,combo:0,locked:false,cleared:!!S.cleared[s.id]};
+  $('screen-boss').innerHTML=`<div class="arena">
+   <div class="arenaTop"><div class="bossname">${s.t.replace('：',' ／ ')}</div><button onclick="leaveBoss()">逃げる</button></div>
+   <div class="hpwrap"><div class="nm">ボス</div><div class="hpbar"><i id="bhp"></i></div></div>
+   <div class="hpwrap"><div class="nm">勇者</div><div class="hearts" id="hh"></div></div>
+   <div class="field"><div class="ground"></div><div id="bHero"><svg viewBox="0 0 40 56">${heroArt()}</svg></div><div id="bBoss">${monSVG(s.id,150)}</div><div class="slash" id="slash">💥</div><div class="dmg" id="dmg"></div></div>
+   <div class="qcard" id="qcard"></div></div>`;
+  show('boss');renderQ();updHud();
+}
+function leaveBoss(){show('map');drawHud();drawNodes();scrollToHero(false);}
+function updHud(){$('bhp').style.width=(B.hp/B.b.q.length*100)+'%';$('hh').textContent='❤️'.repeat(B.hearts)+'🖤'.repeat(B.max-B.hearts);}
+function renderQ(){
+  const q=B.q[B.k];const ch=shuffle(q.a.map((t,j)=>({t,ok:j===0})));B.locked=false;
+  $('qcard').innerHTML=`<div class="qn">QUESTION ${B.k+1}　— 正解するとこうげき！（まちがえた問題はもう一度出るよ）</div><div class="qt">${q.q}</div>
+   ${ch.map((c,j)=>`<button class="choice" data-ok="${c.ok?1:0}">${c.t}</button>`).join('')}
+   <div class="explain" id="ex"></div><button class="nextb" id="nb"></button>`;
+  document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>answer(b)));
+}
+function fx(sel,cls,ms){const e=$(sel);e.classList.remove(cls);void e.offsetWidth;e.classList.add(cls);setTimeout(()=>e.classList.remove(cls),ms);}
+function answer(btn){
+  if(B.locked)return;B.locked=true;
+  const ok=btn.dataset.ok==='1';
+  document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('ok');});
+  if(!ok)btn.classList.add('ng');
+  const q=B.q[B.k];const ex=$('ex');ex.style.display='block';ex.textContent=(ok?'⭕ せいかい！ ':'❌ ざんねん… ')+q.ex;
+  const dm=$('dmg');
+  if(ok){
+    $('bHero').classList.add('atk');setTimeout(()=>{fx('slash','on',500);fx('bBoss','hitB',400);B.combo++;dm.textContent=(B.combo>1?'COMBO x'+B.combo+'! ':'HIT! ')+Math.round(stats().atk*(1+0.25*(B.combo-1)));dm.style.right='18%';dm.style.bottom='120px';fx('dmg','on',800);B.hp--;updHud();},220);
+    setTimeout(()=>$('bHero').classList.remove('atk'),600);
+  }else{
+    $('bBoss').classList.add('bossAtk');setTimeout(()=>{fx('bHero','hitH',400);B.combo=0;dm.textContent='−1';dm.style.left='14%';dm.style.right='auto';dm.style.bottom='110px';fx('dmg','on',800);B.hearts--;updHud();B.q.push(q);},220);
+    setTimeout(()=>$('bBoss').classList.remove('bossAtk'),600);
+  }
+  const nb=$('nb');nb.style.display='block';
+  setTimeout(()=>{
+    if(B.hp<=0){nb.textContent='🎉 とどめ！ボスをたおした！';nb.onclick=winBoss;}
+    else if(B.hearts<=0){nb.textContent='💀 やられた… もう一度挑戦';nb.onclick=()=>openBoss(B.i);}
+    else{nb.textContent='つぎの問題へ ▶';nb.onclick=()=>{B.k++;renderQ();};}
+  },700);
+}
+function winBoss(){
+  const s=STAGES[B.i];
+  if(S.cleared[s.id]){leaveBoss();return;}
+  S.cleared[s.id]=true;save();confetti();
+  levelUp(`${B.b.name}をたおした！`,()=>afterClear(),s.id);
+}
+/* ---------- 起動 ---------- */
+function resetGame(){if(confirm('冒険を最初からやり直しますか？（'+(USER?dn(USER.name)+'の':'')+'クリアの記録が消えます）')){S={cleared:{},pos:0};save();init();}}
+function init(){
+  buildMap();drawHud();drawNodes();
+  const cur=curIdx();
+  if(S.pos>cur||S.pos<0)S.pos=cur;
+  setHero(nodeLens[S.pos],1);show('map');scrollToHero(false);
+  if(S.pos!==cur)setTimeout(()=>walkTo(cur,()=>drawNodes()),600);
+}
+try{history.scrollRestoration='manual';}catch(e){}
+window.addEventListener('DOMContentLoaded',()=>{showLogin();});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<script>
+document.querySelectorAll('video[data-hls]').forEach(function(v){
+  var src = v.getAttribute('data-hls');
+  v.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = src; }
+  else if (window.Hls && Hls.isSupported()) { var h = new Hls(); h.loadSource(src); h.attachMedia(v); }
+});
+</script>
+</body></html>
