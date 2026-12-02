@@ -901,7 +901,7 @@ function curEq(){
   if(S.cleared['boss5'])eq.aura=1;
   return eq;
 }
-function stats(){let atk=1,def=0;STAGES.forEach(s=>{if(S.cleared[s.id]){const it=ITEMS[s.id];atk+=it.atk||0;def+=it.def||0;}});return{atk,def,hearts:Math.min(7,3+Math.floor(def/4))};}
+function stats(){let atk=1+Object.keys(S.badges||{}).length,def=0;STAGES.forEach(s=>{if(S.cleared[s.id]){const it=ITEMS[s.id];atk+=it.atk||0;def+=it.def||0;}});return{atk,def,hearts:Math.min(7,3+Math.floor(def/4))};}
 function heroArt(eq){
   eq=eq||curEq();
   const swc=['#a67c52','#c49a6c','#c8742b','#dfe6ea','#7ee0ff','#ffd24a'][eq.sword];
@@ -986,7 +986,7 @@ const BOSSES = {
   {q:'Premiere Proは編集中、何を参照している？', a:['PC内のファイル','インターネット上の動画','スマホの写真アプリ'], ex:'PC内のファイルを参照して編集するので、編集中のプロジェクトや素材は消さないこと！'},
   {q:'パネルの配置が崩れたとき、どうする？', a:['ワークスペース → 保存したレイアウトにリセット','パソコンを再起動する','プロジェクトを作り直す'], ex:'右上の「ワークスペース」から、保存したレイアウトにリセットできます。'},
  ]},
- boss2:{name:'ノイズゴースト', emoji:'👻', q:[
+ boss2:{name:'ノイズゴースト', emoji:'👻', sim:'renshuu.html?set=cut', q:[
   {q:'音声のノイズを減らすために追加するエフェクトは？', a:['クロマノイズ除去（重いノイズリダクション）','リミッター','フェードアウト'], ex:'「ノイズリダクション／レストレーション」→「クロマノイズ除去」を追加します。'},
   {q:'カットするとき、編集点を追加するショートカットキーは？', a:['S','Q','F'], ex:'Sで編集点を追加、Qで不要部分を削除、Fでリップル削除でしたね。'},
   {q:'テロップの黒い背景（長方形）の不透明度は？', a:['90','30','100（完全に不透明）'], ex:'背景の塗りは黒、不透明度は90。文字は少し透けて見やすくなります。'},
@@ -997,16 +997,15 @@ const BOSSES = {
   {q:'画像・効果音・音楽をダウンロードして使う前に必ず確認することは？', a:['利用規約・商用利用・著作権','ファイルの色','ダウンロードの速さ'], ex:'規約・商用利用の可否・著作権は必ず確認しましょう。'},
   {q:'BGMの終わりはどうする？', a:['動画の長さに合わせてカットし、フェードアウト','そのままぶつっと切る','最後だけ音量を最大にする'], ex:'終端をドラッグしてフェードアウト。自然に小さくなって動画と一緒に終わります。'},
  ]},
- boss4:{name:'しめきり魔王', emoji:'👹', q:[
+ boss4:{name:'しめきり魔王', emoji:'👹', sim:'renshuu.html?set=boss4', q:[
   {q:'書き出しのプリセットは？', a:['高品質1080p HD','一番軽い設定','何でもよい'], ex:'講座では「高品質1080p HD」を選びます。'},
   {q:'書き出すときのファイル名、必ず残すのは？', a:['末尾の .mp4','先頭の数字','日付の前に「最終」'], ex:'ファイル名の末尾の「.mp4」は消さずに残します。'},
   {q:'編集データの共有を頼まれたら？', a:['ファイル → プロジェクトマネージャー','ファイル → 保存','ウィンドウ → ワークスペース'], ex:'「ファイル」→「プロジェクトマネージャー」で、保存先を「書き出し」フォルダに設定します。'},
   {q:'共有するときは、どうやって渡す？', a:['生成されたフォルダごと共有','動画ファイルだけ','プロジェクトファイルだけ'], ex:'フォルダごと共有することで、依頼主が編集の続きを開けます。'},
  ]},
- boss5:{name:'つまずきコウモリ', emoji:'🦇', q:[
+ boss5:{name:'つまずきコウモリ', emoji:'🦇', sim:'renshuu.html?set=chousei', q:[
   {q:'調整レイヤーにエフェクトをかけると、どうなる？', a:['下のすべてのクリップに効く','その調整レイヤーだけに効く','何も起きない'], ex:'調整レイヤーは透明なフタ。かけたエフェクトは、下にあるクリップすべてに効きます。'},
   {q:'素材が赤くなる「メディアオフライン」。まず何をする？', a:['右クリック →「メディアをリンク」','プロジェクトを作り直す','パソコンを再起動する'], ex:'素材の場所を見失った状態。「メディアをリンク」で探し直します。予防は、作業中に素材を動かさないこと。'},
-  {q:'パネルが消えて画面が崩れた。直すには？', a:['ウィンドウ → ワークスペース → 保存したレイアウトにリセット','パソコンを買い替える','プロジェクトを閉じる'], ex:'ウィンドウ → ワークスペースから、保存したレイアウトにリセットできます。'},
   {q:'再生がカクつくとき、最初に試すのは？', a:['再生解像度を1/2や1/4に下げる','書き出しを先にする','素材を全部消す'], ex:'再生解像度を下げるのが一番手軽。それでも重いときはプロキシを使います。'},
   {q:'書き出し画面を開くショートカット（Macは⌘）は？', a:['Ctrl＋M','Ctrl＋Z','Ctrl＋A'], ex:'Ctrl＋M（Macは⌘＋M）で書き出し画面。先にタイムラインをクリックしておきます。'},
  ]},
@@ -1016,7 +1015,7 @@ const titleOf=lv=>{let t=TITLES[0][1];for(const[a,b]of TITLES)if(lv>=a)t=b;retur
 /* ---------- ログイン（名前＋4けたのあいことば）---------- */
 const API='';   // ← Googleスプレッドシート保存用のURL（GAS）。空のあいだは、この端末のブラウザにだけ保存
 let USER=null;  // {name,hash}
-let S={cleared:{},pos:0};
+let S={cleared:{},pos:0,badges:{}};
 const dn=n=>/さん$/.test(n)?n:n+'さん';
 const keyOf=u=>'game_free_v1_'+u.name;
 async function sha(t){
@@ -1060,7 +1059,7 @@ async function doLogin(){
 }
 function logout(){
   try{localStorage.removeItem('game_free_last');}catch(e){}
-  USER=null;S={cleared:{},pos:0};showLogin();
+  USER=null;S={cleared:{},pos:0,badges:{}};showLogin();
 }
 const SLOTS=['Aさん','Bさん','Cさん','Dさん','Eさん'];
 function slotInfo(n){let o=null;try{o=JSON.parse(localStorage.getItem('game_free_v1_'+n)||'null');}catch(e){}const c=cnt(o);return{c,lv:1+c};}
@@ -1227,10 +1226,11 @@ function openBag(){
   const have=STAGES.filter(s=>S.cleared[s.id]).length;
   let grid='';STAGES.forEach(s=>{const it=ITEMS[s.id];const ok=!!S.cleared[s.id];
     grid+=`<div class="it ${ok?'':'no'}"><div class="ic">${ok?it.icon:'❓'}</div><div class="nm">${ok?it.name:'？？？'}</div><div class="st">${ok?(it.atk?'⚔+'+it.atk:'')+(it.def?'🛡+'+it.def:''):s.type==='boss'?'ボスのドロップ':'クリアで入手'}</div></div>`;});
+  const bgs=Object.values(S.badges||{}).map(b=>`<div class="it"><div class="ic">${b.icon}</div><div class="nm">${b.name}</div><div class="st">⚔+1</div></div>`).join('');
   $('overlay').innerHTML=`<div class="card bagc"><h2 style="font-size:22px">🎒 そうび・もちもの</h2>
    <div class="bagtop"><svg viewBox="-6 -16 52 74" style="width:110px;height:150px">${heroArt()}</svg>
    <div><div class="tt">Lv.${level()}　${titleOf(level())}</div><p>⚔ こうげき ${st.atk}<br>🛡 ぼうぎょ ${st.def}<br>❤️ ボス戦のハート ${st.hearts}個<br>🎁 アイテム ${have} / ${N}</p></div></div>
-   <div class="itgrid">${grid}</div><button onclick="closeOv()">とじる</button></div>`;
+   <div class="itgrid">${grid}</div>${bgs?`<h3 style="margin:12px 0 4px;font-size:16px">🏅 テストのごほうび（${Object.keys(S.badges).length}こ）</h3><div class="itgrid">${bgs}</div>`:''}<button onclick="closeOv()">とじる</button></div>`;
   $('overlay').classList.add('on');
 }
 /* ---------- 画面切替 ---------- */
@@ -1307,7 +1307,7 @@ function leaveBoss(){show('map');drawHud();drawNodes();scrollToHero(false);}
 function updHud(){$('bhp').style.width=(B.hp/B.b.q.length*100)+'%';$('hh').textContent='❤️'.repeat(B.hearts)+'🖤'.repeat(B.max-B.hearts);}
 function renderQ(){
   const q=B.q[B.k];const ch=shuffle(q.a.map((t,j)=>({t,ok:j===0})));B.locked=false;
-  $('qcard').innerHTML=`<div class="qn">QUESTION ${B.k+1}　— 正解するとこうげき！（まちがえた問題はもう一度出るよ）</div><div class="qt">${q.q}</div>
+  $('qcard').innerHTML=`<div class="qn">QUESTION ${B.k+1}　— 正解するとこうげき！（同じ問題は二度と出ないよ）</div><div class="qt">${q.q}</div>
    ${ch.map((c,j)=>`<button class="choice" data-ok="${c.ok?1:0}">${c.t}</button>`).join('')}
    <div class="explain" id="ex"></div><button class="nextb" id="nb"></button>`;
   document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>answer(b)));
@@ -1324,7 +1324,7 @@ function answer(btn){
     $('bHero').classList.add('atk');setTimeout(()=>{fx('slash','on',500);fx('bBoss','hitB',400);B.combo++;dm.textContent=(B.combo>1?'COMBO x'+B.combo+'! ':'HIT! ')+Math.round(stats().atk*(1+0.25*(B.combo-1)));dm.style.right='18%';dm.style.bottom='120px';fx('dmg','on',800);B.hp--;updHud();},220);
     setTimeout(()=>$('bHero').classList.remove('atk'),600);
   }else{
-    $('bBoss').classList.add('bossAtk');setTimeout(()=>{fx('bHero','hitH',400);B.combo=0;dm.textContent='−1';dm.style.left='14%';dm.style.right='auto';dm.style.bottom='110px';fx('dmg','on',800);B.hearts--;updHud();B.q.push(q);},220);
+    $('bBoss').classList.add('bossAtk');setTimeout(()=>{fx('bHero','hitH',400);B.combo=0;dm.textContent='−1';dm.style.left='14%';dm.style.right='auto';dm.style.bottom='110px';fx('dmg','on',800);B.hearts--;updHud();},220);
     setTimeout(()=>$('bBoss').classList.remove('bossAtk'),600);
   }
   const nb=$('nb');nb.style.display='block';
@@ -1335,13 +1335,26 @@ function answer(btn){
   },700);
 }
 function winBoss(){
+  if(B.b.sim&&!B.simDone){openSim();return;}
   const s=STAGES[B.i];
   if(S.cleared[s.id]){leaveBoss();return;}
   S.cleared[s.id]=true;save();confetti();
   levelUp(`${B.b.name}をたおした！`,()=>afterClear(),s.id);
 }
+/* ---------- 実技テスト（Premiere画面） ---------- */
+function openSim(){
+  const d=document.createElement('div');d.id='simov';
+  d.style.cssText='position:fixed;inset:0;z-index:500;background:#0b0b12;display:flex;flex-direction:column';
+  d.innerHTML='<div style="padding:8px 14px;color:#ffc83d;font-weight:800;display:flex;justify-content:space-between"><span>⚔ 最後の技：Premiere そっくりの画面で、習った操作をやってみよう</span><button onclick="closeSim()" style="background:#fff2;color:#fff;border:1px solid #fff5;border-radius:8px;padding:4px 12px;cursor:pointer">やめる</button></div><iframe src="'+B.b.sim+'&game=1" style="flex:1;border:0;width:100%"></iframe>';
+  document.body.appendChild(d);
+}
+function closeSim(){const d=$('simov');if(d)d.remove();}
+window.addEventListener('message',e=>{
+  if(e.data&&e.data.type==='test-clear'){S.badges=S.badges||{};S.badges[e.data.set+'_'+e.data.index]={icon:e.data.icon,name:e.data.name,desc:e.data.desc};save();try{drawHud();}catch(x){}}
+  if(e.data&&e.data.type==='mission-clear'&&B&&B.b.sim){B.simDone=true;closeSim();winBoss();}
+});
 /* ---------- 起動 ---------- */
-function resetGame(){if(confirm('冒険を最初からやり直しますか？（'+(USER?dn(USER.name)+'の':'')+'クリアの記録が消えます）')){S={cleared:{},pos:0};save();init();}}
+function resetGame(){if(confirm('冒険を最初からやり直しますか？（'+(USER?dn(USER.name)+'の':'')+'クリアの記録が消えます）')){S={cleared:{},pos:0,badges:{}};save();init();}}
 function init(){
   buildMap();drawHud();drawNodes();
   const cur=curIdx();

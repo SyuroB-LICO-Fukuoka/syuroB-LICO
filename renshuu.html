@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>練習｜Premiere Pro そっくり練習テスト</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#0d0d10;color:#d8d8de;font-family:'Hiragino Sans','Noto Sans JP',-apple-system,sans-serif;user-select:none;overflow:hidden;font-size:13px}
+#root{display:flex;flex-direction:column;height:100vh;min-width:1100px}
+/* ミッション帯（ゲーム部分） */
+#task{background:linear-gradient(90deg,#2b2340,#3a2a55);border-bottom:3px solid #ffc83d;padding:8px 16px;display:flex;gap:14px;align-items:center}
+#task .no{background:#ffc83d;color:#2b2340;font-weight:900;border-radius:20px;padding:5px 14px;font-size:14px;white-space:nowrap}
+#task .msg{flex:1;font-weight:800;font-size:17px;line-height:1.4;color:#fff}
+#task button{background:#ffffff22;color:#fff;border:1px solid #fff6;border-radius:8px;padding:7px 14px;cursor:pointer;font-family:inherit;font-size:13px}
+#steps{display:flex;gap:6px;padding:6px 16px;background:#1a1626}
+#steps i{flex:1;height:7px;border-radius:5px;background:#3a3a4a}
+#steps i.on{background:#ffc83d}#steps i.cur{background:#ff7a3d}
+/* Premiere風 */
+#app{flex:1;display:flex;flex-direction:column;min-height:0;background:#1d1d1f;position:relative}
+#mbar{height:24px;background:#2a2a2d;display:flex;gap:18px;align-items:center;padding:0 14px;font-size:12px;color:#bbb;border-bottom:1px solid #111}
+#mbar b{color:#fff}
+#ws{height:34px;background:#232326;display:flex;align-items:center;gap:22px;padding:0 16px;font-size:14px;color:#aaa;border-bottom:1px solid #111}
+#ws .on{color:#fff;font-weight:700;border-bottom:2px solid #5b9bff;padding:6px 2px}
+#ws .title{margin:0 auto;color:#ddd}
+#main{flex:1;display:grid;grid-template-columns:300px 1fr 300px;min-height:0;border-bottom:2px solid #111}
+.panel{background:#232326;display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid #111}
+.tabs{display:flex;gap:2px;border-bottom:1px solid #111;background:#1d1d1f}
+.tab{padding:8px 14px;font-size:13px;cursor:pointer;color:#9a9aa2;border-bottom:2px solid transparent}
+.tab.act{color:#fff;border-bottom-color:#5b9bff}
+.pbody{flex:1;padding:8px;overflow:auto;position:relative;min-height:0}
+.item{display:flex;align-items:center;gap:8px;padding:6px;border-radius:5px;font-size:13px;cursor:grab;border:1px solid transparent}
+.item:hover{background:#34343a}
+.item .th{width:56px;height:34px;border-radius:3px;background:linear-gradient(180deg,#8ec9ff 0 55%,#5a9e3f 55%);flex:none}
+.item.adj .th{background:#000;border:1px solid #777}
+.ptool{position:absolute;right:10px;bottom:8px}
+.newbtn{background:#3a3a40;border:1px solid #666;color:#fff;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.menu{position:absolute;right:10px;bottom:46px;background:#2e2e34;border:1px solid #777;border-radius:8px;padding:4px;display:none;z-index:20;min-width:190px;box-shadow:0 6px 20px #000a}
+.menu div{padding:8px 14px;font-size:13px;border-radius:5px;cursor:pointer}.menu div:hover{background:#4a82e0}
+.search{background:#151517;border:1px solid #444;border-radius:6px;color:#fff;padding:7px 9px;width:100%;font-family:inherit;font-size:13px;margin-bottom:8px}
+.tree{font-size:13px;color:#cfcfd6}
+.tree .fold{padding:3px 4px;color:#ddd}
+.tree .l1{padding-left:14px}.tree .l2{padding-left:28px}
+.fx{padding:5px 8px 5px 44px;font-size:13px;cursor:grab;border-radius:4px;margin:1px 0;display:flex;gap:6px;align-items:center}
+.fx:hover{background:#34343a}
+.fx::before{content:"▣";color:#7aa7ff;font-size:11px}
+.mon{background:#101012;display:flex;flex-direction:column;min-width:0;border-right:1px solid #111}
+.mon .head{padding:7px 14px;font-size:13px;color:#fff;border-bottom:1px solid #111;background:#1d1d1f}
+.mon .screen{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0}
+#preview{height:100%;max-height:100%;aspect-ratio:16/9;max-width:100%;border-radius:2px;overflow:hidden;position:relative;background:#000}
+#preview svg{width:100%;height:100%;display:block;transition:filter .5s}
+#preview.blur svg{filter:blur(9px)}
+.monbar{padding:6px 14px;font-size:14px;color:#6aa5ff;border-top:1px solid #111;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.monbar span+span{color:#ddd}
+.prop .sec{border-bottom:1px solid #111;padding:8px 10px}
+.prop .sec h5{margin:0 0 6px;font-size:13px;color:#fff}
+.prop .row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;color:#bbb}
+.prop .row b{color:#5b9bff;font-weight:600}
+#fxsec{display:none;background:#26303f}
+#fxsec.on{display:block}
+/* タイムライン */
+#tlwrap{height:236px;display:flex;background:#1d1d1f;flex:none}
+#tools{width:46px;background:#232326;border-right:1px solid #111;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:12px;color:#aaa;font-size:17px}
+#tools .on{color:#fff;background:#3a6fe0;border-radius:4px;padding:2px 6px}
+#tl{flex:1;position:relative;min-width:0;padding:6px 12px 0 0}
+#seqname{padding:4px 12px;font-size:13px;color:#fff}
+.rulerrow{display:flex}
+.rulerrow .sp{width:96px;flex:none}
+.ruler{flex:1;height:24px;position:relative;border-bottom:1px solid #444;font-size:11px;color:#999}
+.ruler span{position:absolute;top:4px}
+#tracks{position:relative}
+.track{display:flex;align-items:stretch;height:48px;border-bottom:1px solid #2a2a30}
+.track .lab{width:96px;flex:none;font-size:12px;color:#bbb;display:flex;align-items:center;gap:8px;padding-left:10px;background:#232326}
+.track .lab i{width:30px;height:24px;border-radius:3px;background:#2b4fa8;color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:12px}
+.lane{flex:1;position:relative;background:#1a1a1d}
+.lane.over{background:#26334f}
+.clip{position:absolute;top:3px;height:42px;border-radius:3px;font-size:12px;padding:3px 8px;overflow:hidden;white-space:nowrap;color:#fff}
+#clipV1{background:#3a1fb5;left:0;width:60%;border:1px solid #6e56e6;top:4px}
+#clipV2{background:#7d2a9b;border:2px solid #fff;cursor:grab;display:none}
+#clipV2 .edge{position:absolute;right:0;top:0;width:12px;height:100%;cursor:ew-resize;background:#ffffff66}
+#clipV2.hasfx::after{content:"fx";position:absolute;right:16px;top:3px;font-size:12px;color:#fff;font-style:italic;font-weight:900}
+#playhead{position:absolute;top:0;bottom:0;width:2px;background:#5b9bff;left:calc(96px + (100% - 96px) * 0.38);pointer-events:none;z-index:3}
+#goal{position:absolute;top:0;bottom:0;width:0;border-left:3px dashed #ffc83d;pointer-events:none;display:none;z-index:2}
+.dialog{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:30}
+.dialog .box{background:#2e2e34;border:1px solid #777;border-radius:10px;padding:20px 26px;min-width:340px}
+.dialog h4{margin:0 0 12px;font-size:15px}.dialog p{font-size:13px;color:#bbb;margin:5px 0}
+.dialog .ok{margin-top:14px;background:#4a82e0;border:0;color:#fff;border-radius:8px;padding:9px 26px;cursor:pointer;font-family:inherit;font-weight:800;font-size:14px}
+#ghost{position:fixed;pointer-events:none;z-index:99;background:#4a82e0cc;color:#fff;padding:5px 10px;border-radius:6px;font-size:13px;display:none}
+#clear{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:200}
+#clear .card{background:linear-gradient(180deg,#fff8d6,#ffe27a);color:#3a2200;border-radius:20px;padding:28px 38px;text-align:center;max-width:460px}
+#clear h2{margin:0 0 8px;font-size:32px}
+#clear button{margin-top:14px;background:#ff9f1c;border:0;border-radius:12px;font-weight:900;padding:12px 26px;font-size:16px;cursor:pointer;color:#3a2200;font-family:inherit}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000d;color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;display:none;z-index:150}
+
+.clip.aud{background:#1f7a52;border:1px solid #5fd6a0}
+.clip.part{border:1px solid #fff8}
+.clip.sel{outline:3px solid #ffc83d}
+.clip.unneed{background:repeating-linear-gradient(45deg,#3a1fb5,#3a1fb5 10px,#4a30c8 10px,#4a30c8 20px)}
+.kbd{display:inline-block;background:#fff;color:#2b2340;border-radius:5px;padding:1px 8px;font-weight:900;margin:0 3px}
+#phline{position:absolute;top:0;bottom:0;width:2px;background:#5b9bff;z-index:3;pointer-events:none}
+.ruler{cursor:pointer}
+.fxbadge::after{content:"fx";position:absolute;right:16px;top:3px;font-size:12px;color:#fff;font-style:italic;font-weight:900}
+.fade{position:absolute;right:0;top:0;bottom:0;width:0;background:linear-gradient(to top left,#0009 50%,transparent 50%);display:none}
+#expo{flex:1;display:none;grid-template-columns:1fr 420px;min-height:0;background:#232326}
+#expo .l{display:flex;align-items:center;justify-content:center;background:#101012;padding:20px}
+#expo .r{padding:18px 22px;overflow:auto;border-left:1px solid #111}
+#expo label{display:block;font-size:12.5px;color:#aaa;margin:14px 0 5px}
+#expo select,#expo input{width:100%;background:#151517;color:#fff;border:1px solid #555;border-radius:6px;padding:9px;font-size:14px;font-family:inherit}
+#expo .go{margin-top:22px;width:100%;background:#3a6fe0;color:#fff;border:0;border-radius:8px;padding:13px;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit}
+#prog{height:12px;background:#333;border-radius:6px;margin-top:16px;display:none;overflow:hidden}#prog i{display:block;height:100%;width:0;background:#4cd98a;transition:width .25s}
+#ws span{cursor:pointer}
+
+#tlwrap{height:206px!important}
+#pills{display:flex;gap:6px;padding:5px 16px;background:#14101f;flex-wrap:wrap}
+.pill{background:#2a2540;color:#ccc;border:2px solid transparent;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.pill span{display:inline-block;background:#fff3;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;margin-right:2px}
+.pill.cur{border-color:#ffc83d;color:#fff}.pill.ok{background:#1f6b45;color:#fff}
+#steps i{flex:1}
+.mm{cursor:pointer;padding:3px 6px;border-radius:4px}.mm:hover,.mm.open{background:#3a3a40;color:#fff}
+#mbar{position:relative}
+#dd{position:absolute;top:24px;background:#2e2e34;border:1px solid #777;border-radius:8px;padding:4px;min-width:220px;display:none;z-index:60;box-shadow:0 6px 20px #000a}
+#dd div{padding:8px 14px;font-size:13px;border-radius:5px;cursor:pointer;color:#eee}#dd div:hover{background:#4a82e0}
+.track{height:42px!important}.clip{cursor:grab}.clip .nm{pointer-events:none}
+.clip.adjc{background:#7d2a9b;border:1px solid #d7a6ee}
+#clipx{display:none}
+.clip.sel{outline:3px solid #fff}
+.clip.hasfx::after{content:"fx";position:absolute;right:16px;top:3px;font-size:12px;color:#fff;font-style:italic;font-weight:900}
+.clip .edge{position:absolute;right:0;top:0;width:12px;height:100%;cursor:ew-resize;background:#ffffff44}
+.clip .xd{position:absolute;left:0;top:0;bottom:0;width:22px;background:linear-gradient(to right,#fff9,transparent)}
+#clip_V1,.lane .clip{top:3px;height:36px}
+.clip:not(.aud):not(.adjc){background:#3a1fb5;border:1px solid #6e56e6}
+.clip.aud{background:#1f7a52;border:1px solid #5fd6a0}
+.mark{position:absolute;top:0;bottom:0;width:0;border-left:3px dashed #ffc83d;pointer-events:none;z-index:2}
+#marks{position:absolute;inset:0;pointer-events:none}
+.monbar{align-items:center}.monbar button{background:#3a6fe0;color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer}
+#expo .pv{width:90%;max-width:640px;aspect-ratio:16/9;background:#8ec9ff;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px}
+#fcheck{font-size:12px;margin-top:4px}
+#dlg{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50}
+#dlg select,#dlg input{background:#151517;color:#fff;border:1px solid #555;border-radius:6px;padding:8px;margin-top:4px}
+.menu{bottom:46px}
+#clear .card{position:relative;background:linear-gradient(180deg,#fffbe0,#ffd84a);color:#3a2200;border-radius:26px;padding:34px 48px;text-align:center;max-width:560px;box-shadow:0 0 0 6px #fff8,0 20px 60px #000a;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+#clear .stars{font-size:46px;color:#ff9f1c;letter-spacing:8px;animation:pop .8s}
+#clear h2{font-size:56px;margin:6px 0 4px;color:#d9480f;text-shadow:3px 3px 0 #fff}
+#clear .cnt{font-weight:900;font-size:15px;background:#3a2200;color:#ffe27a;display:inline-block;border-radius:999px;padding:4px 16px;margin-bottom:10px}
+#clear p{font-weight:800;font-size:17px;line-height:1.6}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.conf{position:fixed;top:-40px;font-size:30px;z-index:300;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.stars{}
+.gift{background:#fff;border:3px dashed #ff9f1c;border-radius:16px;padding:10px 18px;margin:8px auto;max-width:360px;text-align:center}
+.gift .gt{font-weight:900;color:#d9480f;font-size:14px}.gift .gi{font-size:54px;line-height:1.2;animation:pop .6s .3s both}.gift .gn{font-weight:900;font-size:19px}.gift .gd{font-size:12.5px;color:#7a5a1f}
+</style></head><body>
+<div id="root">
+ <div id="task"><span class="no" id="tno"></span><span class="msg" id="stepmsg"></span><button onclick="hint()">ヒント</button><button onclick="resetTest()">このテストをやり直す</button></div>
+ <div id="pills"></div>
+ <div id="steps"></div>
+ <div id="app">
+  <div id="mbar"><b>Premiere</b><span class="mm" data-m="ファイル">ファイル</span><span class="mm" data-m="編集">編集</span><span class="mm" data-m="クリップ">クリップ</span><span class="mm" data-m="シーケンス">シーケンス</span><span class="mm" data-m="マーカー">マーカー</span><span class="mm" data-m="グラフィックとタイトル">グラフィックとタイトル</span><span class="mm" data-m="表示">表示</span><span class="mm" data-m="ウィンドウ">ウィンドウ</span><span class="mm" data-m="ヘルプ">ヘルプ</span><div id="dd"></div></div>
+  <div id="ws"><span>読み込み</span><span id="wsedit" class="on">編集 ⌄</span><span>カラー</span><span id="wsexp">書き出し</span><span class="title">ちょうせい練習 - 編集済み</span></div>
+  <div id="main">
+   <div class="panel">
+    <div class="tabs"><div class="tab act" data-tab="proj">プロジェクト</div><div class="tab" data-tab="fx">エフェクト</div></div>
+    <div class="pbody" id="p-proj"><div id="items"></div><div class="ptool"><button class="newbtn" id="newbtn">▣ 新規項目 ▾</button></div>
+      <div class="menu" id="menu"><div data-m="bin">ビン</div><div data-m="seq">シーケンス…</div><div data-m="adj">調整レイヤー…</div><div data-m="bar">カラーバー＆トーン…</div></div></div>
+    <div class="pbody" id="p-fx" style="display:none"><input class="search" id="fxsearch" placeholder="🔍 エフェクトを検索（例：ブラー）"><div id="fxlist" class="tree"></div></div>
+   </div>
+   <div class="mon"><div class="head">プログラム: シーケンス 01</div>
+    <div class="screen"><div id="preview"><svg viewBox="0 0 160 90"><rect width="160" height="50" fill="#8ec9ff"/><circle cx="130" cy="18" r="9" fill="#ffe27a"/><rect y="50" width="160" height="40" fill="#5a9e3f"/><rect x="40" y="42" width="60" height="6" rx="2" fill="#a0522d"/><rect x="44" y="48" width="4" height="12" fill="#6b3a1a"/><rect x="92" y="48" width="4" height="12" fill="#6b3a1a"/><circle cx="70" cy="30" r="6" fill="#ffd9b3"/><rect x="64" y="35" width="12" height="12" rx="3" fill="#fff"/></svg></div></div>
+    <div class="monbar"><span id="tc">00:00:00:00</span><button id="playbtn" title="再生">▶</button><span>00:00:06:06</span></div></div>
+   <div class="panel prop" style="border-right:0">
+    <div class="tabs"><div class="tab act">プロパティ</div><div class="tab">エフェクトコントロール</div></div>
+    <div class="pbody" style="padding:0" id="props"></div>
+   </div>
+  </div>
+  <div id="expo"><div class="l"><div class="pv">書き出しプレビュー</div></div>
+   <div class="r"><h3 style="margin:0 0 4px">書き出し設定</h3>
+    <label>形式</label><select disabled><option>H.264</option></select>
+    <label>プリセット</label><select id="preset"><option>選んでください</option><option>一番軽い（低画質 480p）</option><option>高品質1080p HD</option><option>YouTube 2160p 4K</option><option>Twitter 720p</option></select>
+    <label>ファイル名</label><input id="fname" autocomplete="off">
+    <div id="fcheck"></div>
+    <button class="go" id="go">書き出し</button><div id="prog"><i></i></div></div></div>
+  <div id="tlwrap">
+   <div id="tools"><span class="on">▶</span><span id="razor" title="カミソリ（S）">✂</span><span>✋</span><span>T</span></div>
+   <div id="tl">
+    <div id="seqname">× シーケンス 01 ≡</div>
+    <div class="rulerrow"><div class="sp"></div><div class="ruler" id="ruler"></div></div>
+    <div id="tracks">
+     <div class="track"><div class="lab"><i>V2</i> 🔓 👁</div><div class="lane" id="lane_V2"></div></div>
+     <div class="track"><div class="lab"><i>V1</i> 🔓 👁</div><div class="lane" id="lane_V1"></div></div>
+     <div class="track"><div class="lab"><i style="background:#2b6a4a">A1</i> M S</div><div class="lane" id="lane_A1"></div></div>
+     <div class="track"><div class="lab"><i style="background:#2b6a4a">A2</i> M S</div><div class="lane" id="lane_A2"></div></div>
+     <div id="marks"></div><div id="phline"></div>
+    </div>
+   </div>
+  </div>
+  <div class="dialog" id="dlg"></div>
+ </div>
+</div>
+<div id="ghost"></div><div class="toast" id="toast"></div>
+<div id="clear"><div class="card"><div class="stars">★ ★ ★</div><h2 id="cltitle">クリア！</h2><div class="cnt" id="clcnt"></div><p id="clmsg"></p><div class="gift" id="clgift"></div><button id="clnext">つぎのテストへ ▶</button></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const P=new URLSearchParams(location.search);
+/* ---------- 部品 ---------- */
+let N=100;
+const mk=(id,tr,l,w,name,kind,grp)=>({id,tr,l,w,name,kind,fx:[],grp:grp||null,spd:100});
+const base=o=>Object.assign({items:[{id:'it_clip',name:'demo_clip.mp4',kind:'video',w:.6}],clips:[],ph:.05,marks:[],tab:'proj',view:'edit',exp:{preset:'選んでください',name:'かいぎ_動画'},sel:null,saved:false,dlg:null,menu:null,pm:{dest:'デスクトップ'},played:false,usedM:false,exported:false,running:false,pmDone:false,search:''},o);
+const vid=(w,name)=>[mk('v1','V1',0,w,name||'demo_clip.mp4','video','g1'),mk('a1','A1',0,w,'voice.wav','audio','g1')];
+const adjFull=()=>mk('adj','V2',0,.6,'調整レイヤー','adj');
+const V1=S=>S.clips.filter(c=>c.tr==='V1').sort((a,b)=>a.l-b.l);
+const near=(a,b,t)=>Math.abs(a-b)<=t;
+const hasFx=(c,n)=>c&&c.fx.includes(n);
+/* ---------- 問題（シナリオ） ---------- */
+const SETS={
+chousei:{title:'調整レイヤー',boss:'つまずきコウモリ',tests:[
+ {short:'作って置く',title:'調整レイヤーを作って V2 に置く',goal:'調整レイヤーは、「新規項目」から作って、V2 に置くよ。',
+  init:()=>base({clips:vid(.6),items:[{id:'it_clip',name:'demo_clip.mp4',kind:'video',w:.6}]}),
+  steps:[
+  {msg:'プロジェクトパネル右下の「新規項目」→「調整レイヤー…」→ OK を押そう',hint:'右下の「新規項目 ▾」を押すと、メニューに「調整レイヤー…」が出るよ',allow:['new'],done:S=>S.items.some(i=>i.kind==='adj')},
+  {msg:'できた「調整レイヤー」を、タイムラインの <b>V2</b>（V1のすぐ上）にドラッグしよう',hint:'プロジェクトの「調整レイヤー」を、V2の行にドロップ',allow:['place'],check:ev=>ev.lane!=='V2'?'V2（V1のすぐ上の行）にドロップしてね':null,done:S=>S.clips.some(c=>c.kind==='adj'&&c.tr==='V2')}]},
+ {short:'長さをそろえる',title:'調整レイヤーを動画の長さに伸ばす',goal:'調整レイヤーは、動画の長さに合わせると、全部に効くよ。',
+  init:()=>base({clips:[...vid(.6),mk('adj','V2',0,.4,'調整レイヤー','adj')],marks:[.6]}),
+  steps:[{msg:'V2の調整レイヤーの<b>右はし</b>をドラッグして、下の動画の終わり（点線）まで伸ばそう',hint:'紫の帯の右はし（白っぽいところ）を右へ引っぱって、点線に合わせる',allow:['resize'],check:ev=>ev.w>.66?'伸ばしすぎ。動画の終わり（点線）までにしよう':null,done:S=>{const c=S.clips.find(c=>c.id==='adj');if(near(c.w,.6,.04)){c.w=.6;return true;}return false;}}]},
+ {short:'ぼかす',title:'調整レイヤーに「ブラー（ガウス）」をかける',goal:'調整レイヤーにかけたエフェクトは、下の動画ぜんぶに効くよ。',
+  init:()=>base({clips:[...vid(.6),adjFull()]}),
+  steps:[
+  {msg:'左の「<b>エフェクト</b>」タブを開こう',hint:'プロジェクトの右どなりの「エフェクト」',allow:[],done:S=>S.tab==='fx'},
+  {msg:'「ブラー（ガウス）」を、V2の調整レイヤーにドラッグしよう（検索に「ブラー」と入れると早いよ）',hint:'紫の帯の上にドロップ。ブラー（方向）などと間違えないでね',allow:['fx'],check:ev=>ev.id!=='adj'?'V2の紫の帯（調整レイヤー）の上にドロップしてね':(ev.name!=='ブラー（ガウス）'?'それは別のエフェクト。「ブラー（ガウス）」を使おう':null),done:S=>hasFx(S.clips.find(c=>c.id==='adj'),'ブラー（ガウス）')},
+  {msg:'モニターの <b>▶（再生）</b> を押して、動画全体がぼけたか確かめよう',hint:'プログラムモニターの下の ▶',allow:['play'],done:S=>S.played}]},
+ {short:'途中から効かせる',title:'途中から効かせる（調整レイヤーを切る）',goal:'調整レイヤーを切れば、効かせたい場所だけにエフェクトをかけられるよ。',
+  init:()=>base({clips:[...vid(.6),adjFull()],marks:[.3],ph:.05}),
+  steps:[
+  {msg:'ルーラー（時間の目盛り）をクリックして、<b>黄色い点線</b>に青い線（再生ヘッド）を合わせよう',hint:'ルーラーの数字の上を、点線の位置でクリック',allow:[],done:S=>near(S.ph,.3,.02)},
+  {msg:'V2の調整レイヤーを<b>クリックして選ぼう</b>',hint:'V2の紫の帯をクリック（選ぶと白い枠が出る）',allow:[],done:S=>S.sel==='adj'},
+  {msg:'キーボードの <span class="kbd">S</span> を押して、調整レイヤーを切ろう（先に画面を1回クリック）',hint:'Sキー＝編集点の追加。右の ✂ でもOK',allow:['split'],done:S=>S.clips.filter(c=>c.kind==='adj').length===2},
+  {msg:'<b>右がわの帯</b>をクリックして選び、「<b>Lumetri カラー</b>」を、その右がわの帯にドラッグしよう',hint:'エフェクトタブ → 検索に「Lumetri」→ 点線より右の紫の帯へ',allow:['fx'],check:ev=>(ev.id!=='adj_r')?'点線より右がわの紫の帯にドロップしてね':(ev.name!=='Lumetri カラー'?'「Lumetri カラー」を使おう':null),done:S=>hasFx(S.clips.find(c=>c.id==='adj_r'),'Lumetri カラー')}]},
+ {short:'消す',title:'いらなくなった調整レイヤーを消す',goal:'調整レイヤーを消せば、エフェクトは全部いっしょに外れるよ。',
+  init:()=>{const a=adjFull();a.fx=['ブラー（ガウス）'];return base({clips:[...vid(.6),a]});},
+  steps:[
+  {msg:'ぼけているのは、V2の調整レイヤーのせい。まず、それを<b>クリックして選ぼう</b>',hint:'V2の紫の帯をクリック',allow:[],done:S=>S.sel==='adj'},
+  {msg:'キーボードの <span class="kbd">Delete</span> を押して消そう',hint:'Deleteキー（Macは delete）。V2は空だから、Fでなくてもすき間は気にしなくてOK',allow:['delete'],done:S=>!S.clips.some(c=>c.kind==='adj')}]}
+]},
+cut:{title:'カット',boss:'ノイズゴースト',tests:[
+ {short:'前を消す',title:'いらない「前」を切って消す',goal:'Sで切って、Fで消すと、すき間なくつながるよ。',
+  init:()=>base({clips:vid(.8,'interview.mp4'),marks:[.3],ph:.05}),
+  steps:[
+  {msg:'ルーラーをクリックして、<b>黄色い点線</b>に再生ヘッドを合わせよう',hint:'ルーラーの数字の上を、点線の位置でクリック',allow:[],done:S=>near(S.ph,.3,.02)},
+  {msg:'<span class="kbd">S</span> を押して、編集点を作ろう（先に画面を1回クリック）',hint:'Sキー＝編集点の追加。右の ✂ でもOK',allow:['split'],check:(ev,S)=>near(S.ph,.3,.03)?null:'点線からずれてるよ',done:S=>V1(S).length===2},
+  {msg:'点線より<b>左（いらない部分）</b>をクリックして選ぼう',hint:'左のクリップをクリック',allow:[],done:S=>{const c=S.clips.find(c=>c.id===S.sel);return c&&c.tr==='V1'&&c.l<.1;}},
+  {msg:'<span class="kbd">F</span> を押して、リップル削除（すき間をつめて消す）しよう',hint:'Fキー＝リップル削除。Deleteだとすき間が残るよ',allow:['ripple'],done:S=>V1(S).length===1&&near(V1(S)[0].w,.5,.01)}]},
+ {short:'真ん中を消す',title:'まん中のいらない所を2か所で切って消す',goal:'前後を切って、間をFで消す。これが、いちばんよく使うカットだよ。',
+  init:()=>base({clips:vid(.8,'interview.mp4'),marks:[.25,.45],ph:.05}),
+  steps:[
+  {msg:'1つ目の点線（左）に再生ヘッドを合わせよう',hint:'ルーラーの左の点線の位置をクリック',allow:[],done:S=>near(S.ph,.25,.02)},
+  {msg:'<span class="kbd">S</span> で編集点を作ろう',hint:'Sキー',allow:['split'],check:(ev,S)=>near(S.ph,.25,.03)?null:'点線からずれてるよ',done:S=>V1(S).length===2},
+  {msg:'2つ目の点線（右）に再生ヘッドを合わせよう',hint:'ルーラーの右の点線の位置をクリック',allow:[],done:S=>near(S.ph,.45,.02)},
+  {msg:'もう一度 <span class="kbd">S</span> で編集点を作ろう',hint:'Sキー',allow:['split'],check:(ev,S)=>near(S.ph,.45,.03)?null:'点線からずれてるよ',done:S=>V1(S).length===3},
+  {msg:'<b>まん中</b>のクリップ（点線と点線の間）をクリックして選ぼう',hint:'2本の点線にはさまれたクリップ',allow:[],done:S=>{const c=S.clips.find(c=>c.id===S.sel);return c&&c.tr==='V1'&&near(c.l,.25,.01);}},
+  {msg:'<span class="kbd">F</span> でリップル削除しよう',hint:'Fキー',allow:['ripple'],done:S=>V1(S).length===2&&near(V1(S).reduce((a,c)=>a+c.w,0),.6,.01)}]},
+ {short:'後ろを消す',title:'いらない「後ろ」を切って消す',goal:'終わりの余分も、Sで切ってFで消せば、きれいに終われるよ。',
+  init:()=>base({clips:vid(.8,'interview.mp4'),marks:[.6],ph:.05}),
+  steps:[
+  {msg:'<b>黄色い点線</b>（ここで動画を終わらせたい）に再生ヘッドを合わせよう',hint:'ルーラーの点線の位置をクリック',allow:[],done:S=>near(S.ph,.6,.02)},
+  {msg:'<span class="kbd">S</span> で編集点を作ろう',hint:'Sキー',allow:['split'],check:(ev,S)=>near(S.ph,.6,.03)?null:'点線からずれてるよ',done:S=>V1(S).length===2},
+  {msg:'点線より<b>右（いらない部分）</b>をクリックして選ぼう',hint:'右のクリップをクリック',allow:[],done:S=>{const c=S.clips.find(c=>c.id===S.sel);return c&&c.tr==='V1'&&c.l>.5;}},
+  {msg:'<span class="kbd">F</span> を押して消そう',hint:'Fキー',allow:['ripple'],done:S=>V1(S).length===1&&near(V1(S)[0].w,.6,.01)}]},
+ {short:'つなぎ目を整える',title:'つなぎ目に「クロスディゾルブ」を入れる',goal:'つなぎ目にクロスディゾルブを入れると、ふわっとつながるよ。',
+  init:()=>{const b=mk('b','V1',.3,.5,'シーン2','video','gb');return base({clips:[mk('a','V1',0,.3,'シーン1','video','ga'),b,mk('aa','A1',0,.3,'voice.wav','audio','ga'),mk('ab','A1',.3,.5,'voice.wav','audio','gb')],marks:[.3]});},
+  steps:[
+  {msg:'左の「<b>エフェクト</b>」タブを開こう',hint:'プロジェクトの右どなりの「エフェクト」',allow:[],done:S=>S.tab==='fx'},
+  {msg:'「<b>クロスディゾルブ</b>」を、シーン1とシーン2の<b>つなぎ目</b>（シーン2の左はし）にドラッグしよう',hint:'検索に「クロス」→ シーン2の青い帯の左はしにドロップ',allow:['fx'],check:ev=>ev.name!=='クロスディゾルブ'?'「クロスディゾルブ」を使おう':((ev.id!=='b'||ev.x>.4)?'つなぎ目（シーン2の左はし）にドロップしてね':null),done:S=>hasFx(S.clips.find(c=>c.id==='b'),'クロスディゾルブ')},
+  {msg:'モニターの <b>▶</b> を押して、つなぎ目を確かめよう',hint:'プログラムモニターの下の ▶',allow:['play'],done:S=>S.played}]},
+ {short:'速くする',title:'クリップの速度を速くする（テンポアップ）',goal:'速度を上げると、間延びした所をテンポよくできるよ。',
+  init:()=>base({clips:vid(.8,'interview.mp4')}),
+  steps:[
+  {msg:'V1のクリップを<b>クリックして選ぼう</b>',hint:'青い帯をクリック',allow:[],done:S=>{const c=S.clips.find(c=>c.id===S.sel);return c&&c.tr==='V1';}},
+  {msg:'上のメニュー「<b>クリップ</b>」→「<b>速度・デュレーション…</b>」を開こう',hint:'画面の上のほうの「クリップ」をクリック',allow:[],done:S=>S.dlg==='speed'},
+  {msg:'速度を <b>150</b> % にして OK を押そう',hint:'「100」を消して「150」と入力 → OK',allow:['speedok'],check:ev=>ev.val!==150?'「150」と入力しよう':null,done:S=>S.clips.find(c=>c.id==='v1').spd===150}]}
+]},
+boss4:{title:'書き出し・共有',boss:'しめきり魔王',tests:[
+ {short:'書き出す',title:'動画を書き出す（基本）',goal:'高品質1080p HD ＋ 末尾の .mp4。これで書き出しOK！',
+  init:()=>base({clips:vid(.6),exp:{preset:'選んでください',name:'かいぎ_動画'}}),
+  steps:[
+  {msg:'上の「<b>書き出し</b>」タブをクリックして、書き出し画面を開こう',hint:'画面上のほうの「書き出し」',allow:[],done:S=>S.view==='export'},
+  {msg:'「プリセット」を、講座で使う <b>高品質1080p HD</b> に変えよう',hint:'プリセットのプルダウンから選ぶ',allow:[],done:S=>S.exp.preset==='高品質1080p HD'},
+  {msg:'「ファイル名」の最後に <b>.mp4</b> をつけよう（消さずに残す）',hint:'ファイル名のいちばん最後に .mp4 と入力',allow:[],done:S=>/\.mp4$/.test(S.exp.name.trim())},
+  {msg:'右下の青い「<b>書き出し</b>」ボタンを押そう',hint:'青い「書き出し」ボタン',allow:['expgo'],done:S=>S.exported}]},
+ {short:'⌘Mで開く',title:'ショートカット（⌘＋M）で書き出す',goal:'⌘＋M を覚えると、書き出しが一気に早くなるよ。',
+  init:()=>base({clips:vid(.6),exp:{preset:'選んでください',name:'かいぎ_動画.mp4'}}),
+  steps:[
+  {msg:'タイムラインを1回クリックしてから、キーボードの <span class="kbd">⌘</span>＋<span class="kbd">M</span>（Windowsは Ctrl＋M）を押そう',hint:'画面をクリック → ⌘を押しながら M',allow:[],done:S=>S.usedM&&S.view==='export'},
+  {msg:'プリセットを <b>高品質1080p HD</b> にしよう',hint:'プリセットのプルダウン',allow:[],done:S=>S.exp.preset==='高品質1080p HD'},
+  {msg:'「書き出し」ボタンを押そう',hint:'青い「書き出し」ボタン',allow:['expgo'],done:S=>S.exported}]},
+ {short:'共有する',title:'編集データを共有する（プロジェクトマネージャー）',goal:'依頼主が続きを編集できるように、フォルダごと渡せるよ。',
+  init:()=>base({clips:vid(.6)}),
+  steps:[
+  {msg:'上のメニュー「<b>ファイル</b>」→「<b>プロジェクトマネージャー…</b>」を開こう',hint:'画面の上のほうの「ファイル」をクリック',allow:[],done:S=>S.dlg==='pm'},
+  {msg:'保存先を「<b>書き出し</b>」フォルダにしよう',hint:'「保存先」のプルダウンから「書き出し」を選ぶ',allow:[],done:S=>S.pm.dest==='書き出し'},
+  {msg:'<b>OK</b> を押そう',hint:'OKボタン',allow:['pmok'],check:(ev,S)=>S.pm.dest!=='書き出し'?'保存先は「書き出し」フォルダにしよう':null,done:S=>S.pmDone}]},
+ {short:'保存してから書き出す',title:'保存してから書き出す',goal:'書き出しの前に保存。これが安全なやり方だよ。',
+  init:()=>base({clips:vid(.6),exp:{preset:'選んでください',name:'せつめい動画'}}),
+  steps:[
+  {msg:'まず、保存しよう。上のメニュー「ファイル」→「保存」、または <span class="kbd">⌘</span>＋<span class="kbd">S</span>',hint:'⌘を押しながら S',allow:[],done:S=>S.saved},
+  {msg:'上の「<b>書き出し</b>」タブをクリックしよう',hint:'画面上のほうの「書き出し」',allow:[],done:S=>S.view==='export'},
+  {msg:'プリセットを <b>高品質1080p HD</b> にしよう',hint:'プリセットのプルダウン',allow:[],done:S=>S.exp.preset==='高品質1080p HD'},
+  {msg:'ファイル名の最後に <b>.mp4</b> をつけよう',hint:'ファイル名のいちばん最後に .mp4',allow:[],done:S=>/\.mp4$/.test(S.exp.name.trim())},
+  {msg:'「書き出し」ボタンを押そう',hint:'青い「書き出し」ボタン',allow:['expgo'],done:S=>S.exported}]}
+]}};
+
+const BADGES={
+chousei:[['🪄','調整レイヤーの杖','V2に置けるようになった証'],['📏','ぴったりの定規','長さをそろえられる証'],['🌫️','ぼかしの霧びん','ブラーをかけられる証'],['✂️','途中だけのハサミ','切って効かせられる証'],['🧹','おそうじほうき','不要なレイヤーを消せる証']],
+cut:[['🗡️','前切りの短剣','いらない前を消せる証'],['⚔️','まん中切りの双剣','間をカットできる証'],['🪓','後ろ切りの斧','終わりを整えられる証'],['🌈','つなぎ目の虹','クロスディゾルブの証'],['⏩','テンポのブーツ','速度を変えられる証']],
+boss4:[['📦','書き出しの宝箱','書き出しができる証'],['⌨️','⌘Mの魔法キー','ショートカットの証'],['🤝','共有の巻物','プロジェクトを共有できる証'],['💾','保存のクリスタル','保存してから書き出す証']]};
+/* ---------- エンジン ---------- */
+const SETID=SETS[P.get('set')]?P.get('set'):'chousei';
+const SET=SETS[SETID];
+const LS='renshuu_done_'+SETID;
+let DONE=[];try{DONE=JSON.parse(localStorage.getItem(LS)||'[]');}catch(e){}
+let S,TI=0,SI=0,finished=false;
+const FREE=['seek','select','tab','search','menuopen','dlgopen','dlgcancel','ws','play','kbdM','menuitem','expset','pmdest','save'];
+const FXTREE=[{f:'ビデオエフェクト',k:'vfx',items:['ブラー（ガウス）','ブラー（方向）','モザイク','Lumetri カラー','クロップ']},{f:'ビデオトランジション',k:'tr',items:['クロスディゾルブ','ディップトゥブラック']},{f:'オーディオエフェクト',k:'afx',items:['リミッター','ディレイ']}];
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600);}
+function hint(){const st=SET.tests[TI].steps[Math.min(SI,SET.tests[TI].steps.length-1)];toast('💡 '+st.hint);}
+function loadTest(i){TI=i;SI=0;finished=false;S=SET.tests[i].init();$('clear').style.display='none';buildFx();drawPills();render();}
+function resetTest(){loadTest(TI);}
+function snapshot(){return JSON.stringify(S);}
+function find(id){return S.clips.find(c=>c.id===id);}
+function members(c){return c.grp?S.clips.filter(x=>x.grp===c.grp):[c];}
+const laneKind=tr=>tr[0]==='V'?'video':'audio';
+function apply(ev){
+  switch(ev.t){
+  case'seek':{let p=Math.max(0,Math.min(1,ev.ph));for(const m of(S.marks||[]))if(near(p,m,.02))p=m;S.ph=p;break;}
+  case'select':S.sel=ev.id;break;
+  case'tab':S.tab=ev.v;break;
+  case'search':S.search=ev.v;break;
+  case'ws':S.view=ev.v==='書き出し'?'export':'edit';break;
+  case'kbdM':S.usedM=true;S.view='export';break;
+  case'play':S.played=true;break;
+  case'menuopen':S.menu=ev.v;break;
+  case'dlgopen':S.dlg=ev.v;break;
+  case'dlgcancel':S.dlg=null;break;
+  case'menuitem':{S.menu=null;
+    if(ev.v==='ファイル/保存')S.saved=true;
+    else if(ev.v==='ファイル/書き出し…')S.view='export';
+    else if(ev.v==='ファイル/プロジェクトマネージャー…')S.dlg='pm';
+    else if(ev.v==='クリップ/速度・デュレーション…'){if(!S.sel||!find(S.sel))return 'まず、V1のクリップをクリックして選ぼう';S.dlg='speed';}
+    else return 'このメニューは、今回は使わないよ';break;}
+  case'pmdest':S.pm.dest=ev.v;break;
+  case'expset':S.exp[ev.k]=ev.v;break;
+  case'new':S.items.push({id:'it_adj',name:'調整レイヤー',kind:'adj',w:.4});S.dlg=null;break;
+  case'place':{const it=S.items.find(i=>i.id===ev.item);if(!it)return 'それは置けないよ';
+    const k=it.kind==='adj'?'video':it.kind;if(laneKind(ev.lane)!==k)return k==='video'?'映像は V のトラックに置こう':'音は A のトラックに置こう';
+    const c=mk('c'+(N++),ev.lane,Math.max(0,Math.min(1-it.w,ev.l)),it.w,it.name,it.kind==='adj'?'adj':it.kind);if(it.kind==='adj'){c.id='adj';}S.clips.push(c);S.sel=c.id;break;}
+  case'resize':{const c=find(ev.id);const w=Math.max(.05,Math.min(1-c.l,ev.w));members(c).forEach(m=>m.w=w);break;}
+  case'move':{const c=find(ev.id);const mem=members(c);const dl=Math.max(0,Math.min(1-c.w,ev.l))-c.l;mem.forEach(m=>m.l+=dl);if(!c.grp&&ev.tr&&laneKind(ev.tr)===laneKind(c.tr))c.tr=ev.tr;break;}
+  case'fx':{const c=find(ev.id);const def=FXTREE.find(f=>f.items.includes(ev.name));
+    if(def.k==='afx'&&c.kind!=='audio')return '音のエフェクトは、緑の音のクリップに使うよ';
+    if(def.k!=='afx'&&c.kind==='audio')return '映像のエフェクトは、映像（V）のクリップに使うよ';
+    if(!c.fx.includes(ev.name))c.fx.push(ev.name);break;}
+  case'split':{
+    let targets=[];const sc=S.sel&&find(S.sel);
+    if(sc&&S.ph>sc.l+.005&&S.ph<sc.l+sc.w-.005)targets=members(sc);
+    else targets=S.clips.filter(c=>S.ph>c.l+.005&&S.ph<c.l+c.w-.005);
+    if(!targets.length)return 'ここには切るクリップが無いよ。再生ヘッドをクリップの上に置こう';
+    const gmap={};
+    targets.forEach(c=>{const r=mk(c.id+'_r',c.tr,S.ph,c.l+c.w-S.ph,c.name,c.kind,c.grp?c.grp+'_r':null);r.fx=[];r.spd=c.spd;
+      if(c.kind==='adj'&&c.id==='adj')r.id='adj_r';
+      if(c.grp)c.grp=c.grp+'_l';c.w=S.ph-c.l;S.clips.push(r);});
+    S.sel=null;break;}
+  case'ripple':case'delete':{
+    const c=S.sel&&find(S.sel);if(!c)return 'まず、消したいクリップをクリックして選ぼう';
+    const mem=members(c);const l=c.l,w=c.w;
+    S.clips=S.clips.filter(x=>!mem.includes(x));
+    if(ev.t==='ripple'){S.clips.forEach(x=>{if(mem.some(m=>m.tr===x.tr)&&x.l>=l+w-.001)x.l-=w;});}
+    S.sel=null;break;}
+  case'save':S.saved=true;break;
+  case'speedok':{const c=find(S.sel);members(c).forEach(m=>{m.w=m.w*m.spd/ev.val;m.spd=ev.val;});S.dlg=null;break;}
+  case'pmok':S.dlg=null;S.pmDone=true;break;
+  case'expgo':{if(S.exp.preset!=='高品質1080p HD')return 'プリセットを「高品質1080p HD」にしよう';if(!/\.mp4$/.test(S.exp.name.trim()))return 'ファイル名の最後に .mp4 をつけよう';S.running=true;
+    const tid=TI;setTimeout(()=>{if(tid!==TI)return;S.running=false;S.exported=true;advance();render();},2000);break;}
+  }
+}
+function dispatch(ev){
+  if(finished)return;
+  const T=SET.tests[TI];const step=T.steps[Math.min(SI,T.steps.length-1)];const snap=snapshot();
+  const err=apply(ev);
+  if(err){S=JSON.parse(snap);render();toast(err);return;}
+  if(!FREE.includes(ev.t)){
+    if(!(step.allow||[]).includes(ev.t)){S=JSON.parse(snap);render();toast('いまは、その操作じゃないよ　💡 '+step.hint);return;}
+    const m=step.check&&step.check(ev,S);
+    if(m){S=JSON.parse(snap);render();toast(m);return;}
+  }
+  advance();render();
+}
+function advance(){
+  const T=SET.tests[TI];let moved=false;
+  while(SI<T.steps.length&&T.steps[SI].done(S)){SI++;moved=true;}
+  if(SI>=T.steps.length&&!finished){finished=true;setTimeout(()=>celebrate(),700);}
+  else if(moved)toast('✔ ミッション成功！');
+}
+/* ---------- クリア画面 ---------- */
+function celebrate(){
+  if(!DONE.includes(TI)){DONE.push(TI);try{localStorage.setItem(LS,JSON.stringify(DONE));}catch(e){}}
+  drawPills();
+  const T=SET.tests[TI];const all=SET.tests.every((t,i)=>DONE.includes(i));
+  $('cltitle').textContent=all?'ぜんぶクリア！！':'クリア！';
+  $('clcnt').textContent='テスト '+(TI+1)+' / '+SET.tests.length+'　「'+T.title+'」';
+  const bd=BADGES[SETID][TI];
+  $('clgift').innerHTML='<div class="gt">🎁 アイテムゲット！</div><div class="gi">'+bd[0]+'</div><div class="gn">'+bd[1]+'</div><div class="gd">'+bd[2]+'　⚔ こうげき +1</div>';
+  $('clmsg').innerHTML=(all?'🏆 '+SET.title+'のテスト、ぜんぶ合格！<br>':'')+T.goal;
+  const nb=$('clnext');nb.textContent=all?(P.get('game')?'冒険マップにもどる ▶':'もう一度ためす'):(TI<SET.tests.length-1?'つぎのテストへ ▶':'もう一度ためす');
+  nb.onclick=()=>{$('clear').style.display='none';
+    if(all){try{parent.postMessage({type:'mission-clear',set:SETID},'*');}catch(e){}return;}
+    const nx=SET.tests.findIndex((t,i)=>!DONE.includes(i));loadTest(nx>=0?nx:0);};
+  $('clear').style.display='flex';rain();
+  try{parent.postMessage({type:'test-clear',set:SETID,index:TI,total:SET.tests.length,icon:BADGES[SETID][TI][0],name:BADGES[SETID][TI][1],desc:BADGES[SETID][TI][2]},'*');}catch(e){}
+}
+function rain(){const em=['🎉','✨','⭐','🎊','💫','🌟'];for(let i=0;i<30;i++){const d=document.createElement('div');d.className='conf';d.textContent=em[i%em.length];d.style.left=Math.random()*100+'vw';d.style.animationDuration=(1.8+Math.random()*2)+'s';d.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4500);}}
+function drawPills(){
+  $('pills').innerHTML=SET.tests.map((t,i)=>`<button class="pill ${i===TI?'cur':''} ${DONE.includes(i)?'ok':''}" data-i="${i}">${DONE.includes(i)?'✔':'<span>'+(i+1)+'</span>'} ${t.short}</button>`).join('');
+  document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>loadTest(+b.dataset.i));
+}
+/* ---------- 描画 ---------- */
+const FXCLS=n=>n;
+function buildFx(){
+  const q=(S&&S.search)||'';
+  const html=FXTREE.map(f=>{const it=f.items.filter(x=>!q||x.toLowerCase().includes(q.toLowerCase()));return it.length?`<div class="fold">▾ 📁 ${f.f}</div>`+it.map(x=>`<div class="fx" data-drag="fx" data-name="${x}">${x}</div>`).join(''):'';}).join('');
+  $('fxlist').innerHTML=html||'<div style="color:#999;padding:8px">見つかりません</div>';bindDrag();
+}
+function render(){
+  const T=SET.tests[TI];
+  $('tno').textContent='テスト '+(TI+1)+'/'+SET.tests.length;
+  $('stepmsg').innerHTML=finished?'🎉 クリア！':T.steps[Math.min(SI,T.steps.length-1)].msg;
+  $('steps').innerHTML=T.steps.map((s,i)=>`<i class="${i<SI?'on':(i===SI&&!finished?'cur':'')}"></i>`).join('');
+  // items
+  $('items').innerHTML=S.items.map(i=>`<div class="item ${i.kind==='adj'?'adj':''}" data-drag="item" data-id="${i.id}" data-name="${i.name}"><span class="th" style="${i.kind==='audio'?'background:#1f7a52':''}"></span><span>${i.name}</span></div>`).join('');
+  bindDrag();
+  $('p-proj').style.display=S.tab==='proj'?'block':'none';$('p-fx').style.display=S.tab==='fx'?'block':'none';
+  document.querySelectorAll('.tab[data-tab]').forEach(t=>t.classList.toggle('act',t.dataset.tab===S.tab));
+  // view
+  const ex=S.view==='export';
+  $('main').style.display=ex?'none':'grid';$('tlwrap').style.display=ex?'none':'flex';$('expo').style.display=ex?'grid':'none';
+  $('wsexp').className=ex?'on':'';$('wsedit').className=ex?'':'on';
+  if(ex){$('preset').value=S.exp.preset;if(document.activeElement!==$('fname'))$('fname').value=S.exp.name;
+    const ok=/\.mp4$/.test(S.exp.name.trim());$('fcheck').textContent=ok?'✔ 末尾が .mp4 です':'末尾が .mp4 になっていません';$('fcheck').style.color=ok?'#4cd98a':'#ff9a7a';
+    $('prog').style.display=S.running?'block':'none';if(S.running){$('prog').firstChild.style.width='100%';}
+    $('go').textContent=S.exported?'書き出しました ✔':'書き出し';}
+  // clips
+  ['V2','V1','A1','A2'].forEach(tr=>{const L=$('lane_'+tr);L.innerHTML='';
+    S.clips.filter(c=>c.tr===tr).forEach(c=>{const d=document.createElement('div');
+      const sel=S.sel&&find(S.sel)&&members(find(S.sel)).includes(c);
+      d.className='clip '+(c.kind==='audio'?'aud ':'')+(c.kind==='adj'?'adjc ':'')+(sel?'sel ':'')+(c.fx.length?'hasfx':'');
+      d.style.left=(c.l*100)+'%';d.style.width=(c.w*100)+'%';d.dataset.id=c.id;
+      d.innerHTML='<span class="nm">'+c.name+(c.spd!==100?' ['+c.spd+'%]':'')+'</span>'+(c.fx.includes('クロスディゾルブ')?'<span class="xd"></span>':'')+'<div class="edge"></div>';
+      L.appendChild(d);});});
+  // marks / playhead
+  $('marks').innerHTML=(finished?[]:(S.marks||[])).map(m=>`<div class="mark" style="left:calc(96px + (100% - 96px) * ${m})"></div>`).join('');
+  $('phline').style.left='calc(96px + (100% - 96px) * '+S.ph+')';
+  const sec=S.ph*6;$('tc').textContent='00:00:0'+Math.floor(sec)+':'+String(Math.floor((sec%1)*30)).padStart(2,'0');
+  // preview
+  const covers=c=>S.ph>=c.l&&S.ph<=c.l+c.w;
+  const blur=S.clips.some(c=>c.kind==='adj'&&hasFx(c,'ブラー（ガウス）')&&covers(c));
+  const lum=S.clips.some(c=>c.kind==='adj'&&hasFx(c,'Lumetri カラー')&&covers(c));
+  $('preview').style.filter=(lum?'saturate(1.7) contrast(1.1)':'');$('preview').classList.toggle('blur',blur);
+  // props
+  const sc=S.sel&&find(S.sel);
+  $('props').innerHTML=sc?`<div class="sec"><h5>${sc.name}</h5></div>`+sc.fx.map(f=>`<div class="sec fxs"><h5>fx ${f}</h5></div>`).join('')+`<div class="sec"><h5>⌄ トランスフォーム</h5><div class="row">位置<b>960　540</b></div><div class="row">スケール<b>100 %</b></div><div class="row">不透明度<b>100 %</b></div><div class="row">速度<b>${sc.spd} %</b></div></div>`:'<div class="sec"><h5>（クリップを選ぶと表示されます）</h5></div>';
+  // menu dropdown
+  const MENUS={'ファイル':['保存','書き出し…','プロジェクトマネージャー…'],'クリップ':['速度・デュレーション…']};
+  document.querySelectorAll('.mm').forEach(m=>m.classList.toggle('open',S.menu===m.dataset.m));
+  const dd=$('dd');if(S.menu){const r=document.querySelector('.mm[data-m="'+S.menu+'"]').getBoundingClientRect();dd.style.left=r.left+'px';dd.style.display='block';
+    dd.innerHTML=(MENUS[S.menu]||['（今回は使いません）']).map(x=>`<div data-v="${S.menu}/${x}">${x}</div>`).join('');
+    dd.querySelectorAll('div').forEach(d=>d.onclick=e=>{e.stopPropagation();dispatch({t:'menuitem',v:d.dataset.v});});}else dd.style.display='none';
+  // dialogs
+  const dl=$('dlg');
+  if(S.dlg==='adj'){dl.style.display='flex';dl.innerHTML='<div class="box"><h4>新規調整レイヤー</h4><p>幅 1920　高さ 1080</p><p>タイムベース 29.97 fps</p><p>ピクセル縦横比 正方形ピクセル (1.0)</p><button class="ok" id="dok">OK</button></div>';$('dok').onclick=()=>dispatch({t:'new'});}
+  else if(S.dlg==='pm'){dl.style.display='flex';dl.innerHTML='<div class="box"><h4>プロジェクトマネージャー</h4><p>プロジェクトを新しいフォルダーにまとめます</p><label style="display:block;margin-top:10px;font-size:12px">保存先</label><select id="pmsel"><option>デスクトップ</option><option>書き出し</option><option>素材</option><option>ダウンロード</option></select><br><button class="ok" id="dok">OK</button> <button class="ok" style="background:#555" id="dcan">キャンセル</button></div>';
+    $('pmsel').value=S.pm.dest;$('pmsel').onchange=e=>dispatch({t:'pmdest',v:e.target.value});$('dok').onclick=()=>dispatch({t:'pmok'});$('dcan').onclick=()=>dispatch({t:'dlgcancel'});}
+  else if(S.dlg==='speed'){dl.style.display='flex';dl.innerHTML='<div class="box"><h4>クリップ速度・デュレーション</h4><label style="font-size:12px">速度（％）</label><br><input id="spv" type="number" value="100" style="width:120px;font-size:16px;padding:6px"><br><button class="ok" id="dok">OK</button> <button class="ok" style="background:#555" id="dcan">キャンセル</button></div>';
+    $('dok').onclick=()=>dispatch({t:'speedok',val:Number($('spv').value)});$('dcan').onclick=()=>dispatch({t:'dlgcancel'});}
+  else dl.style.display='none';
+  $('tc').style.display='';
+}
+/* ---------- 入力 ---------- */
+for(let i=0;i<=6;i++){const s=document.createElement('span');s.style.left=(i/6*100)+'%';s.textContent='00:00:0'+i+':00';$('ruler').appendChild(s);}
+document.querySelectorAll('.tab[data-tab]').forEach(t=>t.onclick=()=>dispatch({t:'tab',v:t.dataset.tab}));
+$('fxsearch').oninput=e=>{S.search=e.target.value;buildFx();};
+$('newbtn').onclick=()=>{$('menu').style.display=$('menu').style.display==='block'?'none':'block';};
+$('menu').onclick=e=>{const m=e.target.dataset.m;if(!m)return;$('menu').style.display='none';if(m==='adj')dispatch({t:'dlgopen',v:'adj'});else toast('今回は「調整レイヤー…」を使うよ');};
+document.querySelectorAll('.mm').forEach(m=>m.onclick=e=>{e.stopPropagation();dispatch({t:'menuopen',v:S.menu===m.dataset.m?null:m.dataset.m});});
+window.addEventListener('click',()=>{if(S&&S.menu){S.menu=null;render();}});
+$('wsexp').onclick=()=>dispatch({t:'ws',v:'書き出し'});$('wsedit').onclick=()=>dispatch({t:'ws',v:'編集'});
+$('preset').onchange=e=>dispatch({t:'expset',k:'preset',v:e.target.value});
+$('fname').oninput=e=>dispatch({t:'expset',k:'name',v:e.target.value});
+$('go').onclick=()=>dispatch({t:'expgo'});
+$('razor').onclick=()=>dispatch({t:'split'});
+$('playbtn').onclick=()=>{dispatch({t:'play'});let n=0;const t=setInterval(()=>{S.ph=Math.min(1,S.ph+.012);render();if(++n>25)clearInterval(t);},45);};
+let seeking=false;
+const seekAt=e=>{const r=$('ruler').getBoundingClientRect();dispatch({t:'seek',ph:(e.clientX-r.left)/r.width});};
+$('ruler').onpointerdown=e=>{seeking=true;seekAt(e);};
+window.addEventListener('keydown',e=>{
+  if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
+  const k=e.key.toLowerCase();
+  if((e.metaKey||e.ctrlKey)&&k==='m'){e.preventDefault();dispatch({t:'kbdM'});}
+  else if((e.metaKey||e.ctrlKey)&&k==='s'){e.preventDefault();dispatch({t:'save'});}
+  else if(e.metaKey||e.ctrlKey||e.altKey)return;
+  else if(k==='s')dispatch({t:'split'});
+  else if(k==='f')dispatch({t:'ripple'});
+  else if(k==='delete'||k==='backspace'){e.preventDefault();dispatch({t:'delete'});}
+});
+/* ドラッグ（素材・エフェクト・クリップ） */
+let drag=null,cdrag=null;
+function bindDrag(){document.querySelectorAll('[data-drag]').forEach(el=>{el.onpointerdown=e=>{if(e.button)return;drag={type:el.dataset.drag,name:el.dataset.name||el.textContent.trim(),id:el.dataset.id};const g=$('ghost');g.textContent=drag.name;g.style.display='block';g.style.left=e.clientX+8+'px';g.style.top=e.clientY+8+'px';e.preventDefault();};});}
+window.addEventListener('pointerdown',e=>{
+  const c=e.target.closest&&e.target.closest('.clip');if(!c||finished)return;
+  const r=c.getBoundingClientRect();const edge=e.clientX>r.right-14;
+  cdrag={id:c.dataset.id,mode:edge?'resize':'pending',x0:e.clientX,y0:e.clientY,el:c};e.preventDefault();
+});
+window.addEventListener('pointermove',e=>{
+  if(seeking)seekAt(e);
+  if(drag){const g=$('ghost');g.style.left=e.clientX+8+'px';g.style.top=e.clientY+8+'px';}
+  if(cdrag){const c=find(cdrag.id);if(!c)return;const lane=$('lane_V1').getBoundingClientRect();
+    if(cdrag.mode==='resize'){const w=Math.max(.05,Math.min(1-c.l,(e.clientX-lane.left)/lane.width-c.l));cdrag.w=w;cdrag.el.style.width=(w*100)+'%';}
+    else if(cdrag.mode==='pending'&&Math.hypot(e.clientX-cdrag.x0,e.clientY-cdrag.y0)>8){cdrag.mode='move';cdrag.off=(cdrag.x0-lane.left)/lane.width-c.l;}
+    if(cdrag.mode==='move'){cdrag.l=(e.clientX-lane.left)/lane.width-cdrag.off;cdrag.el.style.left=(cdrag.l*100)+'%';}}
+});
+window.addEventListener('pointerup',e=>{
+  seeking=false;
+  if(cdrag){const d=cdrag;cdrag=null;
+    if(d.mode==='resize'&&d.w!==undefined)dispatch({t:'resize',id:d.id,w:d.w});
+    else if(d.mode==='move'){const el=document.elementFromPoint(e.clientX,e.clientY);const ln=el&&el.closest('.lane');dispatch({t:'move',id:d.id,l:d.l,tr:ln?ln.id.slice(5):null});}
+    else if(d.mode==='pending')dispatch({t:'select',id:d.id});
+    else render();
+    return;}
+  if(!drag)return;const d=drag;drag=null;$('ghost').style.display='none';
+  const el=document.elementFromPoint(e.clientX,e.clientY);
+  const clip=el&&el.closest('.clip');const lane=el&&el.closest('.lane');
+  if(d.type==='item'){
+    if(lane){const r=lane.getBoundingClientRect();dispatch({t:'place',item:d.id,lane:lane.id.slice(5),l:(e.clientX-r.left)/r.width});}
+    else toast('タイムラインの、トラックの上にドロップしてね');}
+  else if(d.type==='fx'){
+    if(clip){const r=clip.getBoundingClientRect();dispatch({t:'fx',id:clip.dataset.id,name:d.name,x:(e.clientX-r.left)/r.width});}
+    else toast('タイムラインのクリップの上にドロップしてね');}
+});
+window.addEventListener('resize',()=>S&&render());
+loadTest(0);
+window.focus();
+window.__dbg={get S(){return S},get SI(){return SI},get TI(){return TI},loadTest,dispatch};
+
+</script></body></html>
