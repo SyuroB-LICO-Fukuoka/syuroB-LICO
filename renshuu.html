@@ -374,7 +374,7 @@ boss4:[['📦','書き出しの宝箱','書き出しができる証'],['⌨️',
 /* ---------- エンジン ---------- */
 const SETID=SETS[P.get('set')]?P.get('set'):'chousei';
 const SET=SETS[SETID];
-const LS='renshuu_done_'+SETID;
+const LS='renshuu_done_'+SETID+'_'+(P.get('u')||'');
 let DONE=[];try{DONE=JSON.parse(localStorage.getItem(LS)||'[]');}catch(e){}
 let S,TI=0,SI=0,finished=false;
 const FREE=['seek','select','tab','search','menuopen','dlgopen','dlgcancel','ws','play','kbdM','menuitem','expset','pmdest','save','res','ctx','ctxitem','impsel','linksel'];
@@ -443,7 +443,13 @@ function apply(ev){
   case'linksel':S.linkv=ev.v;break;
   case'importok':{S.dlg=null;const n=S.impv;S.items.push({id:'it_'+n,name:n,kind:/mp3/.test(n)?'audio':'video',w:/mp3/.test(n)?1:.6});break;}
   case'linkok':{S.dlg=null;S.clips.forEach(c=>{if(c.offline)c.offline=false;});break;}
-  case'mkdir':{const nm=(ev.name||'').trim();if(!['プロジェクト','書き出し','素材'].includes(nm))return 'フォルダ名は「プロジェクト」「書き出し」「素材」のどれかにしよう';if(S.folders.includes(nm))return '「'+nm+'」はもう作ったよ';S.folders.push(nm);break;}
+  case'mkdir':{
+    const norm=t=>String(t||'').trim().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[Ａ-Ｚａ-ｚ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).toLowerCase().replace(/\s+/g,'');
+    const MAP={'プロジェクト':['ぷろじぇくと','ぷろじえくと','project','projects','ぷろじぇくとふぉるだ'],'書き出し':['かきだし','書出し','書出','書き出','export','exports','えくすぽーと'],'素材':['そざい','sozai','material','materials','しざい','assets']};
+    let nm=null;for(const k in MAP){if(norm(k)===norm(ev.name)||MAP[k].some(x=>norm(x)===norm(ev.name)))nm=k;}
+    if(!nm)return '「'+(ev.name||'').trim()+'」はちがうみたい。フォルダ名は「プロジェクト」「書き出し」「素材」のどれかにしてね';
+    if(S.folders.includes(nm))return '「'+nm+'」はもう作ったよ';
+    S.folders.push(nm);S.draft='';S.merr='';break;}
   case'speedok':{const c=find(S.sel);members(c).forEach(m=>{m.w=m.w*m.spd/ev.val;m.spd=ev.val;});S.dlg=null;break;}
   case'pmok':S.dlg=null;S.pmDone=true;break;
   case'expgo':{if(S.exp.preset!=='高品質1080p HD')return 'プリセットを「高品質1080p HD」にしよう';if(!/\.mp4$/.test(S.exp.name.trim()))return 'ファイル名の最後に .mp4 をつけよう';S.running=true;
@@ -555,7 +561,10 @@ function render(){
     $('pmsel').value=S.pm.dest;$('pmsel').onchange=e=>dispatch({t:'pmdest',v:e.target.value});$('dok').onclick=()=>dispatch({t:'pmok'});$('dcan').onclick=()=>dispatch({t:'dlgcancel'});}
   else if(S.dlg==='speed'){dl.style.display='flex';dl.innerHTML='<div class="box"><h4>クリップ速度・デュレーション</h4><label style="font-size:12px">速度（％）</label><br><input id="spv" type="number" value="100" style="width:120px;font-size:16px;padding:6px"><br><button class="ok" id="dok">OK</button> <button class="ok" style="background:#555" id="dcan">キャンセル</button></div>';
     $('dok').onclick=()=>dispatch({t:'speedok',val:Number($('spv').value)});$('dcan').onclick=()=>dispatch({t:'dlgcancel'});}
-  else if(S.dlg==='finder'){dl.style.display='flex';dl.innerHTML='<div class="box" style="min-width:460px;background:#f2f2f4;color:#222"><h4 style="color:#222">📁 案件フォルダ（Finder）</h4><div style="min-height:96px;background:#fff;border:1px solid #ccc;border-radius:8px;padding:8px;margin:8px 0">'+(S.folders.length?S.folders.map(f=>'<div style="padding:4px 0;font-size:15px">📁 '+f+'</div>').join(''):'<div style="color:#999;font-size:13px">（まだ何もありません）</div>')+'</div><input id="mkn" placeholder="フォルダの名前" style="width:62%;background:#fff;color:#222;border:1px solid #aaa"> <button class="ok" id="dok" style="margin-top:0">フォルダを作る</button><p style="color:#666;font-size:12px">できた数：'+S.folders.length+' / 3</p></div>';$('dok').onclick=()=>dispatch({t:'mkdir',name:$('mkn').value});$('mkn').onkeydown=e=>{if(e.key==='Enter')dispatch({t:'mkdir',name:$('mkn').value});};}
+  else if(S.dlg==='finder'){dl.style.display='flex';dl.innerHTML='<div class="box" style="min-width:460px;background:#f2f2f4;color:#222"><h4 style="color:#222">📁 案件フォルダ（Finder）</h4><div style="min-height:96px;background:#fff;border:1px solid #ccc;border-radius:8px;padding:8px;margin:8px 0">'+(S.folders.length?S.folders.map(f=>'<div style="padding:4px 0;font-size:15px">📁 '+f+'</div>').join(''):'<div style="color:#999;font-size:13px">（まだ何もありません）</div>')+'</div><input id="mkn" placeholder="フォルダの名前" style="width:62%;background:#fff;color:#222;border:1px solid #aaa"> <button class="ok" id="dok" style="margin-top:0">フォルダを作る</button><div id="mkerr" style="color:#c0392b;font-weight:800;font-size:13px;min-height:20px;margin-top:6px">'+(S.merr||'')+'</div><p style="color:#666;font-size:12px;margin:2px 0 0">できた数：'+S.folders.length+' / 3</p></div>';
+    const mi=$('mkn');mi.value=S.draft||'';mi.oninput=e=>{S.draft=e.target.value;};
+    const go=()=>{S.draft=mi.value;const n=mi.value;const before=S.folders.length;dispatch({t:'mkdir',name:n});if(S.folders.length===before){S.draft=n;S.merr='「'+n.trim()+'」はちがうみたい。フォルダ名は「プロジェクト」「書き出し」「素材」のどれかにしてね';render();}};
+    $('dok').onclick=go;mi.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();go();}};if(!S.folders.length||true)setTimeout(()=>{const x=$('mkn');if(x)x.focus();},30);}
   else if(S.dlg==='import'){dl.style.display='flex';dl.innerHTML='<div class="box"><h4>読み込み　📁 素材</h4><select id="impsel" size="4" style="width:100%"><option>bgm.mp3</option><option>メモ.txt</option><option>interview.mp4</option><option>資料.pdf</option></select><br><button class="ok" id="dok">読み込み</button> <button class="ok" style="background:#555" id="dcan">キャンセル</button></div>';$('impsel').value=S.impv;$('impsel').onchange=e=>dispatch({t:'impsel',v:e.target.value});$('dok').onclick=()=>dispatch({t:'importok'});$('dcan').onclick=()=>dispatch({t:'dlgcancel'});}
   else if(S.dlg==='link'){dl.style.display='flex';dl.innerHTML='<div class="box"><h4>メディアをリンク</h4><p>見つからないファイルを、探し直します</p><select id="lnsel" size="3" style="width:100%"><option>demo_clip.mp4</option><option>interview.mp4</option><option>bgm.mp3</option></select><br><button class="ok" id="dok">OK</button></div>';$('lnsel').value=S.linkv;$('lnsel').onchange=e=>dispatch({t:'linksel',v:e.target.value});$('dok').onclick=()=>dispatch({t:'linkok'});}
   else dl.style.display='none';
@@ -625,7 +634,7 @@ window.addEventListener('pointerup',e=>{
     else toast('タイムラインのクリップの上にドロップしてね');}
 });
 window.addEventListener('resize',()=>S&&render());
-loadTest(0);
+{const nx=SET.tests.findIndex((t,i)=>!DONE.includes(i));loadTest(nx>=0?nx:0);}
 window.focus();
 window.__dbg={get S(){return S},get SI(){return SI},get TI(){return TI},loadTest,dispatch};
 

@@ -83,6 +83,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
   .nav-item{display:inline-flex;padding:8px 14px;}
   .main{padding:24px 18px 80px;}
 }
+.panel h3.sub{font-size:17px;font-weight:900;margin:22px 0 8px;color:#2b2340;}
 
 
 :root{--sky:#7ad0ff;--gold:#ffc83d;--ink2:#2b2340;}
@@ -113,6 +114,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
 .slots{display:grid;grid-template-columns:1fr;gap:8px;margin:6px 0 4px}
 .slot{display:flex;align-items:center;gap:12px;background:#f6f4ff;border:2px solid #cfd3e0;border-radius:14px;padding:10px 14px;cursor:pointer;font-family:inherit;text-align:left}
 .slot:active,.slot:hover{border-color:#ff9f1c;background:#fff6e0}
+.slotw{position:relative}.slotw .slot{width:100%;padding-right:46px}.sedit{position:absolute;top:6px;right:8px;background:#fff;border:1px solid #cdb;border-radius:8px;width:28px;height:28px;font-size:14px;cursor:pointer;opacity:.85}.sedit:hover{opacity:1;background:#fff6d6}
 .sface{width:40px;height:40px;border-radius:12px;color:#fff;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
 .c0{background:#e63946}.c1{background:#2f80ed}.c2{background:#2fbf71}.c3{background:#f2a900}.c4{background:#8e44ad}
 .sname{font-size:17px;font-weight:900;color:#2b2340;flex:1}
@@ -183,7 +185,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
  .snext{margin-top:16px;background:#0004;border-radius:14px;padding:14px}.sn1{font-size:11px;letter-spacing:.14em;color:#ffd86b;font-weight:800}.sn2{font-size:15px;font-weight:800;margin:6px 0 12px;line-height:1.5}
  .sbag{margin-top:14px;background:#ffc83d;border:0;border-radius:12px;padding:10px 18px;font-weight:900;color:#2b2340;cursor:pointer;font-family:inherit;font-size:14px}
  .mapfoot{max-width:1180px;margin:0 auto}
- .lgbox{max-width:620px;padding:36px 36px}.slots{grid-template-columns:1fr 1fr}.slots .slot:last-child{grid-column:1/-1}
+ .lgbox{max-width:620px;padding:36px 36px}.slots{grid-template-columns:1fr 1fr}
  #screen-lesson .main{max-width:1060px;padding:32px 36px 40px}.clearbar{max-width:1060px}
  .lessonbar{padding:12px 28px}
  .arena{max-width:900px;padding:18px 24px}
@@ -523,11 +525,14 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">まとめて効かせる「透明なフタ」の作り方。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre01.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre01.mp4?v=3"></video>
       </div>
-      <ol class="steps"><li>プロジェクトパネル右下の「新規項目」→「調整レイヤー」→OK。</li><li>タイムラインで、効果をかけたいクリップの上のトラックにドラッグします。</li><li>端をドラッグして、かけたい範囲いっぱいに伸ばします。</li><li>調整レイヤーにエフェクトをかけると、下のすべてのクリップに効きます。</li></ol>
+      <ol class="steps"><li>上のメニュー「ファイル」→「新規」→「調整レイヤー…」を選び、そのまま「OK」。（プロジェクトパネル右下の「新規項目」からも作れます）</li><li>プロジェクトに出てきた調整レイヤーを、タイムラインの V2（動画の1つ上のトラック）にドラッグします。</li><li>右はしをドラッグして、下の動画の終わりまで伸ばします。</li><li>「エフェクト」タブで「ブラー（ガウス）」などを探し、調整レイヤーにドラッグします。下のすべてのクリップに効きます。</li></ol>
+      <h3 class="sub">一部だけにぼかし・モザイクをかけたいとき</h3>
+      <ol class="steps"><li><strong>時間の一部だけ</strong>：再生ヘッドを切りたい位置に合わせ、調整レイヤーを選んで S キーで切ります。効かせたい側だけにエフェクトをかけます。</li><li><strong>人物だけ（場所の一部）</strong>：左のツールから「オブジェクトマスクツール」を選び、動画の人物の上にマウスを置くと、自動で見つけてくれます。クリックするとマスクができます。</li><li>そのクリップに「モザイク」（または「ブラー（ガウス）」）をダブルクリックでかけると、マスクが自動でつながり、人物だけに効きます。</li></ol>
+      <div class="callout">人物が動くときは、効果の欄にあるマスクの「トラッキング」ボタンで、動きを追いかけさせます。</div>
       <div class="callout info"><strong>こんなときに便利</strong><br>動画全体の色味をそろえたいとき／明るさバラバラの素材をなじませたいとき／あとから効果を足したり消したりしたいとき</div>
-      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+      <div class="callout">動画は、Premiere Pro 2027の実際の画面です。バージョンによって、ボタンの名前や場所が少し違うことがあります。声：VOICEVOX:ずんだもん。</div>
     </div>
 
     
@@ -1016,15 +1021,18 @@ const titleOf=lv=>{let t=TITLES[0][1];for(const[a,b]of TITLES)if(lv>=a)t=b;retur
 const API='';   // ← Googleスプレッドシート保存用のURL（GAS）。空のあいだは、この端末のブラウザにだけ保存
 let USER=null;  // {name,hash}
 let S={cleared:{},pos:0,badges:{}};
-const dn=n=>/さん$/.test(n)?n:n+'さん';
+let NAMES={};try{NAMES=JSON.parse(localStorage.getItem('game_free_names')||'{}');}catch(e){}
+const dispName=id=>(NAMES[id]||id);
+const dn=n=>{const d=dispName(n);return /さん$/.test(d)?d:d+'さん';};
 const keyOf=u=>'game_free_v1_'+u.name;
 async function sha(t){
   try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');}
   catch(e){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return 'x'+(h>>>0).toString(16);}
 }
 let saveT=null;
+const VIEW=new URLSearchParams(location.search).get('view')==='1';
 function save(){
-  if(!USER)return;
+  if(!USER||VIEW)return;
   try{localStorage.setItem(keyOf(USER),JSON.stringify(S));}catch(e){}
   if(!API)return;
   clearTimeout(saveT);
@@ -1061,13 +1069,22 @@ function logout(){
   try{localStorage.removeItem('game_free_last');}catch(e){}
   USER=null;S={cleared:{},pos:0,badges:{}};showLogin();
 }
-const SLOTS=['Aさん','Bさん','Cさん','Dさん','Eさん'];
+const SLOTS=['Aさん','Bさん','Cさん','Dさん','Eさん','Fさん','Gさん','Hさん'];
 function slotInfo(n){let o=null;try{o=JSON.parse(localStorage.getItem('game_free_v1_'+n)||'null');}catch(e){}const c=cnt(o);return{c,lv:1+c};}
 function drawSlots(){
-  $('lg-slots').innerHTML=SLOTS.map((n,i)=>{const f=slotInfo(n);
-    return `<button class="slot" onclick="pickSlot('${n}')"><span class="sface c${i}">${n.charAt(0)}</span><span class="sname">${n}</span><span class="slv">${f.c?('Lv.'+f.lv+'　クリア '+f.c+'/'+N):'はじめて'}</span></button>`;}).join('');
+  $('lg-slots').innerHTML=SLOTS.map((n,i)=>{const f=slotInfo(n);const d=dispName(n);
+    return `<div class="slotw"><button class="slot" onclick="pickSlot('${n}')"><span class="sface c${i%5}">${d.charAt(0)}</span><span class="sname">${d}</span><span class="slv">${f.c?('Lv.'+f.lv+'　クリア '+f.c+'/'+N):'はじめて'}</span></button><button class="sedit" title="なまえをかえる" onclick="editName('${n}')">✎</button></div>`;}).join('');
 }
-function pickSlot(n){$('lg-name').value=n;$('lg-pass').value='';$('lg-pass').focus();$('lg-pick').textContent=n+' のあいことばを入れてね';}
+function editName(id){
+  const cur=NAMES[id]||'';
+  const v=prompt('「'+dispName(id)+'」の なまえを 入力してください（空にすると もとの表示にもどります）',cur);
+  if(v===null)return;
+  const t=v.trim().replace(/さん$/,'').slice(0,10);
+  if(t)NAMES[id]=t;else delete NAMES[id];
+  try{localStorage.setItem('game_free_names',JSON.stringify(NAMES));}catch(e){}
+  drawSlots();
+}
+function pickSlot(n){$('lg-name').value=n;$('lg-pass').value='';$('lg-pass').focus();$('lg-pick').textContent=dn(n)+' のあいことばを入れてね';}
 function showLogin(){
   ['map','lesson','boss'].forEach(n=>$('screen-'+n).style.display='none');
   $('hud').style.display='none';$('screen-login').style.display='block';
@@ -1082,7 +1099,7 @@ function startGame(msg){
 function selectStep(id){
   const i=STAGES.findIndex(x=>x.id===id);
   if(i<0)return;
-  if(i>curIdx()){toast('まだ進めないよ。手前のステージをクリアしてね');return;}
+  if(i>curIdx()&&!VIEW){toast('まだ進めないよ。手前のステージをクリアしてね');return;}
   const s=STAGES[i];if(s.type==='lesson')openLesson(i);else openBoss(i);
 }
 const N=STAGES.length;
@@ -1153,7 +1170,7 @@ function buildMap(){
 function drawNodes(){
   const cur=curIdx();let h='';
   STAGES.forEach((s,i)=>{
-    const p=P(i);const st=S.cleared[s.id]?'clear':(i===cur?'cur':'lock');const boss=s.type==='boss';
+    const p=P(i);const st=S.cleared[s.id]?'clear':((i===cur||VIEW)?'cur':'lock');const boss=s.type==='boss';
     const r=boss?34:26;
     let inner='';
     if(boss)inner=st==='clear'?`<text class="emo" x="${p.x}" y="${p.y}">🏅</text>`:`<svg x="${p.x-26}" y="${p.y-26}" width="52" height="52" viewBox="0 0 100 100" style="pointer-events:none;overflow:visible">${MON[s.id]}</svg>`;
@@ -1162,7 +1179,7 @@ function drawNodes(){
     else inner=`<text class="num" x="${p.x}" y="${p.y}">${lessonNo(i)}</text>`;
     const lw=Math.max(54,s.short.length*11+16);
     h+=`<g class="node st-${st}${boss?' st-boss':''}" data-i="${i}">
-      ${st==='cur'?`<circle class="ring" cx="${p.x}" cy="${p.y}" r="${r+9}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5" opacity=".9"/>`:''}
+      ${(st==='cur'&&i===cur)?`<circle class="ring" cx="${p.x}" cy="${p.y}" r="${r+9}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5" opacity=".9"/>`:''}
       <circle class="base" cx="${p.x}" cy="${p.y}" r="${r}"/>${inner}
       <g class="lab"><rect x="${p.x-lw/2}" y="${p.y+r+5}" width="${lw}" height="18"/><text x="${p.x}" y="${p.y+r+14}">${s.short}</text></g>
       ${st==='cur'?`<text class="here" x="${p.x}" y="${p.y-r-46}">▼ ここ！</text>`:''}
@@ -1329,7 +1346,7 @@ function answer(btn){
   }
   const nb=$('nb');nb.style.display='block';
   setTimeout(()=>{
-    if(B.hp<=0){nb.textContent='🎉 とどめ！ボスをたおした！';nb.onclick=winBoss;}
+    if(B.hp<=0){nb.textContent=(B.b.sim&&!B.simDone)?'🖥 つぎは、実際の画面でやってみよう ▶':'🎉 とどめ！ボスをたおした！';nb.onclick=winBoss;}
     else if(B.hearts<=0){nb.textContent='💀 やられた… もう一度挑戦';nb.onclick=()=>openBoss(B.i);}
     else{nb.textContent='つぎの問題へ ▶';nb.onclick=()=>{B.k++;renderQ();};}
   },700);
@@ -1343,9 +1360,17 @@ function winBoss(){
 }
 /* ---------- 実技テスト（Premiere画面） ---------- */
 function openSim(){
+  const w=document.createElement('div');w.id='simintro';
+  w.style.cssText='position:fixed;inset:0;z-index:500;background:#0b0b12ee;display:flex;align-items:center;justify-content:center;padding:20px';
+  w.innerHTML='<div style="background:linear-gradient(180deg,#fffbe0,#ffe27a);color:#3a2200;border-radius:24px;max-width:560px;width:100%;padding:30px 34px;text-align:center;box-shadow:0 0 0 6px #fff8,0 20px 60px #000a"><div style="font-size:44px">🖥</div><h2 style="margin:6px 0 10px;font-size:30px;color:#d9480f">実際の画面で やってみよう！</h2><p style="font-weight:800;font-size:16px;line-height:1.8;margin:0 0 6px">クイズは、ぜんぶ正解！<br>つぎは、Premiere Pro そっくりの画面を、<b>じっさいに さわって</b>、習ったことを やってみるよ。</p><p style="font-size:14px;line-height:1.8;margin:0 0 16px;color:#6b4a00">画面の上に、<b>やることが 1つずつ</b> 出るよ。<br>まちがえても、もどるだけ。ヒントも見られるよ。<br>ぜんぶできたら、ボスをたおせる！</p><button id="simgo" style="background:#ff9f1c;border:0;border-radius:14px;font-weight:900;padding:14px 34px;font-size:18px;cursor:pointer;color:#3a2200;font-family:inherit">▶ やってみる</button><div><button id="simback" style="margin-top:12px;background:none;border:0;color:#6b4a00;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:13px">あとで（ボスの画面にもどる）</button></div></div>';
+  document.body.appendChild(w);
+  $('simgo').onclick=()=>{w.remove();startSim();};
+  $('simback').onclick=()=>{w.remove();};
+}
+function startSim(){
   const d=document.createElement('div');d.id='simov';
   d.style.cssText='position:fixed;inset:0;z-index:500;background:#0b0b12;display:flex;flex-direction:column';
-  d.innerHTML='<div style="padding:8px 14px;color:#ffc83d;font-weight:800;display:flex;justify-content:space-between"><span>⚔ 最後の技：Premiere そっくりの画面で、習った操作をやってみよう</span><button onclick="closeSim()" style="background:#fff2;color:#fff;border:1px solid #fff5;border-radius:8px;padding:4px 12px;cursor:pointer">やめる</button></div><iframe src="'+B.b.sim+'&game=1" style="flex:1;border:0;width:100%"></iframe>';
+  d.innerHTML='<div style="padding:8px 14px;color:#ffc83d;font-weight:800;display:flex;justify-content:space-between"><span>⚔ 最後の技：Premiere そっくりの画面で、習った操作をやってみよう</span><button onclick="closeSim()" style="background:#fff2;color:#fff;border:1px solid #fff5;border-radius:8px;padding:4px 12px;cursor:pointer">やめる</button></div><iframe src="'+B.b.sim+'&game=1&u='+encodeURIComponent(USER?USER.name:'')+'" style="flex:1;border:0;width:100%"></iframe>';
   document.body.appendChild(d);
 }
 function closeSim(){const d=$('simov');if(d)d.remove();}
@@ -1363,7 +1388,7 @@ function init(){
   if(S.pos!==cur)setTimeout(()=>walkTo(cur,()=>drawNodes()),600);
 }
 try{history.scrollRestoration='manual';}catch(e){}
-window.addEventListener('DOMContentLoaded',()=>{showLogin();});
+window.addEventListener('DOMContentLoaded',()=>{showLogin();if(VIEW){const b=document.createElement('div');b.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:900;background:#ffc83d;color:#2b2340;font-weight:900;text-align:center;padding:6px;font-size:14px';b.textContent='👀 見るだけモード：全部のステージを開けます（進み具合は保存されません）';document.body.appendChild(b);}});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <script>
