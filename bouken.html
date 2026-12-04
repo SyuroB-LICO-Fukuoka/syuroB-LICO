@@ -286,6 +286,25 @@ html,body{height:auto!important;background:#1d1b3a!important}
 .card .eqb b{font-size:11px;color:#2b2340}.card .eqb i{color:#b04a00}
 .card .eqauto{background:#ffc83d!important;color:#2b2340!important;margin:6px auto!important;width:auto!important;padding:8px 16px!important}
 .card .eqopts{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 戦いのくふう（2026-12-04） */
+.gstat{line-height:1.9}
+.gstat .gbar{display:inline-block;vertical-align:middle;width:70px;height:9px;background:#0007;border-radius:5px;margin-left:4px;border:1px solid #fff5;overflow:hidden}
+.gstat .gbar i{display:block;height:100%;background:linear-gradient(90deg,#4fc3f7,#2e7bff);transition:width .4s}
+.gstat .gb{color:#8fd3ff}.gstat .gcombo{color:#ffd24a}.gstat .gcrit{color:#ffb74d}.gstat .gpinch{color:#ff8a80;animation:pinchb .8s infinite alternate}
+@keyframes pinchb{from{opacity:.55}to{opacity:1}}
+.dmg.crit{font-size:40px!important;color:#fff6a8!important;-webkit-text-stroke:5px #d35400!important}
+.dmg.guard{color:#cfeeff!important;-webkit-text-stroke:4px #1565c0!important}
+.dmg.barrier{color:#e1f5fe!important;-webkit-text-stroke:4px #0288d1!important}
+.popfx{position:absolute;bottom:80px;font-size:54px;pointer-events:none;animation:popfx .9s forwards;z-index:5}
+@keyframes popfx{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.3);opacity:1}100%{transform:translateY(-44px) scale(1);opacity:0}}
+.critshake{animation:cshake .5s}
+@keyframes cshake{0%,100%{transform:translate(0)}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,2px)}}
+.guardH{animation:guardh .5s}
+@keyframes guardh{0%{filter:drop-shadow(0 0 0 #4fc3f7)}40%{filter:drop-shadow(0 0 14px #4fc3f7) brightness(1.3)}100%{filter:none}}
+.healH{animation:healh .7s}
+@keyframes healh{0%{filter:none}40%{filter:drop-shadow(0 0 14px #ff6f91) brightness(1.3)}100%{filter:none}}
+.eqlist td.sp{color:#2a6bb0;font-weight:700;white-space:nowrap}
 </style></head><body>
 <div id="hud"></div>
 <div id="screen-login" style="display:none"><div class="lgbox"><div class="lgttl">⚔ 動画編集の冒険</div><p class="lgsub">じぶんの カードをえらんで、数字4けたの「あいことば」を入れてね。<br>つぎに来たときも、同じカード・あいことばで、つづきから あそべるよ。</p>
@@ -1420,6 +1439,7 @@ function normS(){
   if(!S.side)S.side={};
   if(typeof S.monWins!=='number')S.monWins=0;
   if(typeof S.potions!=='number')S.potions=0;
+  if(!S.lose)S.lose={};
 }
 /* ---------- そうびと能力 ---------- */
 function ownedItems(){return STAGES.filter(s=>S.cleared[s.id]&&ITEMS[s.id]).map(s=>Object.assign({id:s.id},ITEMS[s.id]));}
@@ -1457,7 +1477,47 @@ function curEq(){
   if(S.cleared['boss5']&&S.equip.helm!=='none')eq.aura=1;
   return eq;
 }
+const spTxt=it=>it.slot==='sword'?(CRIT_NEED[it.tier]?CRIT_NEED[it.tier]+'れんぞく正解で💥×'+CRIT_MUL[it.tier]:''):DEFSLOTS.includes(it.slot)?'🧩そろえボーナス':it.slot==='item'?'つけっぱなしで効く':'';
 const stTxt=x=>((x.atk?'⚔+'+x.atk:'')+(x.atk&&x.def?' ':'')+(x.def?'🛡+'+x.def:''))||'ー';
+/* ---------- 戦いのくふう：コンボ・クリティカル・ガード・バリア・そろえボーナス・ピンチ（2026-12-04 ゲーム性優先） ---------- */
+const CRIT_NEED={1:4,2:4,3:3,4:3,5:2},CRIT_MUL={1:1.5,2:1.5,3:2,4:2,5:2.5};
+const DEFSLOTS=['shield','helm','armor','cape','boots'];
+/* バランスの数字（シミュレーションで決めた） */
+const BAL={guardDiv:4,guardMax:5,barrierDiv:8,barrierMax:2,
+  monMul:i=>2+Math.min(2.5,i/9),bossMul:(n,i)=>(n+(i<8?0.5:2))*(1.15+Math.min(1.05,i/32))};
+function traits(){
+  normS();const o=ownedItems();
+  const sw=equippedIn('sword',o,S.equip);const tier=sw?(sw.tier||1):0;
+  let pieces=0;DEFSLOTS.forEach(sl=>{if(equippedIn(sl,o,S.equip))pieces++;});
+  return{tier,need:CRIT_NEED[tier]||0,mul:CRIT_MUL[tier]||1,pieces,set3:pieces>=3,set5:pieces>=5,swName:sw?sw.name:'なし'};
+}
+function makeFight(c){
+  const st=stats(),tr=traits();
+  const pity=Math.min(2,(S.lose&&S.lose[c.id])||0);
+  const b={i:c.i,id:c.id,b:c.b,kind:c.kind,q:shuffle(c.q),qAll:c.q,k:0,
+    hpMax:Math.max(2,Math.round(c.hpUnit*(c.kind==='mon'?BAL.monMul(c.i):BAL.bossMul(c.q.length,c.i)))),
+    hearts:st.hearts,max:st.hearts,combo:0,locked:false,guard:0,wrong:[],cleared:!!S.cleared[c.id],auto:!!c.auto,onWin:c.onWin,
+    barrier:Math.min(BAL.barrierMax,Math.floor(st.def/BAL.barrierDiv)+(tr.set3?1:0))+pity,pity,stood:false};
+  b.hp=b.hpMax;return b;
+}
+/* 1問ぶんの結果を計算する（画面は触らない）。B を書き換えて、起きたことを返す */
+function judge(ok,st,tr){
+  const r={ok};
+  if(ok){
+    B.combo++;
+    let dmg=st.atk*(1+Math.min(B.combo-1,4)*0.2);
+    if(tr.need&&B.combo%tr.need===0){dmg*=tr.mul;r.crit=true;}
+    if(B.hearts===1){dmg*=1.3;r.pinch=true;}
+    dmg=Math.max(1,Math.round(dmg));B.hp-=dmg;r.dmg=dmg;
+  }else{
+    B.combo=0;
+    if(B.barrier>0){B.barrier--;r.barrier=true;}
+    else{B.guard+=Math.min(BAL.guardMax,1+Math.floor(st.def/BAL.guardDiv));if(B.guard>=10){B.guard-=10;r.blocked=true;}else{B.hearts--;r.hit=true;}}
+    if(B.hearts<=0&&tr.set5&&!B.stood){B.stood=true;B.hearts=1;r.stand=true;}
+  }
+  return r;
+}
+function popFx(em,side){const f=document.querySelector('#screen-boss .field');if(!f)return;const e=document.createElement('div');e.className='popfx';e.textContent=em;e.style.cssText=(side==='hero'?'left:8%':'right:10%');f.appendChild(e);setTimeout(()=>e.remove(),900);}
 /* ---------- 寄り道（宝箱・泉） ---------- */
 const DEFITEMS=[
   {n:'まもりの石',ic:'💎',def:1,d:'ひろった しるし。ぼうぎょ+1'},
@@ -1535,9 +1595,10 @@ function drawSide(){
 }
 function equipItem(sl,id){normS();S.equip[sl]=id;save();drawHud();openBag();}
 function equipAuto(){normS();S.equip={};save();drawHud();openBag();}
+const traitTxt=tr=>tr.need?`いまのけん「${tr.swName}」＝${tr.need}れんぞく正解で クリティカル（×${tr.mul}）`:'けんを つけると クリティカルが出せます';
 function openBag(){
   normS();
-  const st=stats();const o=ownedItems();
+  const st=stats(),tr=traits();const o=ownedItems();
   const rows=EQSLOTS.map(sl=>{
     const list=o.filter(x=>x.slot===sl);
     if(!list.length)return`<div class="eqrow"><div class="eqsl">${SLOTN[sl]}</div><div class="eqnone">まだ もっていません</div></div>`;
@@ -1549,18 +1610,19 @@ function openBag(){
   /* 装備リスト（ぜんぶ）：どの装備で何があがるか */
   let list='';
   STAGES.forEach(s=>{const it=ITEMS[s.id];if(!it)return;const ok=!!S.cleared[s.id];
-    list+=`<tr class="${ok?'':'no'}"><td class="ic">${ok?it.icon:'❓'}</td><td class="nm">${ok?it.name:'？？？'}</td><td>${it.slot==='item'?'もちもの':SLOTN[it.slot]||''}</td><td class="st">${stTxt(it)}</td><td class="get">${ok?'ゲット済み':(s.type==='boss'?'ボスをたおす':'「'+s.t+'」をクリア')}</td></tr>`;});
+    list+=`<tr class="${ok?'':'no'}"><td class="ic">${ok?it.icon:'❓'}</td><td class="nm">${ok?it.name:'？？？'}</td><td>${it.slot==='item'?'もちもの':SLOTN[it.slot]||''}</td><td class="st">${stTxt(it)}</td><td class="sp">${spTxt(it)}</td><td class="get">${ok?'ゲット済み':(s.type==='boss'?'ボスをたおす':'「'+s.t+'」をクリア')}</td></tr>`;});
   const bgs=Object.values(S.badges||{}).map(b=>`<div class="it"><div class="ic">${b.icon}</div><div class="nm">${b.name}</div><div class="st">⚔+1</div></div>`).join('');
   $('overlay').innerHTML=`<div class="card bagc"><h2 style="font-size:22px">🎒 そうび・もちもの</h2>
    <div class="bagtop"><svg viewBox="-6 -16 52 74" style="width:110px;height:150px">${heroArt()}</svg>
    <div><div class="tt">Lv.${level()}　${titleOf(level())}</div><p>⚔ こうげき ${st.atk}<br>🛡 ぼうぎょ ${st.def}<br>❤️ ボス戦のハート ${st.hearts}個<br>🧪 回復薬 ${S.potions||0}個<br>👾 モンスター ${S.monWins||0}たい</p></div></div>
-   <div class="howto"><b>⚔ こうげき</b>＝1問せいかいしたとき、敵に与えるダメージ。高いほど、少ない正解で敵をたおせます。<br><b>🛡 ぼうぎょ</b>＝まちがえたとき、ぼうぎょが10たまるごとに、ダメージを1回ガード（ぼうぎょ5なら2回に1回、10以上なら毎回）。<br><b>❤️ ハート</b>＝ボス戦・モンスター戦の体力。ボスをたおすたびに+1、ぼうぎょ4ごとに+1（さいだい10）。<br><b>🧪 回復薬</b>＝ハートを1つ回復。モンスターを2たいたおすごとに1個、寄り道でも もらえます。</div>
+   <div class="howto"><b>⚔ こうげき</b>＝1問せいかいしたとき、敵に与えるダメージ。高いほど、少ない正解で敵をたおせます。<br><b>🔥 コンボ</b>＝れんぞくで正解するほど、ダメージがぐんぐん増えます（さいだい+80%）。<br><b>💥 クリティカル</b>＝けんの強さで決まる「れんぞく正解の数」に届くと、大ダメージ！（${traitTxt(tr)}）<br><b>🛡 ぼうぎょ</b>＝まちがえたとき、ガードゲージがたまり、10になると1回ガード（ぜんぶ受け流す）。ぼうぎょが高いほど、たまる量が多く（ぼうぎょ4ごとに+1、さいだい5）、ガードしやすくなります。<br><b>🔵 バリア</b>＝戦いのはじめに はられる、まちがいを1回ふせぐまく。ぼうぎょ8ごとに+1（さいだい2）。防具3つそろいでも+1。<br><b>🔥 ピンチ</b>＝ハートが1つになると、こうげき+30%！ ぎゃくてんのチャンス。<br><b>❤️ ハート</b>＝戦いの体力。ボスをたおすたびに+1、ぼうぎょ4ごとに+1（さいだい10）。<br><b>🧪 回復薬</b>＝ハートを1つ回復（いつでも使える）。ハート0でも、使えばハート2つで復活！ モンスターを2たいたおすごとに1個、寄り道でも もらえます。<br><b>🧩 そろえボーナス</b>＝防具（盾・かぶと・よろい・マント・くつ）を つけるほど強い。<b>3つ</b>で、バリア+1。<b>5つ</b>で、ハート0になっても1回ふんばる！<br><b>💀 やられたら</b>＝もう一度のとき、バリアが+1（さいだい+2）。あきらめずに行けます。</div>
+   <div class="howto" style="background:#fff7e0"><b>いまの力</b>：${traitTxt(tr)}<br>防具 ${tr.pieces}/5　${tr.set3?'✅':'⬜'}3つそろい：バリア+1　${tr.set5?'✅':'⬜'}5つそろい：ふんばり（ハート0でも1回たちあがる）</div>
    <h3 class="bsub">👕 そうびをかえる（タップで つけかえ）</h3>${rows}
    <p style="text-align:center;margin:6px 0"><button class="eqauto" onclick="equipAuto()">✨ おまかせ（いちばん強いそうび）</button></p>
    ${passive?`<h3 class="bsub">🎒 もちもの（つけっぱなしで 効く）</h3><div class="itgrid">${passive}</div>`:''}
    ${bgs?`<h3 class="bsub">🏅 テストのごほうび（${Object.keys(S.badges).length}こ）</h3><div class="itgrid">${bgs}</div>`:''}
    <h3 class="bsub">📜 そうびリスト（なにをつけたら、なにが上がる？）</h3>
-   <div class="eqlist"><table><tr><th></th><th>なまえ</th><th>場所</th><th>上がるもの</th><th>入手</th></tr>${list}</table></div>
+   <div class="eqlist"><table><tr><th></th><th>なまえ</th><th>場所</th><th>上がるもの</th><th>とくべつな力</th><th>入手</th></tr>${list}</table></div>
    <p class="note2">クリア済みの面（⭐）は、マップでタップすると、いつでも もどって見直せます。</p>
    <button onclick="closeOv()">とじる</button></div>`;
   $('overlay').classList.add('on');
@@ -1602,8 +1664,7 @@ function clearLesson(){
 /* ---------- 戦い（ボス・モンスター共通） ---------- */
 function startFight(c){
   normS();const st=stats();
-  B={i:c.i,id:c.id,b:c.b,kind:c.kind,q:shuffle(c.q),qAll:c.q,k:0,hpMax:Math.max(1,Math.round(c.hpUnit*c.q.length)),hearts:st.hearts,max:st.hearts,combo:0,locked:false,guard:0,wrong:[],cleared:!!S.cleared[c.id],auto:!!c.auto,onWin:c.onWin};
-  B.hp=B.hpMax;
+  B=makeFight(c);
   $('screen-boss').innerHTML=`<div class="arena">
    <div class="arenaTop"><div class="bossname">${c.title}</div><div class="atbtns"><button id="potbtn" onclick="usePotion()">🧪</button><button onclick="${c.flee}">${c.fleeLabel}</button></div></div>
    <div class="hpwrap"><div class="nm">${c.kind==='mon'?'モンスター':'ボス'}</div><div class="hpbar"><i id="bhp"></i></div></div>
@@ -1612,6 +1673,7 @@ function startFight(c){
    <div class="field"><div class="ground"></div><div id="bHero"><svg viewBox="0 0 40 56">${heroArt()}</svg></div><div id="bBoss">${monSVG(c.mid,150)}</div><div class="slash" id="slash">💥</div><div class="dmg" id="dmg"></div></div>
    <div class="qcard" id="qcard"></div></div>`;
   show('boss');renderQ();updHud();
+  if(B.pity)toast('🔵 前にやられた分、バリア+'+B.pity+'（だんだん つよくなる！）');
 }
 function openBoss(i){
   const s=STAGES[i];const b=BOSSES[s.id];
@@ -1633,14 +1695,16 @@ function updHud(){
   if(!B)return;
   $('bhp').style.width=Math.max(0,B.hp/B.hpMax*100)+'%';
   $('hh').textContent='❤️'.repeat(Math.max(0,B.hearts))+'🖤'.repeat(Math.max(0,B.max-B.hearts));
-  const st=stats();const g=$('gst');if(g)g.textContent=`⚔ こうげき ${st.atk}（1問せいかいで ${st.atk}ダメージ）　🛡 ぼうぎょ ${st.def}　ガードゲージ ${B.guard}/10`;
+  const st=stats(),tr=traits();const g=$('gst');
+  if(g){const nx=tr.need?(tr.need-(B.combo%tr.need)):0;
+   g.innerHTML=`⚔ ${st.atk}　🛡 ${st.def}　`+(B.barrier>0?`<span class="gb">🔵バリア×${B.barrier}</span>　`:'')+`ガード<span class="gbar"><i style="width:${Math.min(100,B.guard*10)}%"></i></span>`+(B.combo>0?`　<span class="gcombo">COMBO ×${B.combo}</span>`:'')+(tr.need?`　<span class="gcrit">💥あと${nx}れんぞくでクリティカル</span>`:'')+(B.hearts===1?`　<span class="gpinch">🔥ピンチ！こうげき+30%</span>`:'')+(tr.set5&&!B.stood?`　<span class="gb">🔥ふんばり ひかえ</span>`:'');}
   const pb=$('potbtn');if(pb){pb.textContent='🧪 回復薬 ×'+(S.potions||0);pb.disabled=!(S.potions>0&&B.hearts<B.max&&B.hearts>0);pb.style.opacity=pb.disabled?.45:1;}
 }
 function usePotion(){
   if(!B||B.locked&&B.hearts<=0)return;
   if(!(S.potions>0)){toast('回復薬を もっていないよ');return;}
   if(B.hearts>=B.max){toast('ハートは まんたんだよ');return;}
-  S.potions--;B.hearts=Math.min(B.max,B.hearts+1);save();updHud();toast('🧪 ハートが1つ回復した！');
+  S.potions--;B.hearts=Math.min(B.max,B.hearts+1);save();updHud();popFx('💖','hero');fx('bHero','healH',700);toast('🧪 ハートが1つ回復した！（のこり'+S.potions+'個）');
 }
 function renderQ(){
   const q=B.q[B.k];const ch=shuffle(q.a.map((t,j)=>({t,ok:j===0})));B.locked=false;
@@ -1658,18 +1722,24 @@ function answer(btn){
   document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('ok');});
   if(!ok)btn.classList.add('ng');
   const q=B.q[B.k];const ex=$('ex');ex.style.display='block';ex.textContent=(ok?'⭕ せいかい！ ':'❌ ざんねん… ')+q.ex;
-  const dm=$('dmg');const st=stats();
+  const dm=$('dmg');const st=stats(),tr=traits();
+  const r=judge(ok,st,tr);
   if(ok){
-    B.combo++;const dmg=Math.max(1,Math.round(st.atk*(1+0.25*(B.combo-1))));B.hp-=dmg;
     $('bHero').classList.add('atk');
-    setTimeout(()=>{fx('slash','on',500);fx('bBoss','hitB',400);dm.textContent=(B.combo>1?'COMBO x'+B.combo+'! ':'HIT! ')+dmg;dm.style.right='18%';dm.style.left='auto';dm.style.bottom='120px';fx('dmg','on',800);updHud();},220);
+    const lab=(r.crit?'💥 クリティカル！ ':(B.combo>1?'COMBO ×'+B.combo+'! ':'HIT! '))+r.dmg+(r.pinch?' 🔥':'');
+    setTimeout(()=>{fx('slash','on',500);fx('bBoss','hitB',400);if(r.crit){popFx('💥','boss');fx('qcard','critshake',500);}dm.className='dmg'+(r.crit?' crit':'');dm.textContent=lab;dm.style.right='18%';dm.style.left='auto';dm.style.bottom='120px';fx('dmg','on',800);updHud();},220);
     setTimeout(()=>$('bHero').classList.remove('atk'),600);
   }else{
-    B.combo=0;B.guard+=st.def;let blocked=false;if(B.guard>=10){B.guard-=10;blocked=true;}
-    if(!blocked)B.hearts--;
     if(REASK)B.q.push(q);
     $('bBoss').classList.add('bossAtk');
-    setTimeout(()=>{if(!blocked)fx('bHero','hitH',400);dm.textContent=blocked?'🛡 ガード！':'−1';dm.style.left='14%';dm.style.right='auto';dm.style.bottom='110px';fx('dmg','on',800);updHud();},220);
+    setTimeout(()=>{
+      const prot=r.barrier||r.blocked;
+      if(!prot)fx('bHero','hitH',400);else{popFx(r.barrier?'🔵':'🛡️','hero');fx('bHero','guardH',500);}
+      dm.className='dmg'+(r.barrier?' barrier':r.blocked?' guard':'');
+      dm.textContent=r.barrier?'🔵 バリアで ふせいだ！':r.blocked?'🛡 ガード！':'−1';
+      dm.style.left='14%';dm.style.right='auto';dm.style.bottom='110px';fx('dmg','on',800);
+      if(r.stand){setTimeout(()=>{popFx('🔥','hero');toast('🔥 ふんばった！ハート1つで たちあがる！');},500);}
+      updHud();},220);
     setTimeout(()=>$('bBoss').classList.remove('bossAtk'),600);
   }
   const nb=$('nb'),nb2=$('nb2');nb.style.display='block';
@@ -1678,9 +1748,10 @@ function answer(btn){
       if(B.kind==='boss'){nb.textContent=(B.b.sim&&!B.simDone&&!B.cleared)?'🖥 つぎは、実際の画面でやってみよう ▶':'🎉 とどめ！ボスをたおした！';nb.onclick=winBoss;}
       else{nb.textContent='🎉 とどめ！モンスターをたおした！';nb.onclick=()=>B.onWin();}
     }else if(B.hearts<=0){
-      if(S.potions>0){nb.textContent='🧪 回復薬を使って ふんばる！（のこり'+S.potions+'個）';nb.onclick=()=>{S.potions--;B.hearts=1;save();updHud();nextQ();};}
-      else if(B.kind==='mon'){nb.textContent='💀 やられた… もう一度挑戦';nb.onclick=()=>openMonster(B.i,B.auto);nb2.style.display='block';nb2.textContent='📖 レッスンを見直す';nb2.onclick=monToLesson;}
-      else{nb.textContent='💀 やられた… もう一度挑戦';nb.onclick=()=>openBoss(B.i);}
+      if(S.potions>0){nb.textContent='🧪 回復薬を使って ふんばる！ハート2つで復活（のこり'+S.potions+'個）';nb.onclick=()=>{S.potions--;B.hearts=2;save();updHud();popFx('💖','hero');nextQ();};}
+      else{S.lose[B.id]=(S.lose[B.id]||0)+1;save();
+        if(B.kind==='mon'){nb.textContent='💀 やられた… もう一度挑戦（次は バリア+1）';nb.onclick=()=>openMonster(B.i,B.auto);nb2.style.display='block';nb2.textContent='📖 レッスンを見直す';nb2.onclick=monToLesson;}
+        else{nb.textContent='💀 やられた… もう一度挑戦（次は バリア+1）';nb.onclick=()=>openBoss(B.i);}}
     }else{nb.textContent='つぎの問題へ ▶';nb.onclick=nextQ;}
   },700);
 }
@@ -1688,12 +1759,14 @@ function winBoss(){
   if(B.b.sim&&!B.simDone&&!S.cleared[B.id]){openSim();return;}
   const s=STAGES[B.i];
   if(S.cleared[s.id]){leaveBoss();return;}
+  if(S.lose)delete S.lose[s.id];
   S.cleared[s.id]=true;save();confetti();
   levelUp(`${B.b.name}をたおした！`,()=>afterClear(),s.id);
 }
 function winMon(i,auto,m){
   normS();const id=STAGES[i].id;
   if(S.mon[id]){auto?afterClear():backMap();return;}
+  if(S.lose)delete S.lose[id];
   S.mon[id]=1;S.monWins=(S.monWins||0)+1;
   const gotPotion=(S.monWins%2===0);if(gotPotion)S.potions=(S.potions||0)+1;
   save();confetti();
