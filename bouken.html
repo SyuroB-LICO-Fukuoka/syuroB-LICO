@@ -256,6 +256,36 @@ html,body{height:auto!important;background:#1d1b3a!important}
 .it{background:#fff;border-radius:10px;padding:6px 2px;font-size:11px}
 .it .ic{font-size:24px}.it .nm{font-weight:800;font-size:11px}.it .st{font-size:10px;color:#b04a00;font-weight:700}.it.no{opacity:.55;background:#eee}
 @media (max-width:800px){#screen-lesson .main{padding:18px 18px 30px}}
+
+/* 追加機能（2026-12-04）：モンスター・装備・寄り道 */
+.atbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.gstat{font-size:12px;font-weight:800;color:#ffe9a8;background:#0004;border-radius:8px;padding:5px 10px;margin:4px 0}
+.arenaTop button:disabled{cursor:default}
+.heartup{background:#ffe0e6;color:#b0173a;font-weight:900;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:14px}
+.howto{background:#f3f0ff;color:#2b2340;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.8;text-align:left;margin:8px 0}
+.bsub{font-size:15px;margin:14px 0 6px;color:#2b2340;text-align:left}
+.eqrow{display:flex;gap:8px;align-items:flex-start;margin:6px 0;text-align:left}
+.eqsl{flex:none;width:62px;font-size:12px;font-weight:900;color:#fff;background:#6a4cc2;border-radius:8px;padding:6px 4px;text-align:center}
+.eqnone{font-size:12px;color:#888;padding:6px 0}
+.eqopts{display:flex;flex-wrap:wrap;gap:6px}
+.eqb{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:84px;background:#fff;border:2px solid #cfd3e0;border-radius:10px;padding:5px 6px;font-family:inherit;cursor:pointer;color:#2b2340}
+.eqb .ic{font-size:22px}.eqb b{font-size:11px}.eqb i{font-style:normal;font-size:11px;color:#b04a00;font-weight:800}
+.eqb.on{border-color:#2fbf71;background:#e4f9ec;box-shadow:0 0 0 2px #2fbf7155}
+.eqauto{background:#ffc83d;color:#2b2340;border:0;border-radius:10px;padding:8px 16px;font-weight:900;font-family:inherit;cursor:pointer}
+.eqlist{max-height:260px;overflow:auto;border:1px solid #ddd;border-radius:10px;background:#fff}
+.eqlist table{width:100%;border-collapse:collapse;font-size:11.5px;color:#2b2340}
+.eqlist th{background:#f1f4ff;position:sticky;top:0;padding:4px;text-align:left}
+.eqlist td{padding:4px;border-top:1px solid #eee;text-align:left}
+.eqlist td.ic{font-size:18px;width:26px}.eqlist td.st{color:#b04a00;font-weight:800;white-space:nowrap}.eqlist td.get{color:#667}
+.eqlist tr.no{opacity:.6;background:#f7f7f7}
+.note2{font-size:12px;color:#556;margin:8px 0}
+#spots .spot.on circle.spring{animation:spotpulse 1.4s infinite}
+@keyframes spotpulse{0%,100%{r:17}50%{r:20}}
+.card .eqb{background:#fff!important;color:#2b2340!important;border:2px solid #cfd3e0!important;margin:0!important;padding:5px 6px!important;width:auto!important;font-size:12px!important;border-radius:10px!important;min-width:84px;box-shadow:none!important;font-weight:700!important}
+.card .eqb.on{background:#e4f9ec!important;border-color:#2fbf71!important;box-shadow:0 0 0 2px #2fbf7155!important}
+.card .eqb b{font-size:11px;color:#2b2340}.card .eqb i{color:#b04a00}
+.card .eqauto{background:#ffc83d!important;color:#2b2340!important;margin:6px auto!important;width:auto!important;padding:8px 16px!important}
+.card .eqopts{display:flex;flex-wrap:wrap;gap:6px}
 </style></head><body>
 <div id="hud"></div>
 <div id="screen-login" style="display:none"><div class="lgbox"><div class="lgttl">⚔ 動画編集の冒険</div><p class="lgsub">じぶんの カードをえらんで、数字4けたの「あいことば」を入れてね。<br>つぎに来たときも、同じカード・あいことばで、つづきから あそべるよ。</p>
@@ -543,7 +573,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">エフェクトの探し方・かけ方・コピーの方法。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre02.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre02.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>ウィンドウ→エフェクトでパネルを開き、検索窓で探します。</li><li>使いたいエフェクトをクリップへドラッグします。</li><li>エフェクトコントロールで数値を調整し、ストップウォッチでキーフレームを打ちます。</li><li>エフェクト名を選んでコピー→別のクリップにペーストで使い回せます。</li><li>「fx」マークでオン／オフを切り替えます。</li><li>2027年版では、エフェクトパネルが新しくなり（動くプレビュー）、エフェクトはプロパティパネルにカードとして表示されます。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>映像を見やすく整えたいとき／見せたくない部分をぼかしたいとき／動きをつけて目を引きたいとき</div>
@@ -558,7 +588,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">テロップの色をまとめて直す方法。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre03.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre03.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>囲まなくても選べます。Aキー（トラック選択ツール）で1つ目のテロップをクリックすると、右側が全部選べます（タイムライン全体はCtrl＋A）。</li><li>エッセンシャルグラフィックスの「塗り」の色を変えます。</li><li>スタイルを使う方法：見た目を整えて「スタイルを作成」→他のテロップに適用します。</li><li>フォントはそのままにしたいときは「フォントを使用せずにスタイルを適用」を選びます。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>あとから色を変えたくなったとき／背景が変わって文字が読みにくくなったとき／全動画で色をそろえたいとき</div>
@@ -573,7 +603,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">テロップの背景をまとめて整える方法。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre04.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre04.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>テロップをすべて選びます。</li><li>エッセンシャルグラフィックスの「外観」で「背景」にチェックを入れます。</li><li>色・不透明度・サイズ・角の丸みを決めます（半透明の黒が読みやすい）。</li><li>文字の一部だけを選んだ状態だと背景は変わりません。クリップ全体を選んでから直します。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>明るい映像で白文字が読みにくいとき／映像がごちゃごちゃで文字が埋もれるとき／スマホの小さい画面で見る人が多いとき</div>
@@ -618,7 +648,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">タイムラインの全選択のショートカットと、テロップだけを選ぶ方法。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre07.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre07.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>タイムラインを1回クリックして、Ctrl＋A（Macは⌘＋A）。</li><li>テロップだけ選ぶ：Aキー（トラック選択ツール）＋Shiftを押しながら1つ目をクリック。</li><li>選びたくないトラックの鍵（ロック）を押してからCtrl＋A。</li><li>選択解除はCtrl＋Shift＋A。</li><li>もう1つ便利な方法：テロップに同じ色のラベルをつけておき、1つ右クリック→「ラベル」→「ラベルグループを選択」で、同じ色が全部選べます。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>テロップの色・背景を一括で変えたいとき／クリップをまとめて動かす・消すとき／音量やエフェクトをまとめて整えるとき</div>
@@ -648,7 +678,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">プレビューが重いときの対処。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre09.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre09.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>プレビュー画面の「再生解像度」を1/2や1/4に下げます。</li><li>それでも重いときは「プロキシ」を使います（軽い編集用のコピー）。</li><li>読み込み時に「プロキシを作成」にチェックし、プロキシ切り替えボタンをオンにします。</li><li>書き出しは元の画質で行われます。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>再生するとカクカクする／動かすたびに固まる／音と映像がずれる</div>
@@ -663,7 +693,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">パネルの配置を元に戻す方法。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre10.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre10.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>ウィンドウ→ワークスペースを開きます。</li><li>「保存したレイアウトにリセット」を押すと元の配置に戻ります。</li><li>1つだけ出したいときは、ウィンドウのメニューから名前を選びます（チェックなし＝閉じている）。</li><li>使いやすい配置ができたら、新しいワークスペースとして保存します。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>タイムラインが消えた／配置がぐちゃぐちゃになった／見慣れない画面になっている</div>
@@ -678,7 +708,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">音が出ないときのチェックの順番。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre11.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre11.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>トラックの「M」が光っていないか（ミュート）。</li><li>他のトラックに「S」（ソロ）が点いていないか。</li><li>環境設定→オーディオハードウェアで、出力先が使っているスピーカー／ヘッドホンか確認します。</li><li>パソコン本体の音量・ミュート、ヘッドホン／Bluetoothの接続も確認します。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>再生しても音が聞こえない／メーターは動くのに音が出ない／一部のクリップだけ音が出ない</div>
@@ -693,7 +723,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">落ちても大丈夫にする保存の習慣。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre12.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre12.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>こまめな保存：Ctrl＋S（Macは⌘＋S）。</li><li>環境設定→自動保存で、保存の間隔と残す数を決めます。</li><li>自動保存のファイルは、プロジェクトの近くの「自動保存」フォルダに入ります。落ちたときはここから開きます。</li><li>大きく変える前に「名前を付けて保存」で日付つきの控えを残します。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>作業中にアプリが落ちた／保存したつもりができていなかった／前の状態に戻りたくなった</div>
@@ -723,7 +753,7 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">クリップのすき間と、勝手に動く動きへの対処。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre14.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre14.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>すき間を右クリック→「リップル削除」で、後ろが自動で詰まります。</li><li>映像と音が一緒に動くのはリンクのため。選んでCtrl＋L（Macは⌘＋L）でリンクを外す／つなぐ。</li><li>置けない・くっつきすぎるのはスナップの働き。Sキーでオン／オフします。</li><li>Shift＋Deleteで、削除と同時にすき間も詰められます。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>カットしたらすき間ができた／映像を動かすと音もついてくる／クリップが思った場所に置けない</div>
@@ -738,9 +768,9 @@ html,body{height:auto!important;background:#1d1b3a!important}
         <p class="lead">書き出しの基本設定と、失敗したときの確認。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre15.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre15.mp4?v=3"></video>
       </div>
-      <ol class="steps"><li>Ctrl＋M（Macは⌘＋M）で書き出し画面を開きます（先にタイムラインをクリック）。</li><li>形式はH.264、プリセットはYouTubeのフルHDを選び、出力名と保存場所を決めて「書き出し」。</li><li>失敗したときは、書き出し先をパソコン内のフォルダに変えてみます（外付けが原因のことがあります）。</li><li>空き容量を確認し、それでもだめならプロジェクト設定のレンダラーを「ソフトウェアのみ」に変えてみます。</li><li>本番の前に短い区間だけ書き出して、画質と音を確かめると安心です。</li></ol>
+      <ol class="steps"><li>Ctrl＋M（Macは⌘＋M）で書き出し画面を開きます（先にタイムラインをクリック）。</li><li>形式はH.264、プリセットは「1080p HD」（YouTube向け）を選び、出力名と保存場所を決めて「書き出し」。</li><li>失敗したときは、書き出し先をパソコン内のフォルダに変えてみます（外付けが原因のことがあります）。</li><li>空き容量を確認し、それでもだめならプロジェクト設定のレンダラーを「ソフトウェアのみ」に変えてみます。</li><li>本番の前に短い区間だけ書き出して、画質と音を確かめると安心です。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>書き出しが途中で止まる／書き出した動画が重すぎる／YouTubeに上げたら画質が悪い</div>
       <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
     </div>
@@ -1016,7 +1046,7 @@ const BOSSES = {
  ]},
 };
 const TITLES=[[1,'見習い冒険者'],[3,'駆け出し編集者'],[6,'カット戦士'],[9,'テロップ使い'],[12,'音の魔術師'],[15,'書き出しの騎士'],[20,'つまずき解決の達人'],[27,'時短の達人'],[33,'動画編集マスター'],[36,'伝説の編集者']];
-const titleOf=lv=>{let t=TITLES[0][1];for(const[a,b]of TITLES)if(lv>=a)t=b;return t;};
+const titleOf=lv=>{lv-=(S.monWins||0);let t=TITLES[0][1];for(const[a,b]of TITLES)if(lv>=a)t=b;return t;};
 /* ---------- ログイン（名前＋4けたのあいことば）---------- */
 const API='';   // ← Googleスプレッドシート保存用のURL（GAS）。空のあいだは、この端末のブラウザにだけ保存
 let USER=null;  // {name,hash}
@@ -1104,7 +1134,7 @@ function selectStep(id){
 }
 const N=STAGES.length;
 const curIdx=()=>{const i=STAGES.findIndex(x=>!S.cleared[x.id]);return i<0?N:i;};
-const level=()=>1+Object.keys(S.cleared).length;
+const level=()=>1+Object.keys(S.cleared).length+(S.monWins||0);
 const $=id=>document.getElementById(id);
 
 /* ---------- マップ ---------- */
@@ -1187,6 +1217,7 @@ function drawNodes(){
   });
   $('nodes').innerHTML=h;
   document.querySelectorAll('.node').forEach(g=>g.addEventListener('click',()=>onNode(+g.dataset.i)));
+  try{drawSpots();}catch(e){}
 }
 const lessonNo=i=>STAGES.slice(0,i+1).filter(x=>x.type==='lesson').length;
 let heroPos={x:0,y:0};
@@ -1379,6 +1410,383 @@ window.addEventListener('message',e=>{
   if(e.data&&e.data.type==='mission-clear'&&B&&B.b.sim){B.simDone=true;closeSim();winBoss();}
 });
 /* ---------- 起動 ---------- */
+const REASK=false;
+/* ===== 追加機能（2026-12-04）：モンスター・装備・ボス後のハート・寄り道 ===== */
+/* 無料版 build_game_free.py／有料版 build_game_page.py で共通。REASK は各スクリプトが先に定義する。 */
+const EQSLOTS=['sword','shield','helm','armor','cape','boots','pendant','ring','orb'];
+function normS(){
+  if(!S.equip)S.equip={};
+  if(!S.mon)S.mon={};
+  if(!S.side)S.side={};
+  if(typeof S.monWins!=='number')S.monWins=0;
+  if(typeof S.potions!=='number')S.potions=0;
+}
+/* ---------- そうびと能力 ---------- */
+function ownedItems(){return STAGES.filter(s=>S.cleared[s.id]&&ITEMS[s.id]).map(s=>Object.assign({id:s.id},ITEMS[s.id]));}
+function bestOf(list){return list.slice().sort((a,b)=>(b.tier||0)-(a.tier||0)||((b.atk||0)+(b.def||0))-((a.atk||0)+(a.def||0)))[0];}
+function equippedIn(slot,owned,eqmap){
+  const list=owned.filter(x=>x.slot===slot);if(!list.length)return null;
+  const id=eqmap&&eqmap[slot];if(id==='none')return null;
+  const pick=id&&list.find(x=>x.id===id);return pick||bestOf(list);
+}
+function calcPower(owned,eqmap){
+  let atk=1,def=0;
+  EQSLOTS.forEach(sl=>{const it=equippedIn(sl,owned,eqmap);if(it){atk+=it.atk||0;def+=it.def||0;}});
+  owned.filter(x=>x.slot==='item').forEach(x=>{atk+=x.atk||0;def+=x.def||0;});
+  return{atk,def};
+}
+function sideGot(){return SPOTS_().filter(sp=>S.side&&S.side[sp.id]&&sp.item).map(sp=>sp.item);}
+function stats(){
+  normS();
+  const r=calcPower(ownedItems(),S.equip);
+  let atk=r.atk+Object.keys(S.badges||{}).length,def=r.def;
+  sideGot().forEach(x=>{def+=x.def||0;});
+  const bossN=STAGES.filter(s=>s.type==='boss'&&S.cleared[s.id]).length;
+  return{atk,def,bossN,hearts:Math.min(10,3+Math.floor(def/4)+bossN)};
+}
+/* その面に来るまでの、ふつうの（いちばん強い装備の）こうげき力。敵のHPの目安に使う */
+function expAtk(i){
+  const o=STAGES.slice(0,i).filter(s=>ITEMS[s.id]).map(s=>Object.assign({id:s.id},ITEMS[s.id]));
+  return Math.max(2,calcPower(o,{}).atk);
+}
+function curEq(){
+  normS();
+  const eq={sword:0,shield:0,helm:0,armor:0,cape:0,boots:0,pendant:0,ring:0,orb:0,aura:0};
+  const o=ownedItems();
+  EQSLOTS.forEach(sl=>{const it=equippedIn(sl,o,S.equip);if(it)eq[sl]=it.tier||0;});
+  if(S.cleared['boss5']&&S.equip.helm!=='none')eq.aura=1;
+  return eq;
+}
+const stTxt=x=>((x.atk?'⚔+'+x.atk:'')+(x.atk&&x.def?' ':'')+(x.def?'🛡+'+x.def:''))||'ー';
+/* ---------- 寄り道（宝箱・泉） ---------- */
+const DEFITEMS=[
+  {n:'まもりの石',ic:'💎',def:1,d:'ひろった しるし。ぼうぎょ+1'},
+  {n:'ふしぎなスカーフ',ic:'🧣',def:1,d:'風をふせぐ。ぼうぎょ+1'},
+  {n:'やさしい光のくびかざり',ic:'📿',def:1,d:'そっと守ってくれる。ぼうぎょ+1'},
+  {n:'ねこのおまもり',ic:'🐱',def:1,d:'ラッキーな守り。ぼうぎょ+1'},
+  {n:'星くずのかけら',ic:'🌟',def:1,d:'キラッと守る。ぼうぎょ+1'}
+];
+let _spots=null;
+function SPOTS_(){
+  if(_spots)return _spots;
+  const ks=[];for(let k=1;k<N-1;k+=3)ks.push(k);
+  let di=0;
+  _spots=ks.map((k,j)=>{
+    const defType=(j%3===1);
+    const sp={id:'sp'+k,k,kind:defType?'chest':(j%2?'spring':'chest')};
+    if(defType){sp.item=DEFITEMS[di%DEFITEMS.length];sp.item=Object.assign({},sp.item,{n:sp.item.n+(di>=DEFITEMS.length?'II':'')});di++;}
+    else sp.potion=1;
+    return sp;
+  });
+  return _spots;
+}
+function drawSpots(){
+  normS();
+  const nodes=$('nodes');if(!nodes)return;
+  let g=$('spots');
+  if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('id','spots');nodes.parentNode.appendChild(g);}
+  let h='';
+  SPOTS_().forEach(sp=>{
+    const p=P(sp.k),q=P(Math.min(sp.k+1,N-1));
+    const side=(sp.k%2===0)?1:-1;
+    const x=Math.max(34,Math.min(W-34,(p.x+q.x)/2+side*78)),y=(p.y+q.y)/2+8;
+    const reach=!!S.cleared[STAGES[sp.k].id],got=!!S.side[sp.id];
+    const em=got?(sp.kind==='spring'?'💧':'📭'):(reach?(sp.kind==='spring'?'⛲':'🎁'):'❔');
+    h+=`<g class="spot ${reach&&!got?'on':''}" data-sp="${sp.id}" style="cursor:${reach&&!got?'pointer':'default'}">
+      <circle cx="${x}" cy="${y}" r="17" fill="${reach&&!got?'#fff7c2':'#ffffff66'}" stroke="${reach&&!got?'#e8a400':'#ffffffaa'}" stroke-width="2" ${reach&&!got?'class="spring"':''}/>
+      <text x="${x}" y="${y+1}" text-anchor="middle" dominant-baseline="central" style="font-size:19px;pointer-events:none">${em}</text>
+      ${reach&&!got?`<text x="${x}" y="${y+30}" text-anchor="middle" style="font-size:10px;font-weight:800;fill:#fff;paint-order:stroke;stroke:#2b2340;stroke-width:3px">寄り道</text>`:''}</g>`;
+  });
+  g.innerHTML=h;
+  g.querySelectorAll('.spot').forEach(e=>e.addEventListener('click',()=>openSpot(e.dataset.sp)));
+}
+function openSpot(id){
+  normS();
+  const sp=SPOTS_().find(x=>x.id===id);if(!sp||walking)return;
+  if(!S.cleared[STAGES[sp.k].id]){toast('まだ行けないよ。手前のステージをクリアしてね');return;}
+  if(S.side[id]){toast('ここは もう調べたよ');return;}
+  S.side[id]=1;
+  let body='';
+  if(sp.potion){S.potions=(S.potions||0)+sp.potion;body=`<div class="gift"><div class="gt">${sp.kind==='spring'?'⛲ ふしぎな泉を見つけた！':'🎁 宝箱を見つけた！'}</div><div class="gi">🧪</div><div class="gn">回復薬 ×${sp.potion}</div><div class="gd">ボス戦・モンスター戦で、ハートを1つ回復できる。（いま ${S.potions}個）</div></div>`;}
+  else{body=`<div class="gift"><div class="gt">🎁 宝箱を見つけた！</div><div class="gi">${sp.item.ic}</div><div class="gn">${sp.item.n}</div><div class="gs">🛡 ぼうぎょ +${sp.item.def}</div><div class="gd">${sp.item.d}（つけっぱなし）</div></div>`;}
+  save();confetti();
+  $('overlay').innerHTML=`<div class="card"><h2>寄り道ボーナス！</h2>${body}<button id="ovb">ありがとう ▶</button></div>`;
+  $('overlay').classList.add('on');
+  $('ovb').onclick=()=>{closeOv();drawHud();drawSpots();};
+}
+/* ---------- HUD・もちもの ---------- */
+function whoName(){try{return(typeof USER!=='undefined'&&USER)?dn(USER.name):'';}catch(e){return '';}}
+function drawHud(){
+  drawSide();
+  const lv=level();const done=Object.keys(S.cleared).length;const st=stats();
+  $('hud').innerHTML=`<div class="in"><div class="face"><svg viewBox="0 0 40 56">${heroArt()}</svg></div>
+   <div class="grow"><div><span class="lvnum">Lv.${lv}</span><span class="ttl">${titleOf(lv)}</span> <span class="who">${whoName()}</span></div>
+   <div class="bar"><i style="width:${done/N*100}%"></i></div><div class="xp">クリア ${done} / ${N}　<b>⚔ ${st.atk}</b>　<b>🛡 ${st.def}</b>　<b>❤️ ${st.hearts}</b>　<b>🧪 ${S.potions||0}</b></div></div>
+   <button class="bag" onclick="openBag()">🎒<span>そうび</span></button></div>`;
+}
+function drawSide(){
+  const el=$('side');if(!el)return;
+  const lv=level(),done=Object.keys(S.cleared).length,st=stats(),cur=curIdx(),nx=STAGES[cur];
+  el.innerHTML=`<div class="sbox"><div class="shero"><svg viewBox="-6 -16 52 74">${heroArt()}</svg></div>
+   <div class="slv">Lv.${lv}</div><div class="sttl">${titleOf(lv)}</div><div class="swho">${whoName()}</div>
+   <div class="sbar"><i style="width:${done/N*100}%"></i></div><div class="sxp">クリア ${done} / ${N}<br>⚔ ${st.atk}　🛡 ${st.def}　❤️ ${st.hearts}　🧪 ${S.potions||0}</div>
+   ${nx?`<div class="snext"><div class="sn1">つぎの冒険</div><div class="sn2">${nx.type==='boss'?'⚔ ':''}${nx.t}</div><button class="clearbtn" style="font-size:16px;padding:12px 22px" onclick="selectStep('${nx.id}')">▶ ここから はじめる</button></div>`:`<div class="snext"><div class="sn2">🏆 ぜんぶクリア！</div></div>`}
+   <button class="sbag" onclick="openBag()">🎒 そうび・もちもの</button></div>`;
+}
+function equipItem(sl,id){normS();S.equip[sl]=id;save();drawHud();openBag();}
+function equipAuto(){normS();S.equip={};save();drawHud();openBag();}
+function openBag(){
+  normS();
+  const st=stats();const o=ownedItems();
+  const rows=EQSLOTS.map(sl=>{
+    const list=o.filter(x=>x.slot===sl);
+    if(!list.length)return`<div class="eqrow"><div class="eqsl">${SLOTN[sl]}</div><div class="eqnone">まだ もっていません</div></div>`;
+    const cur=equippedIn(sl,o,S.equip);
+    return`<div class="eqrow"><div class="eqsl">${SLOTN[sl]}</div><div class="eqopts">${list.map(x=>`<button class="eqb ${cur&&cur.id===x.id?'on':''}" onclick="equipItem('${sl}','${x.id}')"><span class="ic">${x.icon}</span><b>${x.name}</b><i>${stTxt(x)}</i></button>`).join('')}<button class="eqb ${S.equip[sl]==='none'?'on':''}" onclick="equipItem('${sl}','none')"><b>はずす</b><i>⚔0 🛡0</i></button></div></div>`;
+  }).join('');
+  const passive=o.filter(x=>x.slot==='item').map(x=>`<div class="it"><div class="ic">${x.icon}</div><div class="nm">${x.name}</div><div class="st">${stTxt(x)}</div></div>`).join('')
+    +sideGot().map(x=>`<div class="it"><div class="ic">${x.ic}</div><div class="nm">${x.n}</div><div class="st">🛡+${x.def}</div></div>`).join('');
+  /* 装備リスト（ぜんぶ）：どの装備で何があがるか */
+  let list='';
+  STAGES.forEach(s=>{const it=ITEMS[s.id];if(!it)return;const ok=!!S.cleared[s.id];
+    list+=`<tr class="${ok?'':'no'}"><td class="ic">${ok?it.icon:'❓'}</td><td class="nm">${ok?it.name:'？？？'}</td><td>${it.slot==='item'?'もちもの':SLOTN[it.slot]||''}</td><td class="st">${stTxt(it)}</td><td class="get">${ok?'ゲット済み':(s.type==='boss'?'ボスをたおす':'「'+s.t+'」をクリア')}</td></tr>`;});
+  const bgs=Object.values(S.badges||{}).map(b=>`<div class="it"><div class="ic">${b.icon}</div><div class="nm">${b.name}</div><div class="st">⚔+1</div></div>`).join('');
+  $('overlay').innerHTML=`<div class="card bagc"><h2 style="font-size:22px">🎒 そうび・もちもの</h2>
+   <div class="bagtop"><svg viewBox="-6 -16 52 74" style="width:110px;height:150px">${heroArt()}</svg>
+   <div><div class="tt">Lv.${level()}　${titleOf(level())}</div><p>⚔ こうげき ${st.atk}<br>🛡 ぼうぎょ ${st.def}<br>❤️ ボス戦のハート ${st.hearts}個<br>🧪 回復薬 ${S.potions||0}個<br>👾 モンスター ${S.monWins||0}たい</p></div></div>
+   <div class="howto"><b>⚔ こうげき</b>＝1問せいかいしたとき、敵に与えるダメージ。高いほど、少ない正解で敵をたおせます。<br><b>🛡 ぼうぎょ</b>＝まちがえたとき、ぼうぎょが10たまるごとに、ダメージを1回ガード（ぼうぎょ5なら2回に1回、10以上なら毎回）。<br><b>❤️ ハート</b>＝ボス戦・モンスター戦の体力。ボスをたおすたびに+1、ぼうぎょ4ごとに+1（さいだい10）。<br><b>🧪 回復薬</b>＝ハートを1つ回復。モンスターを2たいたおすごとに1個、寄り道でも もらえます。</div>
+   <h3 class="bsub">👕 そうびをかえる（タップで つけかえ）</h3>${rows}
+   <p style="text-align:center;margin:6px 0"><button class="eqauto" onclick="equipAuto()">✨ おまかせ（いちばん強いそうび）</button></p>
+   ${passive?`<h3 class="bsub">🎒 もちもの（つけっぱなしで 効く）</h3><div class="itgrid">${passive}</div>`:''}
+   ${bgs?`<h3 class="bsub">🏅 テストのごほうび（${Object.keys(S.badges).length}こ）</h3><div class="itgrid">${bgs}</div>`:''}
+   <h3 class="bsub">📜 そうびリスト（なにをつけたら、なにが上がる？）</h3>
+   <div class="eqlist"><table><tr><th></th><th>なまえ</th><th>場所</th><th>上がるもの</th><th>入手</th></tr>${list}</table></div>
+   <p class="note2">クリア済みの面（⭐）は、マップでタップすると、いつでも もどって見直せます。</p>
+   <button onclick="closeOv()">とじる</button></div>`;
+  $('overlay').classList.add('on');
+}
+/* ---------- レベルアップ（ステージクリア） ---------- */
+function levelUp(msg,cb,sid){
+  normS();
+  const lv=level();const before=titleOf(lv-1),after=titleOf(lv);const it=sid?ITEMS[sid]:null;
+  const stg=sid?STAGES.find(x=>x.id===sid):null;const isBoss=stg&&stg.type==='boss';
+  confetti();
+  $('overlay').innerHTML=`<div class="card"><h2>LEVEL UP!</h2><p>${msg}</p><div class="big">Lv.${lv-1} → Lv.${lv}</div>${before!==after?`<div class="tt">称号を獲得！「${after}」</div>`:`<div class="tt">${after}</div>`}
+   ${isBoss?`<div class="heartup">❤️ ボスをたおして、ハートが 1個ふえた！（ボス戦のハート ${stats().hearts}個）</div>`:''}
+   ${it?`<div class="gift"><div class="gt">🎁 アイテムゲット！</div><div class="gi">${it.icon}</div><div class="gn">${it.name}</div><div class="gs">${it.atk?'⚔ こうげき +'+it.atk+'　':''}${it.def?'🛡 ぼうぎょ +'+it.def:''}</div><div class="gd">${it.desc}</div></div>
+   <div class="newhero"><svg viewBox="-6 -16 52 74" style="width:96px;height:130px">${heroArt()}</svg><div class="equ">${it.slot==='item'?'もちものに くわわった！':SLOTN[it.slot]+'が つかえるよ（そうびは「そうび」ボタンで かえられるよ）'}</div></div>`:''}
+   <button id="ovb">${(stg&&stg.type==='lesson'&&MONQ[stg.id]&&!S.mon[stg.id])?'👾 つぎは…モンスターが あらわれた！ ▶':'つぎの冒険へ ▶'}</button></div>`;
+  $('overlay').classList.add('on');
+  $('ovb').onclick=()=>{closeOv();cb&&cb();};
+}
+/* ---------- レッスン・クリア→モンスター ---------- */
+function openLesson(i){
+  normS();
+  lessonIdx=i;const s=STAGES[i];
+  document.querySelectorAll('.panel').forEach(p=>p.style.display=(p.id==='panel-'+s.id)?'block':'none');
+  $('lessonTitle').textContent=`クエスト ${lessonNo(i)}：${s.t}`;
+  const cleared=!!S.cleared[s.id];
+  const hasMon=cleared&&MONQ[s.id]&&!S.mon[s.id];
+  $('clearbar').innerHTML=cleared?`<span class="done">★ クリア済み（復習中）</span><div class="clearnote">${hasMon?`<button class="clearbtn" style="font-size:14px;padding:10px 22px;background:#7a4dff;margin-right:8px" onclick="openMonster(${i},false)">👾 モンスターに挑戦（レベルアップ！）</button>`:''}<button class="clearbtn" style="font-size:14px;padding:10px 22px" onclick="backMap()">マップにもどる</button></div>`
+   :`<button class="clearbtn" onclick="clearLesson()">⚔ クエスト達成！</button><div class="clearnote">動画を見て、手を動かせたら押してね。レベルが上がって、モンスターが あらわれるよ！</div>`;
+  show('lesson');
+}
+function clearLesson(){
+  normS();
+  const s=STAGES[lessonIdx];if(S.cleared[s.id])return;
+  document.querySelectorAll('video').forEach(v=>{try{v.pause();}catch(e){}});
+  S.cleared[s.id]=true;save();
+  const i=lessonIdx;
+  levelUp('クエストクリア！',()=>{if(MONQ[s.id]&&!S.mon[s.id])openMonster(i,true);else afterClear();},s.id);
+}
+/* ---------- 戦い（ボス・モンスター共通） ---------- */
+function startFight(c){
+  normS();const st=stats();
+  B={i:c.i,id:c.id,b:c.b,kind:c.kind,q:shuffle(c.q),qAll:c.q,k:0,hpMax:Math.max(1,Math.round(c.hpUnit*c.q.length)),hearts:st.hearts,max:st.hearts,combo:0,locked:false,guard:0,wrong:[],cleared:!!S.cleared[c.id],auto:!!c.auto,onWin:c.onWin};
+  B.hp=B.hpMax;
+  $('screen-boss').innerHTML=`<div class="arena">
+   <div class="arenaTop"><div class="bossname">${c.title}</div><div class="atbtns"><button id="potbtn" onclick="usePotion()">🧪</button><button onclick="${c.flee}">${c.fleeLabel}</button></div></div>
+   <div class="hpwrap"><div class="nm">${c.kind==='mon'?'モンスター':'ボス'}</div><div class="hpbar"><i id="bhp"></i></div></div>
+   <div class="hpwrap"><div class="nm">勇者</div><div class="hearts" id="hh"></div></div>
+   <div class="gstat" id="gst"></div>
+   <div class="field"><div class="ground"></div><div id="bHero"><svg viewBox="0 0 40 56">${heroArt()}</svg></div><div id="bBoss">${monSVG(c.mid,150)}</div><div class="slash" id="slash">💥</div><div class="dmg" id="dmg"></div></div>
+   <div class="qcard" id="qcard"></div></div>`;
+  show('boss');renderQ();updHud();
+}
+function openBoss(i){
+  const s=STAGES[i];const b=BOSSES[s.id];
+  startFight({kind:'boss',i,id:s.id,b,q:b.q,hpUnit:expAtk(i),mid:s.id,title:s.t.replace('：',' ／ '),flee:'leaveBoss()',fleeLabel:'逃げる'});
+}
+let _monNo=0;
+function openMonster(i,auto){
+  normS();
+  const s=STAGES[i];const qs=MONQ[s.id];
+  if(!qs||!qs.length){if(auto)afterClear();else backMap();return;}
+  const n=STAGES.slice(0,i+1).filter(x=>x.type==='lesson').length;
+  const m=MONSTERS[(n-1)%MONSTERS.length];
+  startFight({kind:'mon',i,id:s.id,b:{name:m.name},q:qs,hpUnit:expAtk(i),mid:m.id,title:`👾 ${m.name}が あらわれた！`,flee:'monToLesson()',fleeLabel:'📖 レッスンを見直す',auto});
+  B.onWin=()=>winMon(i,auto,m);
+}
+function monToLesson(){const i=B.i;openLesson(i);}
+function leaveBoss(){show('map');drawHud();drawNodes();scrollToHero(false);}
+function updHud(){
+  if(!B)return;
+  $('bhp').style.width=Math.max(0,B.hp/B.hpMax*100)+'%';
+  $('hh').textContent='❤️'.repeat(Math.max(0,B.hearts))+'🖤'.repeat(Math.max(0,B.max-B.hearts));
+  const st=stats();const g=$('gst');if(g)g.textContent=`⚔ こうげき ${st.atk}（1問せいかいで ${st.atk}ダメージ）　🛡 ぼうぎょ ${st.def}　ガードゲージ ${B.guard}/10`;
+  const pb=$('potbtn');if(pb){pb.textContent='🧪 回復薬 ×'+(S.potions||0);pb.disabled=!(S.potions>0&&B.hearts<B.max&&B.hearts>0);pb.style.opacity=pb.disabled?.45:1;}
+}
+function usePotion(){
+  if(!B||B.locked&&B.hearts<=0)return;
+  if(!(S.potions>0)){toast('回復薬を もっていないよ');return;}
+  if(B.hearts>=B.max){toast('ハートは まんたんだよ');return;}
+  S.potions--;B.hearts=Math.min(B.max,B.hearts+1);save();updHud();toast('🧪 ハートが1つ回復した！');
+}
+function renderQ(){
+  const q=B.q[B.k];const ch=shuffle(q.a.map((t,j)=>({t,ok:j===0})));B.locked=false;
+  $('qcard').innerHTML=`<div class="qn">QUESTION ${B.k+1}　— 正解するとこうげき！${REASK?'（まちがえた問題はもう一度出るよ）':'（同じ問題は、できるだけ出ないよ）'}</div><div class="qt">${q.q}</div>
+   ${ch.map(c=>`<button class="choice" data-ok="${c.ok?1:0}">${c.t}</button>`).join('')}
+   <div class="explain" id="ex"></div><button class="nextb" id="nb"></button><button class="nextb" id="nb2" style="background:#7a4dff"></button>`;
+  document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>answer(b)));
+  updHud();
+}
+function fx(sel,cls,ms){const e=$(sel);e.classList.remove(cls);void e.offsetWidth;e.classList.add(cls);setTimeout(()=>e.classList.remove(cls),ms);}
+function nextQ(){B.k++;if(B.k>=B.q.length){B.q=B.q.concat(shuffle(B.qAll));}renderQ();}
+function answer(btn){
+  if(B.locked)return;B.locked=true;
+  const ok=btn.dataset.ok==='1';
+  document.querySelectorAll('.choice').forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('ok');});
+  if(!ok)btn.classList.add('ng');
+  const q=B.q[B.k];const ex=$('ex');ex.style.display='block';ex.textContent=(ok?'⭕ せいかい！ ':'❌ ざんねん… ')+q.ex;
+  const dm=$('dmg');const st=stats();
+  if(ok){
+    B.combo++;const dmg=Math.max(1,Math.round(st.atk*(1+0.25*(B.combo-1))));B.hp-=dmg;
+    $('bHero').classList.add('atk');
+    setTimeout(()=>{fx('slash','on',500);fx('bBoss','hitB',400);dm.textContent=(B.combo>1?'COMBO x'+B.combo+'! ':'HIT! ')+dmg;dm.style.right='18%';dm.style.left='auto';dm.style.bottom='120px';fx('dmg','on',800);updHud();},220);
+    setTimeout(()=>$('bHero').classList.remove('atk'),600);
+  }else{
+    B.combo=0;B.guard+=st.def;let blocked=false;if(B.guard>=10){B.guard-=10;blocked=true;}
+    if(!blocked)B.hearts--;
+    if(REASK)B.q.push(q);
+    $('bBoss').classList.add('bossAtk');
+    setTimeout(()=>{if(!blocked)fx('bHero','hitH',400);dm.textContent=blocked?'🛡 ガード！':'−1';dm.style.left='14%';dm.style.right='auto';dm.style.bottom='110px';fx('dmg','on',800);updHud();},220);
+    setTimeout(()=>$('bBoss').classList.remove('bossAtk'),600);
+  }
+  const nb=$('nb'),nb2=$('nb2');nb.style.display='block';
+  setTimeout(()=>{
+    if(B.hp<=0){
+      if(B.kind==='boss'){nb.textContent=(B.b.sim&&!B.simDone&&!B.cleared)?'🖥 つぎは、実際の画面でやってみよう ▶':'🎉 とどめ！ボスをたおした！';nb.onclick=winBoss;}
+      else{nb.textContent='🎉 とどめ！モンスターをたおした！';nb.onclick=()=>B.onWin();}
+    }else if(B.hearts<=0){
+      if(S.potions>0){nb.textContent='🧪 回復薬を使って ふんばる！（のこり'+S.potions+'個）';nb.onclick=()=>{S.potions--;B.hearts=1;save();updHud();nextQ();};}
+      else if(B.kind==='mon'){nb.textContent='💀 やられた… もう一度挑戦';nb.onclick=()=>openMonster(B.i,B.auto);nb2.style.display='block';nb2.textContent='📖 レッスンを見直す';nb2.onclick=monToLesson;}
+      else{nb.textContent='💀 やられた… もう一度挑戦';nb.onclick=()=>openBoss(B.i);}
+    }else{nb.textContent='つぎの問題へ ▶';nb.onclick=nextQ;}
+  },700);
+}
+function winBoss(){
+  if(B.b.sim&&!B.simDone&&!S.cleared[B.id]){openSim();return;}
+  const s=STAGES[B.i];
+  if(S.cleared[s.id]){leaveBoss();return;}
+  S.cleared[s.id]=true;save();confetti();
+  levelUp(`${B.b.name}をたおした！`,()=>afterClear(),s.id);
+}
+function winMon(i,auto,m){
+  normS();const id=STAGES[i].id;
+  if(S.mon[id]){auto?afterClear():backMap();return;}
+  S.mon[id]=1;S.monWins=(S.monWins||0)+1;
+  const gotPotion=(S.monWins%2===0);if(gotPotion)S.potions=(S.potions||0)+1;
+  save();confetti();
+  const lv=level();
+  $('overlay').innerHTML=`<div class="card"><h2>LEVEL UP!</h2><p>${m.name}をたおした！</p><div class="big">Lv.${lv-1} → Lv.${lv}</div><div class="tt">モンスターを ${S.monWins}たい たおした</div>
+   ${gotPotion?`<div class="gift"><div class="gt">🎁 ごほうび！</div><div class="gi">🧪</div><div class="gn">回復薬 ×1</div><div class="gd">ハートを1つ回復できる。（いま ${S.potions}個）</div></div>`:`<p class="note2">あと1たい たおすと、回復薬が もらえるよ</p>`}
+   <button id="ovb">${auto?'つぎの冒険へ ▶':'マップにもどる'}</button></div>`;
+  $('overlay').classList.add('on');
+  $('ovb').onclick=()=>{closeOv();drawHud();if(auto)afterClear();else backMap();};
+}
+/* ---------- モンスターの絵 ---------- */
+const MONSTERS=[
+  {id:'m1',name:'ばけキノコ'},{id:'m2',name:'ひとつ目ボール'},{id:'m3',name:'とげとげボール'},{id:'m4',name:'どんより雲'},{id:'m5',name:'いたずらコウモリ'}
+];
+MON.m1=`<ellipse cx="50" cy="95" rx="34" ry="5" fill="#0004"/><rect x="36" y="58" width="28" height="34" rx="12" fill="#f6e7c8" stroke="#8a6b3a" stroke-width="2.5"/><path d="M8 62 C8 24 30 10 50 10 C70 10 92 24 92 62 C92 68 76 70 50 70 C24 70 8 68 8 62Z" fill="#e0405f" stroke="#7a1230" stroke-width="2.5"/><circle cx="30" cy="34" r="8" fill="#fff" opacity=".9"/><circle cx="62" cy="26" r="6" fill="#fff" opacity=".9"/><circle cx="76" cy="48" r="7" fill="#fff" opacity=".9"/><circle cx="43" cy="80" r="3.4" fill="#222"/><circle cx="57" cy="80" r="3.4" fill="#222"/><path d="M44 87 Q50 91 56 87" stroke="#222" stroke-width="2" fill="none"/><path d="M38 76 L47 79 M62 76 L53 79" stroke="#222" stroke-width="2.4" stroke-linecap="round"/>`;
+MON.m2=`<ellipse cx="50" cy="95" rx="36" ry="5" fill="#0004"/><circle cx="50" cy="56" r="38" fill="#7ad0ff" stroke="#1f5f8a" stroke-width="2.5"/><ellipse cx="50" cy="50" rx="22" ry="22" fill="#fff" stroke="#1f5f8a" stroke-width="2.5"/><circle cx="52" cy="52" r="11" fill="#7a4dff"/><circle cx="52" cy="52" r="5" fill="#111"/><circle cx="56" cy="48" r="2.2" fill="#fff"/><path d="M22 28 L40 38 M78 28 L60 38" stroke="#1f5f8a" stroke-width="4.5" stroke-linecap="round"/><path d="M36 82 Q50 92 64 82" stroke="#1f5f8a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+MON.m3=`<ellipse cx="50" cy="95" rx="34" ry="5" fill="#0004"/><g fill="#ff9f1c" stroke="#8a4b00" stroke-width="2"><path d="M50 4 L58 24 L42 24Z"/><path d="M92 40 L72 46 L74 30Z"/><path d="M8 40 L28 46 L26 30Z"/><path d="M84 80 L68 68 L80 60Z"/><path d="M16 80 L32 68 L20 60Z"/></g><circle cx="50" cy="56" r="30" fill="#ffd24a" stroke="#8a4b00" stroke-width="2.5"/><circle cx="40" cy="52" r="6" fill="#fff" stroke="#8a4b00" stroke-width="2"/><circle cx="60" cy="52" r="6" fill="#fff" stroke="#8a4b00" stroke-width="2"/><circle cx="41" cy="53" r="2.6" fill="#111"/><circle cx="59" cy="53" r="2.6" fill="#111"/><path d="M34 44 L46 49 M66 44 L54 49" stroke="#8a4b00" stroke-width="3.5" stroke-linecap="round"/><path d="M40 68 Q50 76 60 68" stroke="#8a4b00" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+MON.m4=`<ellipse cx="50" cy="96" rx="30" ry="4" fill="#0003"/><path d="M20 70 C6 70 4 48 22 46 C20 28 44 22 52 38 C62 26 86 34 80 52 C96 52 96 72 80 72Z" fill="#8f9bb3" stroke="#44506b" stroke-width="2.5"/><circle cx="38" cy="54" r="4.4" fill="#fff"/><circle cx="62" cy="54" r="4.4" fill="#fff"/><circle cx="39" cy="55" r="2" fill="#111"/><circle cx="61" cy="55" r="2" fill="#111"/><path d="M32 44 L45 50 M68 44 L55 50" stroke="#2c3550" stroke-width="3.5" stroke-linecap="round"/><path d="M42 64 Q50 60 58 64" stroke="#2c3550" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M34 80 L30 92 M50 78 L46 92 M66 80 L62 92" stroke="#7ad0ff" stroke-width="3" stroke-linecap="round"/>`;
+MON.m5=`<path d="M46 56 Q28 30 4 38 Q12 48 8 58 Q18 56 24 66 Q32 58 40 72Z" fill="#6a4cc2" stroke="#2b1a66" stroke-width="2"/><g transform="translate(100,0) scale(-1,1)"><path d="M46 56 Q28 30 4 38 Q12 48 8 58 Q18 56 24 66 Q32 58 40 72Z" fill="#6a4cc2" stroke="#2b1a66" stroke-width="2"/></g><ellipse cx="50" cy="62" rx="15" ry="22" fill="#7d5fd6" stroke="#2b1a66" stroke-width="2.5"/><path d="M38 34 L34 14 L47 28Z M62 34 L66 14 L53 28Z" fill="#7d5fd6" stroke="#2b1a66" stroke-width="2"/><circle cx="50" cy="44" r="16" fill="#7d5fd6" stroke="#2b1a66" stroke-width="2.5"/><circle cx="43" cy="43" r="4.2" fill="#ffe14a"/><circle cx="57" cy="43" r="4.2" fill="#ffe14a"/><circle cx="43" cy="43" r="1.8" fill="#111"/><circle cx="57" cy="43" r="1.8" fill="#111"/><path d="M44 52 Q50 57 56 52" stroke="#2b1a66" stroke-width="2" fill="none"/><path d="M46 52 l2 5 l2 -5z" fill="#fff"/>`;
+/* ---------- モンスターのクイズ（レッスンの内容から） ---------- */
+const MONQ={
+ s1:[{q:'「動画編集」フォルダは、最初にどこに作る？',a:['デスクトップ','ごみ箱の中','インターネット上'],ex:'まずデスクトップに「動画編集」フォルダを作り、その中に案件ごとのフォルダを作ります。'},
+     {q:'案件フォルダ（例：動画編集講座）は、どこに作る？',a:['「動画編集」フォルダの中','デスクトップの外','「書き出し」フォルダの中'],ex:'「動画編集」フォルダの中に、案件ごとのフォルダを作ります。'}],
+ s2:[{q:'プロジェクトの保存先に選ぶのは？',a:['STEP1で作った「プロジェクト」フォルダ','デスクトップのどこでもよい','「書き出し」フォルダ'],ex:'保存先の「参照」から、STEP1で作った「プロジェクト」フォルダを選びます。'},
+     {q:'編集中のプロジェクトを続けるときは、どこから開く？',a:['「最近使用したもの」','「新規プロジェクト」','「スキップ」'],ex:'続きを編集するときは「最近使用したもの」から選んで開きます。'}],
+ s3:[{q:'作業環境を統一するために、右上で開くのは？',a:['ワークスペース','書き出し','ヘルプ'],ex:'画面右上の「ワークスペース」を開いて整えます。'},
+     {q:'ワークスペースが「学習」になっていたら、どうする？',a:['「初期設定」を選ぶ','そのまま使う','プロジェクトを作り直す'],ex:'「学習」になっている場合は「初期設定」を選択します。'}],
+ s32:[{q:'ショートカットキーを入力したあと、Enterは？',a:['押さない','必ず押す','2回押す'],ex:'キーを入力したあと、Enterは押しません。'},
+      {q:'ショートカットを決めたあと、最後にすることは？',a:['「別名で保存」→名前をつけてOK','パソコンを再起動する','何もしない'],ex:'「別名で保存」で名前をつけて「OK」を押すと、設定完了です。'}],
+ s4:[{q:'動画トラックと音声トラックの名前は？',a:['動画=V1〜／音声=A1〜','動画=A1〜／音声=V1〜','どちらも T1〜'],ex:'動画はV1から、音声はA1から始まります。'},
+     {q:'不要な部分を選んで削除するキーは？',a:['Q','S','A'],ex:'Sで編集点を追加し、不要な部分を選んでQで削除します。'}],
+ s5:[{q:'テロップの黒い背景は、プロパティパネルで何を追加して作る？',a:['長方形','円','ライン'],ex:'「プロパティ」パネルで「長方形」を追加して、黒背景を作ります。'},
+     {q:'テロップが切り替わる位置で、押すキーは？',a:['S（編集点を追加）','Q','Delete'],ex:'切り替わる位置でSを押して編集点を追加し、区間ごとにテロップを入力します。'}],
+ ex1:[{q:'画面の中のテロップをまとめて選ぶショートカット（Windows）は？',a:['Ctrl＋A','Ctrl＋Z','Ctrl＋S'],ex:'テロップを選んで全選択します（Mac: Command＋A／Win: Ctrl＋A）。'},
+      {q:'テロップのデザインを調整するパネルは？',a:['プロパティパネル','オーディオトラックミキサー','プロジェクトマネージャー'],ex:'プロパティパネルで、塗り・ストローク・シャドウ・フォントサイズを調整します。'}],
+ ex2:[{q:'ダウンロードした効果音は、まずどうする？',a:['1つのフォルダにまとめる','デスクトップにばらばらに置く','インポートせず直接再生する'],ex:'使えそうな効果音をダウンロードして、1つのフォルダにまとめます。'},
+      {q:'効果音のリミッターは、どこから選ぶ？',a:['「振幅と圧縮」→「ダイナミック」','「ノイズリダクション」','「ビデオトランジション」'],ex:'「振幅と圧縮」→「ダイナミック」→「リミッター」にチェックします。'}],
+ ex3:[{q:'タイムラインで、画像を手前に表示したいときは？',a:['上のトラックに置く','下のトラックに置く','音声トラックに置く'],ex:'上のトラックにあるものほど、手前に表示されます。'},
+      {q:'画像の位置や大きさを変えるには、どこを調整する？',a:['エフェクトコントロールの「モーション」','「書き出し」画面','「ワークスペース」'],ex:'「エフェクトコントロール」の「モーション」で「位置」と「スケール」を調整します。'}],
+ s6:[{q:'BGMは、どのトラックに置く？',a:['音声素材の下（A2、またはA3以降）','A1の音声と同じ場所','V1の映像トラック'],ex:'音声素材の下（A2、またはA3以降）に配置します。'},
+     {q:'BGMの長さは、どう合わせる？',a:['動画の終わりに合わせてカットする','長いまま残す','最初だけ短くする'],ex:'動画の終わりに合わせて長さをカットし、フェードアウトを設定します。'}],
+ s7:[{q:'書き出しを始めるボタンは、どこにある？',a:['画面左上の「書き出し」','右下の再生ボタン','メニューの「閉じる」'],ex:'画面左上の「書き出し」をクリックします。'},
+     {q:'書き出しのファイル名で、気をつけることは？',a:['末尾の .mp4 を残す','先頭に数字をつける','日本語は使わない'],ex:'ファイル名の末尾の「.mp4」を残したまま、保存先を指定します。'}],
+ p1:[{q:'調整レイヤーは、タイムラインのどこに置く？',a:['効かせたいクリップの上のトラック（V2など）','いちばん下のトラック','音声トラック'],ex:'調整レイヤーをV2（動画の1つ上のトラック）にドラッグします。'},
+     {q:'人物だけにぼかしやモザイクをかけたいとき、使うツールは？',a:['オブジェクトマスクツール','ペンツール','レーザーツール'],ex:'「オブジェクトマスクツール」で人物の上にマウスを置くと、自動で見つけてくれます。'}],
+ p2:[{q:'エフェクトをほかのクリップで使い回す方法は？',a:['エフェクト名を選んでコピー→別のクリップにペースト','毎回ゼロから作り直す','クリップごと複製する'],ex:'エフェクト名を選んでコピーし、別のクリップにペーストすると使い回せます。'},
+     {q:'エフェクトのオン／オフを切り替えるには？',a:['「fx」マークを押す','ストップウォッチを押す','Sキーを押す'],ex:'「fx」マークで、エフェクトのオンとオフを切り替えます。'}],
+ p3:[{q:'テロップを囲まずに、右側をまとめて選ぶ方法は？',a:['Aキー（トラック選択ツール）で1つ目をクリック','Dキーを押す','右クリックして削除'],ex:'Aキー（トラック選択ツール）で1つ目のテロップをクリックすると、右側が全部選べます。'},
+     {q:'フォントはそのままで、色などのスタイルだけ適用するには？',a:['「フォントを使用せずにスタイルを適用」','「スタイルを削除」','「別名で保存」'],ex:'フォントはそのままにしたいときは「フォントを使用せずにスタイルを適用」を選びます。'}],
+ p4:[{q:'テロップの背景を一括で付ける場所は？',a:['エッセンシャルグラフィックスの「外観」→「背景」','プロジェクトパネル','書き出し画面'],ex:'エッセンシャルグラフィックスの「外観」で「背景」にチェックを入れます。'},
+     {q:'文字の一部だけを選んだ状態で背景を付けると、どうなる？',a:['背景は変わらない','背景が全部変わる','文字が消える'],ex:'文字の一部だけを選んだ状態だと背景は変わりません。クリップ全体を選んでから直します。'}],
+ p5:[{q:'AIでテロップを入れるとき、最初に開くパネルは？',a:['「テキスト」パネルの「文字起こし」','エフェクトパネル','オーディオミキサー'],ex:'ウィンドウ→テキストでパネルを開き、「文字起こし」タブへ進みます。'},
+     {q:'文字起こしで出てきた文字は、どうする？',a:['人名・専門用語の間違いを直す','そのまま使う','全部消す'],ex:'出てきた文字を確認して、人名や専門用語などの間違いを直します。'}],
+ p6:[{q:'BGMをコピーして続けて並べるには？',a:['Alt（Macはoption）を押しながらドラッグ','全選択して削除','書き出す'],ex:'Altキー（Macはoption）を押しながらドラッグでコピーして、続けて並べます。'},
+     {q:'BGMのつなぎ目に入れるのは？',a:['クロスフェード','ミュート','ディップトゥブラック'],ex:'つなぎ目にクロスフェードを入れて、なめらかにつなぎます。'}],
+ p7:[{q:'タイムラインを1回クリックして、全選択するショートカット（Windows）は？',a:['Ctrl＋A','Ctrl＋Z','Ctrl＋S'],ex:'タイムラインを1回クリックして、Ctrl＋A（Macは⌘＋A）です。'},
+     {q:'選択を解除するショートカットは？',a:['Ctrl＋Shift＋A','Ctrl＋Shift＋Z','Ctrl＋D'],ex:'選択解除はCtrl＋Shift＋Aです。'}],
+ p8:[{q:'「メディアオフライン」になる原因は？',a:['素材のファイルを移動・名前変更して、場所を見失った','パソコンが古い','動画が長すぎる'],ex:'素材のファイルを移動したり名前を変えたりして、場所を見失った状態です。'},
+     {q:'メディアオフラインを防ぐには？',a:['素材を1つのフォルダにまとめ、作業中に動かさない','素材をこまめに名前変更する','素材を毎回消す'],ex:'素材を1つのフォルダにまとめ、作業中に動かさないのが予防です。'}],
+ p9:[{q:'「プロキシ」とは？',a:['軽い編集用のコピー','書き出し用の高画質データ','音声のノイズ除去'],ex:'プロキシは、編集を軽くするための、軽いコピーです。'},
+     {q:'プロキシを使ったとき、書き出しの画質は？',a:['元の画質で書き出される','プロキシの画質になる','書き出せない'],ex:'書き出しは元の画質で行われます。'}],
+ p10:[{q:'パネルを1つだけ出したいときは？',a:['ウィンドウのメニューから名前を選ぶ','ワークスペースを削除する','パソコンを再起動する'],ex:'ウィンドウのメニューから名前を選びます（チェックなし＝閉じている）。'},
+      {q:'使いやすい配置ができたら、どうする？',a:['新しいワークスペースとして保存する','そのままにする','プロジェクトを作り直す'],ex:'使いやすい配置ができたら、新しいワークスペースとして保存します。'}],
+ p11:[{q:'音が出ないとき、トラックで最初に見るのは？',a:['「M」（ミュート）が光っていないか','動画の長さ','フォルダの名前'],ex:'トラックの「M」が光っていないか（ミュート）を確認します。'},
+      {q:'他のトラックに点いていたら音が出なくなるのは？',a:['「S」（ソロ）','「V」','「T」'],ex:'他のトラックに「S」（ソロ）が点いていないかも確認します。'}],
+ p12:[{q:'こまめに保存するショートカット（Windows）は？',a:['Ctrl＋S','Ctrl＋Z','Ctrl＋M'],ex:'こまめな保存は Ctrl＋S（Macは⌘＋S）です。'},
+      {q:'自動保存のファイルは、どこに入る？',a:['プロジェクトの近くの「自動保存」フォルダ','デスクトップ','ごみ箱'],ex:'自動保存のファイルは、プロジェクトの近くの「自動保存」フォルダに入ります。'}],
+ p13:[{q:'映像に黒い帯が出る原因は？',a:['シーケンスのサイズと素材のサイズが違う','音量が小さい','フォルダが多い'],ex:'原因は、シーケンスのサイズと素材のサイズが違うことです。'},
+      {q:'縦動画のシーケンスは、フレームサイズをどうする？',a:['横1080×縦1920','横1920×縦1080','横1280×縦720'],ex:'縦動画は、シーケンス設定でフレームサイズを横1080×縦1920にします。'}],
+ p14:[{q:'すき間を詰めて、後ろを自動でつなげる操作は？',a:['すき間を右クリック→「リップル削除」','Deleteだけ押す','Escを押す'],ex:'すき間を右クリックして「リップル削除」すると、後ろが自動で詰まります。'},
+      {q:'映像と音のリンクを外す／つなぐショートカット（Windows）は？',a:['Ctrl＋L','Ctrl＋Z','Ctrl＋M'],ex:'選んでCtrl＋L（Macは⌘＋L）で、リンクを外す／つなぐができます。'}],
+ p15:[{q:'YouTube向けの書き出しの形式とプリセットは？',a:['H.264・1080p HD','GIF・720p','MP3・音声のみ'],ex:'形式はH.264、プリセットは「1080p HD」（YouTube向け）を選びます。'},
+      {q:'書き出しに失敗したとき、試すことは？',a:['書き出し先をパソコン内のフォルダに変える','同じ設定で何度も押す','動画を削除する'],ex:'書き出し先をパソコン内のフォルダに変えてみます（外付けが原因のことがあります）。'}],
+ p16:[{q:'「ビネット」の効果は？',a:['画面の四隅を暗くして、視線を中央に集める','色を白黒にする','背景を透明にする'],ex:'ビネットは、画面の四隅を暗くして視線を中央に集めます。'},
+      {q:'「アンシャープマスク」は何のために使う？',a:['少しピンボケした映像をくっきりさせる','映像をぼかす','手ブレを直す'],ex:'アンシャープマスクは、少しピンボケした映像をくっきりさせます（かけすぎ注意）。'}],
+ p17:[{q:'「モザイク」は何のために使う？',a:['名前や顔など、見せたくない部分を隠す','手ブレを直す','音を大きくする'],ex:'モザイクは、名前や顔など見せたくない部分を隠します。'},
+      {q:'「Ultraキー」は何をする？',a:['緑や青の背景を透明にする','音のノイズを消す','動画を縮める'],ex:'Ultraキーは、緑や青の背景を透明にして、好きな映像に差し替えます。'}],
+ p18:[{q:'ゆっくりズームするには？',a:['スケールにキーフレームを打つ','クリップを削除する','音声を下げる'],ex:'エフェクトコントロールの「スケール」にキーフレームを打って、ゆっくりズームします。'},
+      {q:'「自動ダッキング」とは？',a:['声のときだけBGMを小さくする','声を大きくする','映像を暗くする'],ex:'エッセンシャルサウンドで「ミュージック」を選び、声のときだけBGMを小さくします。'}],
+ p19:[{q:'2027年版で、色の調整は、どこで行う？',a:['編集タブの隣の新しい「カラー」タブ','書き出し画面','ファイルメニュー'],ex:'色の調整は、編集タブの隣にある新しい「カラー」タブへ進みます。'},
+      {q:'2027年版で保存したプロジェクトは？',a:['一つ前のバージョンでは開けない','どのバージョンでも開ける','自動で変換される'],ex:'2027年版で保存したプロジェクトは、一つ前のバージョンでは開けません。'}],
+ thumb1:[{q:'「小さくても目に入る」か、どうやって確かめる？',a:['スマホくらいの大きさに縮めて見る','大きな画面で細かく見る','印刷して見る'],ex:'作ったら、必ずスマホくらいの大きさに縮めて、ぱっと目に入るかを確かめます。'},
+         {q:'サムネの「主役」は、いくつにする？',a:['ひとつにしぼる','たくさん入れる','なるべく小さくする'],ex:'主役はひとつにしぼります。いろいろ詰めこむほど、何の動画かわからなくなります。'}],
+ thumb2:[{q:'右下の角に、大事な文字を置かないのは、なぜ？',a:['動画の長さの表示で隠れるから','広告が出るから','色が変わるから'],ex:'YouTubeでは、右下に動画の長さが表示されるので、大事なものは角から少し内側に置きます。'},
+         {q:'「余白」について、正しいのは？',a:['すきまがあるから、主役が目立つ','何か入れたほうがよい','余白は手抜き'],ex:'すきまがあるから主役が目立ちます。余白は手を抜いた場所ではありません。'}],
+ thumb3:[{q:'細い文字をサムネに使わないほうがよいのは、なぜ？',a:['スマホの大きさに縮めると、線が細くて読めないから','色が派手になるから','動画が重くなるから'],ex:'細い文字は、スマホの大きさに縮めると読めなくなります。太いゴシック体にします。'},
+         {q:'サムネに、タイトルと同じ言葉を書くと？',a:['伝えられる情報が半分になる','見やすくなる','必ず再生が増える'],ex:'同じことが2回書いてあると、伝えられる情報が半分になってしまいます。'}],
+ thumb4:[{q:'顔を入れるときのコツは？',a:['大きく写して、表情をはっきりさせる','小さく遠くに写す','うしろ向きにする'],ex:'顔は大きく、気持ちが一瞬で読み取れる表情にします。'},
+         {q:'写真の人が右を向いているとき、文字はどこに置く？',a:['視線の先（右側）','視線の反対側','どこでも同じ'],ex:'人は、写真の中の人が見ている方向を一緒に見ます。視線の先に文字や主役を置きます。'}],
+ thumb5:[{q:'YouTubeのサムネの基本サイズは？',a:['横1280×縦720','横1080×縦1920','正方形'],ex:'横1280、縦720（16対9）が基本です。'},
+         {q:'サムネを作る順番は？',a:['背景 → 主役 → 文字 → フチや影','文字 → 背景 → 主役','主役 → 文字 → 背景'],ex:'うしろにあるものから順に重ねます。背景、主役、文字、フチや影の順です。'}]
+};
+
 function resetGame(){if(confirm('冒険を最初からやり直しますか？（'+(USER?dn(USER.name)+'の':'')+'クリアの記録が消えます）')){S={cleared:{},pos:0,badges:{}};save();init();}}
 function init(){
   buildMap();drawHud();drawNodes();

@@ -87,6 +87,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
   .nav-item{display:inline-flex;padding:8px 14px;}
   .main{padding:24px 18px 80px;}
 }
+.panel h3.sub{font-size:17px;font-weight:900;margin:22px 0 8px;color:#2b2340;}
 </style>
 
 </head>
@@ -219,6 +220,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
   </div>
   <div class="main">
     
+    <div class="callout" style="margin:0 0 14px">Windowsの方へ：講座のショートカットは、Macの「Command（Cmd）」を「Ctrl」、「Option」を「Alt」、「Delete」を「Backspace」に読みかえてください。例：Cmd＋S → Ctrl＋S。</div>
     <div class="panel" id="panel-s1" style="display:block">
       <div class="panel-head">
         <span class="step-label">STEP 1</span>
@@ -461,11 +463,14 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">まとめて効かせる「透明なフタ」の作り方。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre01.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre01.mp4?v=3"></video>
       </div>
-      <ol class="steps"><li>プロジェクトパネル右下の「新規項目」→「調整レイヤー」→OK。</li><li>タイムラインで、効果をかけたいクリップの上のトラックにドラッグします。</li><li>端をドラッグして、かけたい範囲いっぱいに伸ばします。</li><li>調整レイヤーにエフェクトをかけると、下のすべてのクリップに効きます。</li></ol>
+      <ol class="steps"><li>上のメニュー「ファイル」→「新規」→「調整レイヤー…」を選び、そのまま「OK」。（プロジェクトパネル右下の「新規項目」からも作れます）</li><li>プロジェクトに出てきた調整レイヤーを、タイムラインの V2（動画の1つ上のトラック）にドラッグします。</li><li>右はしをドラッグして、下の動画の終わりまで伸ばします。</li><li>「エフェクト」タブで「ブラー（ガウス）」などを探し、調整レイヤーにドラッグします。下のすべてのクリップに効きます。</li></ol>
+      <h3 class="sub">一部だけにぼかし・モザイクをかけたいとき</h3>
+      <ol class="steps"><li><strong>時間の一部だけ</strong>：再生ヘッドを切りたい位置に合わせ、調整レイヤーを選んで S キーで切ります。効かせたい側だけにエフェクトをかけます。</li><li><strong>人物だけ（場所の一部）</strong>：左のツールから「オブジェクトマスクツール」を選び、動画の人物の上にマウスを置くと、自動で見つけてくれます。クリックするとマスクができます。</li><li>そのクリップに「モザイク」（または「ブラー（ガウス）」）をダブルクリックでかけると、マスクが自動でつながり、人物だけに効きます。</li></ol>
+      <div class="callout">人物が動くときは、効果の欄にあるマスクの「トラッキング」ボタンで、動きを追いかけさせます。</div>
       <div class="callout info"><strong>こんなときに便利</strong><br>動画全体の色味をそろえたいとき／明るさバラバラの素材をなじませたいとき／あとから効果を足したり消したりしたいとき</div>
-      <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
+      <div class="callout">動画は、Premiere Pro 2027の実際の画面です。バージョンによって、ボタンの名前や場所が少し違うことがあります。声：VOICEVOX:ずんだもん。</div>
     </div>
 
     <div class="panel" id="panel-p2" style="display:none">
@@ -475,7 +480,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">エフェクトの探し方・かけ方・コピーの方法。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre02.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre02.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>ウィンドウ→エフェクトでパネルを開き、検索窓で探します。</li><li>使いたいエフェクトをクリップへドラッグします。</li><li>エフェクトコントロールで数値を調整し、ストップウォッチでキーフレームを打ちます。</li><li>エフェクト名を選んでコピー→別のクリップにペーストで使い回せます。</li><li>「fx」マークでオン／オフを切り替えます。</li><li>2027年版では、エフェクトパネルが新しくなり（動くプレビュー）、エフェクトはプロパティパネルにカードとして表示されます。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>映像を見やすく整えたいとき／見せたくない部分をぼかしたいとき／動きをつけて目を引きたいとき</div>
@@ -489,7 +494,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">テロップの色をまとめて直す方法。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre03.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre03.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>囲まなくても選べます。Aキー（トラック選択ツール）で1つ目のテロップをクリックすると、右側が全部選べます（タイムライン全体はCtrl＋A）。</li><li>エッセンシャルグラフィックスの「塗り」の色を変えます。</li><li>スタイルを使う方法：見た目を整えて「スタイルを作成」→他のテロップに適用します。</li><li>フォントはそのままにしたいときは「フォントを使用せずにスタイルを適用」を選びます。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>あとから色を変えたくなったとき／背景が変わって文字が読みにくくなったとき／全動画で色をそろえたいとき</div>
@@ -503,7 +508,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">テロップの背景をまとめて整える方法。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre04.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre04.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>テロップをすべて選びます。</li><li>エッセンシャルグラフィックスの「外観」で「背景」にチェックを入れます。</li><li>色・不透明度・サイズ・角の丸みを決めます（半透明の黒が読みやすい）。</li><li>文字の一部だけを選んだ状態だと背景は変わりません。クリップ全体を選んでから直します。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>明るい映像で白文字が読みにくいとき／映像がごちゃごちゃで文字が埋もれるとき／スマホの小さい画面で見る人が多いとき</div>
@@ -545,7 +550,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">タイムラインの全選択のショートカットと、テロップだけを選ぶ方法。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre07.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre07.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>タイムラインを1回クリックして、Ctrl＋A（Macは⌘＋A）。</li><li>テロップだけ選ぶ：Aキー（トラック選択ツール）＋Shiftを押しながら1つ目をクリック。</li><li>選びたくないトラックの鍵（ロック）を押してからCtrl＋A。</li><li>選択解除はCtrl＋Shift＋A。</li><li>もう1つ便利な方法：テロップに同じ色のラベルをつけておき、1つ右クリック→「ラベル」→「ラベルグループを選択」で、同じ色が全部選べます。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>テロップの色・背景を一括で変えたいとき／クリップをまとめて動かす・消すとき／音量やエフェクトをまとめて整えるとき</div>
@@ -573,7 +578,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">プレビューが重いときの対処。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre09.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre09.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>プレビュー画面の「再生解像度」を1/2や1/4に下げます。</li><li>それでも重いときは「プロキシ」を使います（軽い編集用のコピー）。</li><li>読み込み時に「プロキシを作成」にチェックし、プロキシ切り替えボタンをオンにします。</li><li>書き出しは元の画質で行われます。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>再生するとカクカクする／動かすたびに固まる／音と映像がずれる</div>
@@ -587,7 +592,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">パネルの配置を元に戻す方法。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre10.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre10.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>ウィンドウ→ワークスペースを開きます。</li><li>「保存したレイアウトにリセット」を押すと元の配置に戻ります。</li><li>1つだけ出したいときは、ウィンドウのメニューから名前を選びます（チェックなし＝閉じている）。</li><li>使いやすい配置ができたら、新しいワークスペースとして保存します。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>タイムラインが消えた／配置がぐちゃぐちゃになった／見慣れない画面になっている</div>
@@ -601,7 +606,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">音が出ないときのチェックの順番。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre11.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre11.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>トラックの「M」が光っていないか（ミュート）。</li><li>他のトラックに「S」（ソロ）が点いていないか。</li><li>環境設定→オーディオハードウェアで、出力先が使っているスピーカー／ヘッドホンか確認します。</li><li>パソコン本体の音量・ミュート、ヘッドホン／Bluetoothの接続も確認します。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>再生しても音が聞こえない／メーターは動くのに音が出ない／一部のクリップだけ音が出ない</div>
@@ -615,7 +620,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">落ちても大丈夫にする保存の習慣。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre12.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre12.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>こまめな保存：Ctrl＋S（Macは⌘＋S）。</li><li>環境設定→自動保存で、保存の間隔と残す数を決めます。</li><li>自動保存のファイルは、プロジェクトの近くの「自動保存」フォルダに入ります。落ちたときはここから開きます。</li><li>大きく変える前に「名前を付けて保存」で日付つきの控えを残します。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>作業中にアプリが落ちた／保存したつもりができていなかった／前の状態に戻りたくなった</div>
@@ -643,7 +648,7 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">クリップのすき間と、勝手に動く動きへの対処。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre14.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre14.mp4?v=3"></video>
       </div>
       <ol class="steps"><li>すき間を右クリック→「リップル削除」で、後ろが自動で詰まります。</li><li>映像と音が一緒に動くのはリンクのため。選んでCtrl＋L（Macは⌘＋L）でリンクを外す／つなぐ。</li><li>置けない・くっつきすぎるのはスナップの働き。Sキーでオン／オフします。</li><li>Shift＋Deleteで、削除と同時にすき間も詰められます。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>カットしたらすき間ができた／映像を動かすと音もついてくる／クリップが思った場所に置けない</div>
@@ -657,9 +662,9 @@ table.settings tr:nth-child(even) td{background:#fafcfc;}
         <p class="lead">書き出しの基本設定と、失敗したときの確認。</p>
       </div>
       <div class="video-wrap">
-        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre15.mp4?v=2"></video>
+        <video controls preload="metadata" playsinline src="https://pub-76738c1132324d269485ce0dc383cca0.r2.dev/pre15.mp4?v=3"></video>
       </div>
-      <ol class="steps"><li>Ctrl＋M（Macは⌘＋M）で書き出し画面を開きます（先にタイムラインをクリック）。</li><li>形式はH.264、プリセットはYouTubeのフルHDを選び、出力名と保存場所を決めて「書き出し」。</li><li>失敗したときは、書き出し先をパソコン内のフォルダに変えてみます（外付けが原因のことがあります）。</li><li>空き容量を確認し、それでもだめならプロジェクト設定のレンダラーを「ソフトウェアのみ」に変えてみます。</li><li>本番の前に短い区間だけ書き出して、画質と音を確かめると安心です。</li></ol>
+      <ol class="steps"><li>Ctrl＋M（Macは⌘＋M）で書き出し画面を開きます（先にタイムラインをクリック）。</li><li>形式はH.264、プリセットは「1080p HD」（YouTube向け）を選び、出力名と保存場所を決めて「書き出し」。</li><li>失敗したときは、書き出し先をパソコン内のフォルダに変えてみます（外付けが原因のことがあります）。</li><li>空き容量を確認し、それでもだめならプロジェクト設定のレンダラーを「ソフトウェアのみ」に変えてみます。</li><li>本番の前に短い区間だけ書き出して、画質と音を確かめると安心です。</li></ol>
       <div class="callout info"><strong>こんなときに便利</strong><br>書き出しが途中で止まる／書き出した動画が重すぎる／YouTubeに上げたら画質が悪い</div>
       <div class="callout">動画の画面は、わかりやすく作り直した図です。Premiere Proのバージョンによって、ボタンの名前が少し違うことがあります。</div>
     </div>
