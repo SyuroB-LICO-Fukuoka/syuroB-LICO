@@ -118,7 +118,7 @@ body{margin:0;background:#0d0d10;color:#d8d8de;font-family:'Hiragino Sans','Noto
 #mbar{position:relative}
 #dd{position:absolute;top:24px;background:#2e2e34;border:1px solid #777;border-radius:8px;padding:4px;min-width:220px;display:none;z-index:60;box-shadow:0 6px 20px #000a}
 #dd div{padding:8px 14px;font-size:13px;border-radius:5px;cursor:pointer;color:#eee}#dd div:hover{background:#4a82e0}
-.track{height:42px!important}.clip{cursor:grab}.clip .nm{pointer-events:none}
+.track{height:42px!important}.clip{cursor:grab}.clip .nm{pointer-events:none}[data-drag],.clip{touch-action:none}
 .clip.adjc{background:#7d2a9b;border:1px solid #d7a6ee}
 #clipx{display:none}
 .clip.sel{outline:3px solid #fff}
@@ -326,7 +326,7 @@ cut:{title:'カット',boss:'ノイズゴースト',tests:[
   init:()=>{const b=mk('b','V1',.3,.5,'シーン2','video','gb');return base({clips:[mk('a','V1',0,.3,'シーン1','video','ga'),b,mk('aa','A1',0,.3,'voice.wav','audio','ga'),mk('ab','A1',.3,.5,'voice.wav','audio','gb')],marks:[.3]});},
   steps:[
   {msg:'左の「<b>エフェクト</b>」タブを開こう',hint:'プロジェクトの右どなりの「エフェクト」',allow:[],done:S=>S.tab==='fx'},
-  {msg:'「<b>クロスディゾルブ</b>」を、シーン1とシーン2の<b>つなぎ目</b>（シーン2の左はし）にドラッグしよう',hint:'検索に「クロス」→ シーン2の青い帯の左はしにドロップ',allow:['fx'],check:ev=>ev.name!=='クロスディゾルブ'?'「クロスディゾルブ」を使おう':((ev.id!=='b'||ev.x>.4)?'つなぎ目（シーン2の左はし）にドロップしてね':null),done:S=>hasFx(S.clips.find(c=>c.id==='b'),'クロスディゾルブ')},
+  {msg:'「<b>クロスディゾルブ</b>」を、シーン1とシーン2の<b>つなぎ目</b>（2つの帯の境目・黄色い点線のあたり）にドラッグしよう',hint:'検索に「クロス」→ 青い帯の境目にドロップ（シーン1の右はしでも、シーン2の左はしでもOK）',allow:['fx'],check:ev=>ev.name!=='クロスディゾルブ'?'「クロスディゾルブ」を使おう':((ev.id!=='b'||ev.x>.4)?'つなぎ目（2つの帯の境目・黄色い点線のあたり）にドロップしてね':null),done:S=>hasFx(S.clips.find(c=>c.id==='b'),'クロスディゾルブ')},
   {msg:'モニターの <b>▶</b> を押して、つなぎ目を確かめよう',hint:'プログラムモニターの下の ▶',allow:['play'],done:S=>S.played}]},
  {short:'速くする',title:'クリップの速度を速くする（テンポアップ）',goal:'速度を上げると、間延びした所をテンポよくできるよ。',
   init:()=>base({clips:vid(.8,'interview.mp4')}),
@@ -630,7 +630,10 @@ window.addEventListener('pointerup',e=>{
     if(lane){const r=lane.getBoundingClientRect();dispatch({t:'place',item:d.id,lane:lane.id.slice(5),l:(e.clientX-r.left)/r.width});}
     else toast('タイムラインの、トラックの上にドロップしてね');}
   else if(d.type==='fx'){
-    if(clip){const r=clip.getBoundingClientRect();dispatch({t:'fx',id:clip.dataset.id,name:d.name,x:(e.clientX-r.left)/r.width});}
+    if(clip){const r=clip.getBoundingClientRect();let fid=clip.dataset.id,fxp=(e.clientX-r.left)/r.width;
+      const cc=find(fid),fd=FXTREE.find(f=>f.items.includes(d.name));
+      if(cc&&fd&&fd.k==='tr'&&fxp>=.75){const nx=S.clips.find(o=>o.tr===cc.tr&&near(o.l,cc.l+cc.w,.01));if(nx){fid=nx.id;fxp=0;}}
+      dispatch({t:'fx',id:fid,name:d.name,x:fxp});}
     else toast('タイムラインのクリップの上にドロップしてね');}
 });
 window.addEventListener('resize',()=>S&&render());
