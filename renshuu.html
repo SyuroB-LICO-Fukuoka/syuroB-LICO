@@ -38,6 +38,7 @@ body{margin:0;background:#0d0d10;color:#d8d8de;font-family:'Hiragino Sans','Noto
 .search{background:#151517;border:1px solid #444;border-radius:6px;color:#fff;padding:7px 9px;width:100%;font-family:inherit;font-size:13px;margin-bottom:8px}
 .tree{font-size:13px;color:#cfcfd6}
 .tree .fold{padding:3px 4px;color:#ddd}
+.fx.want{outline:2px solid #ffc83d;background:#ffc83d22}
 .tree .l1{padding-left:14px}.tree .l2{padding-left:28px}
 .fx{padding:5px 8px 5px 44px;font-size:13px;cursor:grab;border-radius:4px;margin:1px 0;display:flex;gap:6px;align-items:center}
 .fx:hover{background:#34343a}
@@ -636,7 +637,26 @@ window.addEventListener('pointerup',e=>{
       dispatch({t:'fx',id:fid,name:d.name,x:fxp});}
     else toast('タイムラインのクリップの上にドロップしてね');}
 });
-window.addEventListener('resize',()=>S&&render());
+/* いま使うエフェクトを、一覧の見える位置に出して黄色の枠で目立たせる（画面の低いPCで、一覧の下に隠れて探せなくなるのを防ぐ） */
+let _fxKey='';
+function focusFx(){
+  const T=SET.tests[TI];if(!T||finished||S.tab!=='fx')return;
+  const st=T.steps[Math.min(SI,T.steps.length-1)];const bs=[...(st.msg.match(/<b>([^<]+)<\/b>/g)||[])].map(x=>x.replace(/<\/?b>/g,''));
+  const el=[...document.querySelectorAll('#fxlist .fx')].find(e=>bs.includes(e.dataset.name));
+  document.querySelectorAll('#fxlist .fx.want').forEach(e=>e.classList.remove('want'));
+  if(!el)return;el.classList.add('want');
+  const key=TI+'_'+SI+'_'+S.tab+'_'+(S.search||'');if(key===_fxKey)return;_fxKey=key;
+  const pb=$('p-fx'),pr=pb.getBoundingClientRect(),er=el.getBoundingClientRect();
+  if(er.bottom>pr.bottom-4)pb.scrollTop+=er.bottom-pr.bottom+40;else if(er.top<pr.top+40)pb.scrollTop-=pr.top+40-er.top;
+}
+{const _r=render;render=function(){_r();focusFx();};}
+/* 小さい画面（スマホ・タブレット）では、画面ぜんたいを縮めて収める（1100px幅のまま横が切れて、つなぎ目が見えなくなるのを防ぐ） */
+function fitScreen(){const W=1100,r=$('root'),s=Math.min(1,innerWidth/W);
+  if(s<1){r.style.transformOrigin='0 0';r.style.transform='scale('+s+')';r.style.width=W+'px';r.style.height=(innerHeight/s)+'px';}
+  else{r.style.transform='';r.style.width='';r.style.height='';}}
+fitScreen();
+if(innerWidth<innerHeight&&innerWidth<700)setTimeout(()=>toast('📱 スマホは「横向き」にすると大きく見えて操作しやすいよ'),600);
+window.addEventListener('resize',()=>{fitScreen();S&&render();});
 {const nx=SET.tests.findIndex((t,i)=>!DONE.includes(i));loadTest(nx>=0?nx:0);}
 window.focus();
 window.__dbg={get S(){return S},get SI(){return SI},get TI(){return TI},loadTest,dispatch};
